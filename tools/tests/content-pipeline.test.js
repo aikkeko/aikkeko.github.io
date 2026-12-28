@@ -6,6 +6,11 @@ const os = require('os');
 const path = require('path');
 const yaml = require('js-yaml');
 const cheerio = require('cheerio');
+// Node 22 sends binary test events over child stdout. Keep pipeline progress
+// and dotenv's import-time message on stderr so they cannot split those events.
+const progress = test.mock.method(console, 'log', (...args) => console.error(...args));
+test.after(() => progress.mock.restore());
+
 const MarkdownProcessor = require('../../content-pipeline/lib/markdown-processor');
 const WordConverter = require('../../content-pipeline/lib/word-converter');
 const Pipeline = require('../../content-pipeline');
