@@ -98,7 +98,7 @@ async function checkHover(browser, mode) {
     };
     const rect = link.getBoundingClientRect();
     return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2,
-      touch: matchMedia('(pointer: coarse)').matches, hover: matchMedia('(hover: hover)').matches };
+      fine: matchMedia('(pointer: fine)').matches, touch: matchMedia('(pointer: coarse)').matches, hover: matchMedia('(hover: hover)').matches };
   })()`);
   const rest = await evaluate('cardState()');
   if (mode === 'touch') {
@@ -118,8 +118,9 @@ async function checkHover(browser, mode) {
       'Touch viewport must suppress mouse emulation effects');
   } else assert.ok(over.hovered, 'Mouse did not reach the image');
   if (mode === 'desktop') {
+    assert.ok(point.hover && point.fine, 'Desktop needs a mouse: ' + JSON.stringify(point));
     assert.match(rest.filter, /blur\(/, 'Missing glass backdrop');
-    assert.ok(over.lift < rest.lift && over.scale > rest.scale && over.zoomMs > 0, 'Expected animated lift and zoom');
+    assert.ok(over.lift < rest.lift && over.scale > rest.scale && over.zoomMs > 0, 'Expected animated lift and zoom: ' + JSON.stringify({rest, over}));
   } else {
     assert.ok(over.lift === rest.lift && over.scale === rest.scale && !over.zoomMs, mode + ' must suppress hover motion');
   }
@@ -131,7 +132,7 @@ async function checkHover(browser, mode) {
 }
 
 async function main() {
-  const browser = await launchBrowser();
+  const browser = await launchBrowser({ desktopDisplay: true });
   try {
     await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
     const base = 'http://127.0.0.1:' + server.address().port;
@@ -149,7 +150,7 @@ async function main() {
     await checkOpening(browser);
     await checkHover(browser, 'desktop');
     for (const action of ['Escape', 'wheel']) {
-      await open();
+      await open('/?skip=' + action);
       await checkSkip(browser, action);
     }
     await open('/page/2/');

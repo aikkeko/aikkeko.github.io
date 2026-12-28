@@ -31,8 +31,9 @@ jobs:
         id: chrome
         with:
           chrome-version: stable
-      - run: npm run check
+      - run: xvfb-run -a npm run check
         env:
+          TEST_DESKTOP_DISPLAY: "1"
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
       - name: Check generated version markers and metadata
         run: git diff --exit-code -- source themes/next/_config.yml

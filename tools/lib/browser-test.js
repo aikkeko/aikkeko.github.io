@@ -5,7 +5,7 @@ const path = require('path');
 const { spawn } = require('child_process');
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-async function launchBrowser() {
+async function launchBrowser({ desktopDisplay = false } = {}) {
   const executable = [process.env.CHROME_PATH,
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -13,7 +13,10 @@ async function launchBrowser() {
     '/usr/bin/chromium-browser'].filter(Boolean).find(fs.existsSync);
   if (!executable) throw new Error('Set CHROME_PATH to an installed Chrome/Edge executable');
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'aike-browser-test-'));
-  const child = spawn(executable, ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run',
+  // Linux headless shells can expose pointer:none even after synthetic mouse
+  // input. Run the interaction checks on the CI virtual desktop when available.
+  const display = desktopDisplay && process.platform === 'linux' && process.env.TEST_DESKTOP_DISPLAY === '1';
+  const child = spawn(executable, [...(display ? [] : ['--headless=new']), '--no-sandbox', '--disable-gpu', '--no-first-run',
     '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true });
   let diagnostic = '';
   child.stderr.setEncoding('utf8');
