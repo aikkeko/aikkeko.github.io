@@ -53,6 +53,5 @@ window.addEventListener('pjax:success', () => {
       .add(NexT.motion.middleWares.postList)
       .bootstrap();
   }
-  NexT.utils.updateSidebarPosition();
 });
 </script>

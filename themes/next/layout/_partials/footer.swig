@@ -10,48 +10,26 @@
   </div>
 {%- endif %}
 
-<p class="footer-signoff">THE SIGNAL RESTS. THE ECHO REMAINS.</p>
-<div class="copyright">
+{%- if site.data.archive.homepage.footer_signoff %}
+<p class="footer-signoff">{{ site.data.archive.homepage.footer_signoff | escape }}</p>
+{%- endif %}
+<div class="footer-row">
   {% set copyright_year = date(null, 'YYYY') %}
-  &copy; {% if theme.footer.since and theme.footer.since != copyright_year %}{{ theme.footer.since }} – {% endif %}
-  <span itemprop="copyrightYear">{{ copyright_year }}</span>
-  <span class="with-love">
-    <i class="{{ theme.footer.icon.name }}"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">{{ theme.footer.copyright or author }}</span>
-
-  {%- if config.symbols_count_time.total_symbols %}
-    <span class="post-meta-divider">|</span>
-    <span class="post-meta-item-icon">
-      <i class="fa fa-chart-area"></i>
-    </span>
-    {%- if theme.symbols_count_time.item_text_total %}
-      <span class="post-meta-item-text">{{ __('symbols_count_time.count_total') + __('symbol.colon') }}</span>
-    {%- endif %}
-    <span title="{{ __('symbols_count_time.count_total') }}">{{ symbolsCountTotal(site) }}</span>
-  {%- endif %}
-
-  {%- if config.symbols_count_time.total_time %}
-    <span class="post-meta-divider">|</span>
-    <span class="post-meta-item-icon">
-      <i class="fa fa-coffee"></i>
-    </span>
-    {%- if theme.symbols_count_time.item_text_total %}
-      <span class="post-meta-item-text">{{ __('symbols_count_time.time_total') }} &asymp;</span>
-    {%- endif %}
-    <span title="{{ __('symbols_count_time.time_total') }}">{{ symbolsTimeTotal(site, config.symbols_count_time.awl, config.symbols_count_time.wpm, __('symbols_count_time.time_minutes')) }}</span>
-  {%- endif %}
+  <span>&copy; {% if theme.footer.since and theme.footer.since != copyright_year %}{{ theme.footer.since }} – {% endif %}{{ copyright_year }} {{ theme.footer.copyright or author }}</span>
+  <nav aria-label="页脚">
+    <a href="{{ url_for('/resources/') }}">资源</a>
+    {%- for name, value in theme.social %}
+      <a href="{{ value.split('||')[0] | trim }}">{{ name }}</a>
+    {%- endfor %}
+    {% if config.feed.enable %}<a href="{{ url_for(config.feed.path) }}">RSS 订阅</a>{% endif %}
+  </nav>
 </div>
-
 {%- if theme.footer.powered %}
   <div class="powered-by">
     {%- set next_site = 'https://theme-next.org' %}
     {%- if theme.scheme !== 'Gemini' %}
       {%- set next_site = 'https://' + theme.scheme | lower + '.theme-next.org' %}
     {%- endif %}
-    {{- __('footer.powered', next_url('https://hexo.io', 'Hexo', {class: 'theme-link'}) + ' & ' + next_url(next_site, 'NexT.' + theme.scheme, {class: 'theme-link'})) }}
+    {{ next_url('https://hexo.io', 'Hexo', {class: 'theme-link'}) }} · {{ next_url(next_site, 'NexT', {class: 'theme-link'}) }}
   </div>
 {%- endif %}
-
-
-

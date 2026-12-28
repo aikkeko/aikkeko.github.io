@@ -1,42 +1,16 @@
 {% extends '_layout.swig' %}
 {% import '_macro/post-collapse.swig' as post_template with context %}
-{% import '_macro/sidebar.swig' as sidebar_template with context %}
-
-{% block title %}标签：{{ page.tag }} | {{ title }}{% endblock %}
-
+{% block title %}#{{ page.tag }}{% if page.current > 1 %} · 第 {{ page.current }} 页{% endif %} | {{ title }}{% endblock %}
 {% block class %}tag{% endblock %}
-
 {% block content %}
-
-  {#################}
-  {### TAG BLOCK ###}
-  {#################}
-  <div class="post-block">
-    {{ partial('_partials/page/identity-hero.swig', {
-      hero_class: 'tag-detail-hero', hero_label: '标签文章', hero_kicker: 'FILTERED RECORD',
-      hero_title: '#' + page.tag, hero_desc: '收录在同一标签下的文章。',
-      hero_stats: [{ value: page.posts.length, label: '篇文章' }, { value: '标签', label: '合集' }]
-    }) }}
-
-    <div class="posts-collapse">
-      <div class="collection-title">
-        <h2 class="collection-header">
-          {{- page.tag }}
-          <small>标签</small>
-        </h2>
-      </div>
-
-      {{ post_template.render(page.posts) }}
-    </div>
-  </div>
-  {#####################}
-  {### END TAG BLOCK ###}
-  {#####################}
-
+  <header class="archive-hero page-identity-hero">
+    <h1>#{{ page.tag }}{% if page.current > 1 %}<small>第 {{ page.current }} 页</small>{% endif %}</h1>
+    <a href="{{ url_for('/tags/') }}">全部标签</a>
+  </header>
+  {% if page.posts.length == 1 %}
+    <div class="single-result">{{ partial('_partials/post/entry.swig', {post: page.posts.first(), single: true}) }}</div>
+  {% else %}
+    <div class="posts-collapse">{{ post_template.render(page.posts) }}</div>
+  {% endif %}
   {% include '_partials/pagination.swig' %}
-
-{% endblock %}
-
-{% block sidebar %}
-  {{ sidebar_template.render(false) }}
 {% endblock %}

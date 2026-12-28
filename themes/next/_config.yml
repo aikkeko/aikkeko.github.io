@@ -116,18 +116,19 @@ darkmode: false
 # When running the site in a subdirectory (e.g. yoursite.com/blog), remove the leading slash from link value (/archives -> archives).
 # External url should start with http:// or https://
 menu:
-  home: / || fa fa-home
-  about: /about/ || fa fa-user
-  tags: /tags/ || fa fa-tags
-  archives: /archives/ || fa fa-archive
-  media: /media/ || fa fa-headphones
+  home: /
+  archives: /archives/
+  categories: /categories/
+  tags: /tags/
+  media: /media/
+  about: /about/
   #schedule: /schedule/ || fa fa-calendar
   #sitemap: /sitemap.xml || fa fa-sitemap
   #commonweal: /404/ || fa fa-heartbeat
 
 # Enable / Disable menu icons / item badges.
 menu_settings:
-  icons: true
+  icons: false
   badges: false
 
 
@@ -186,8 +187,8 @@ social:
   #Weibo: https://weibo.com/yourname || fab fa-weibo
 
 social_icons:
-  enable: true
-  icons_only: true
+  enable: false
+  icons_only: false
   transition: true
 
 # Blog rolls
@@ -357,7 +358,7 @@ text_align:
 mobile_layout_economy: false
 
 # Android Chrome header panel color ($brand-bg / $headband-bg => $black-deep).
-android_chrome_color: "#1e2128"
+android_chrome_color: "#11151d"
 
 # Custom Logo (Do not support scheme Mist)
 custom_logo: /images/branding/aike-echo-logo-180.png
@@ -981,7 +982,7 @@ vendors:
 
 # Assets
 css: css
-asset_version: 2026091001
+asset_version: 2026122802
 js: js
 images: images
 

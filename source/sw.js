@@ -1,5 +1,5 @@
 /* Site-owned cache. Third-party comments, players and APIs stay online-only. */
-const CACHE_VERSION = 'blog-v166';
+const CACHE_VERSION = 'blog-v170';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
 const IMAGES_CACHE = `${CACHE_VERSION}-images`;
@@ -49,13 +49,19 @@ function saveResponse(name, request, response) {
   return cacheWrites;
 }
 async function assetResponse(event, cacheName) {
-  const cache = await caches.open(cacheName);
-  const cached = await cache.match(event.request);
-  const refresh = fetch(event.request).then(async response => {
-    await saveResponse(cacheName, event.request, response);
-    return response;
-  });
-  event.waitUntil(refresh.catch(() => {}));
+  const cached = await caches.open(cacheName).then(cache => cache.match(event.request)).catch(() => null);
+  // Each release has a distinct URL for site CSS and JS. Unversioned files
+  // can still change at the same URL, so refresh those in the background.
+  const url = new URL(event.request.url);
+  if (cached && (
+    (cacheName === STATIC_CACHE && /^\d{10}$/.test(url.searchParams.get('v'))) ||
+    /^\/images\/covers\/[a-f0-9]{32}\.webp$/.test(url.pathname)
+  )) return cached;
+
+  // Cache writes are serialized for eviction. Neither a slow previous write
+  // nor a quota failure should block delivery of a successful network response.
+  const refresh = fetch(event.request);
+  event.waitUntil(refresh.then(response => saveResponse(cacheName, event.request, response)).catch(() => {}));
   return cached || refresh;
 }
 async function pageResponse(event) {
@@ -67,8 +73,8 @@ async function pageResponse(event) {
     event.waitUntil(saveResponse(PAGES_CACHE, event.request, response).catch(() => {}));
     return response;
   } catch {
-    const cache = await caches.open(PAGES_CACHE);
-    return await cache.match(event.request) || await caches.match('/offline.html') ||
+    const cached = await caches.open(PAGES_CACHE).then(cache => cache.match(event.request)).catch(() => null);
+    return cached || await caches.match('/offline.html').catch(() => null) ||
       new Response('暂时离线，请联网后重试。', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   } finally { clearTimeout(timer); }
 }

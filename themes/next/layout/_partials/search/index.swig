@@ -1,5 +1,5 @@
 {%- if theme.algolia_search.enable or theme.local_search.enable %}
-  <div class="search-pop-overlay">
+  <dialog class="search-pop-overlay" aria-label="搜索文章">
     <div class="popup search-popup">
       {%- if theme.algolia_search.enable %}
         {% include 'algolia-search.swig' %}
@@ -7,5 +7,5 @@
         {% include 'localsearch.swig' %}
       {%- endif %}
     </div>
-  </div>
+  </dialog>
 {%- endif %}

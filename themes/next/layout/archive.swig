@@ -1,43 +1,16 @@
 {% extends '_layout.swig' %}
 {% import '_macro/post-collapse.swig' as post_template with context %}
-{% import '_macro/sidebar.swig' as sidebar_template with context %}
-
-{% block title %}归档 | {{ title }}{% endblock %}
-
+{% block title %}归档{% if page.year %} · {{ page.year }}{% if page.month %} 年 {{ page.month }} 月{% endif %}{% endif %}{% if page.current > 1 %} · 第 {{ page.current }} 页{% endif %} | {{ title }}{% endblock %}
 {% block class %}archive{% endblock %}
-
 {% block content %}
-
-  {#####################}
-  {### ARCHIVE BLOCK ###}
-  {#####################}
-  <div class="post-block">
-    {{ partial('_partials/page/identity-hero.swig', {
-      hero_class: 'archive-hero', hero_label: '归档概览', hero_kicker: 'CHRONOLOGICAL ARCHIVE',
-      hero_title: '归档', hero_desc: '所有文章按照进入档案的时间排列。',
-      hero_stats: [
-        { value: site.posts.length, label: '篇文章' },
-        { value: site.tags.length, label: '个标签' },
-        { value: moment(site.posts.last().date).format('YYYY') if site.posts.length else moment().format('YYYY'), label: '最近年份' }
-      ]
-    }) }}
-    <div class="posts-collapse">
-      <div class="collection-title">
-        <span class="collection-header">馆藏清点完毕：当前共收录 {{ site.posts.length }} 份档案，新的记录仍在等待入馆。</span>
-      </div>
-
-      {{ post_template.render(page.posts) }}
-
-    </div>
-  </div>
-  {#########################}
-  {### END ARCHIVE BLOCK ###}
-  {#########################}
-
+  <header class="archive-hero page-identity-hero">
+    <h1>{% if page.year %}{{ page.year }} 年{% if page.month %} {{ page.month }} 月{% endif %}{% else %}归档{% endif %}{% if page.current > 1 %}<small>第 {{ page.current }} 页</small>{% endif %}</h1>
+    {% if page.year %}<a href="{{ url_for('/archives/') }}">全部归档</a>{% else %}<span>{{ site.posts.length }} 篇文章</span>{% endif %}
+  </header>
+  {% if page.posts.length == 1 %}
+    <div class="single-result">{{ partial('_partials/post/entry.swig', {post: page.posts.first(), single: true}) }}</div>
+  {% else %}
+    <div class="posts-collapse">{{ post_template.render(page.posts) }}</div>
+  {% endif %}
   {% include '_partials/pagination.swig' %}
-
-{% endblock %}
-
-{% block sidebar %}
-  {{ sidebar_template.render(false) }}
 {% endblock %}

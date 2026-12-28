@@ -1,14 +1,14 @@
 {%- if theme.back2top.enable and not theme.back2top.sidebar %}
-  <div class="back-to-top">
-    <i class="fa fa-arrow-up"></i>
-    <span>0%</span>
+  <div class="back-to-top" role="button" tabindex="-1" aria-label="返回顶部">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-8 8 8M12 3v18"/></svg>
+    {% if theme.back2top.scrollpercent %}<span>0%</span>{% endif %}
   </div>
 {%- endif %}
 {%- if theme.reading_progress.enable %}
   <div class="reading-progress-bar"></div>
 {%- endif %}
-{%- if theme.bookmark.enable %}
-  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+{%- if is_post() and theme.bookmark.enable %}
+  <a role="button" tabindex="0" aria-label="保存阅读位置" title="保存阅读位置" class="book-mark-link book-mark-link-fixed"><svg aria-hidden="true" width="17" height="20" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h14v18l-7-5-7 5z"/></svg></a>
 {%- endif %}
 {%- if theme.github_banner.enable %}
   {%- set github_URL = theme.github_banner.permalink %}

@@ -1,22 +1,11 @@
 <noscript>
   <style>
-  .use-motion .brand,
-  .use-motion .menu-item,
-  .sidebar-inner,
-  .use-motion .post-block,
-  .use-motion .pagination,
-  .use-motion .comments,
-  .use-motion .post-header,
-  .use-motion .post-body,
-  .use-motion .collection-header { opacity: initial; }
-
-  .use-motion .site-title,
-  .use-motion .site-subtitle {
-    opacity: initial;
-    top: initial;
-  }
-
-  .use-motion .logo-line-before i { left: initial; }
-  .use-motion .logo-line-after i { right: initial; }
+    .header { position: static; }
+    .header-inner { display: block; }
+    .header .site-nav { display: block; position: static; }
+    .header .menu { display: flex; flex-wrap: wrap; }
+    .header .site-nav-right, .header .site-nav-toggle, .header .menu-item-search,
+    .book-mark-link, .reading-progress-bar, .media-toolbar { display: none; }
+    .media-card-description:not(.is-expanded) { display: block; }
   </style>
 </noscript>

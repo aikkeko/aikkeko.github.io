@@ -42,6 +42,18 @@ test('plain Markdown derives stable metadata; YAML and body survive a round trip
   assert.throws(() => processor.extractFrontmatter('---\ntitle: [broken\n---\n正文'), /flow|collection|unexpected/i);
 });
 
+test('manager-authored articles survive old source reimports and source deletion', async t => {
+  const f = fixture(t);
+  const key = '20260910_测试';
+  fs.writeFileSync(f.metadataPath, yaml.dump({ articles: { [key]: { title:'测试', body_source:'editor' } } }));
+  fs.writeFileSync(f.output, '---\ntitle: 测试\n---\n管理台的新正文');
+  await f.pipeline.processDocument(f.input);
+  assert.ok(fs.readFileSync(f.output,'utf8').endsWith('管理台的新正文'));
+  fs.unlinkSync(f.input);
+  await f.pipeline.removeDocument(f.input);
+  assert.ok(fs.existsSync(f.output));
+});
+
 test('failed local image reads and uploads reject Markdown conversion', async () => {
   const processor = new MarkdownProcessor({ imageTransformer: async () => [{ error: 'offline', url: null }] });
   await assert.rejects(processor.process('---\ntitle: test\n---\n![](missing.png)', 'test.md', os.tmpdir()), /无法读取图片/);

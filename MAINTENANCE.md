@@ -2,9 +2,19 @@
 
 ## 常用命令
 
+使用 Node.js 22.12 以上版本，首次检出用 `npm ci` 安装锁定依赖。内容工作台和浏览器测试需要本机 Chrome 或 Edge。
+
+日常推荐先运行 `npm run check`。它会跑单元测试、离线发布预演、隔离工作台测试以及页面回归。源码分支上的 GitHub Actions 使用只读权限执行相同检查。工作流不发布网站。
+
 | 命令 | 用途 |
 | --- | --- |
-| `npm run manage` | 打开文章与声像管理器（127.0.0.1:4173） |
+| 双击 `start-manager.cmd` | 启动内容工作台和本地预览，自动打开浏览器 |
+| `npm run manage` | 单独运行内容工作台（127.0.0.1:4173） |
+| `npm run manage:check` | 在隔离内容副本中检查编辑、导入、草稿恢复与窄屏布局 |
+| `npm run images:prepare` | 从已有 Word 原件精确匹配封面和正文图，生成 WebP 与缩略图 |
+| `npm run images:art` | 从本地城市横幅 JPEG 生成手机和电脑宽度的 WebP |
+| `npm run perf:check` | 本机限速测首页与长文，各测三次，保存原始读数 |
+| `npm run review` | 对已构建的每个 HTML 在手机和桌面宽度截图，生成评分报告 |
 | `npm run build` | 同步版本与内容 → 清理构建 → 校验生成结果 |
 | `npm test` | 内容保存、冲突、回滚、长文与缓存测试 |
 | `npm run visual:check` | Chrome/Edge 的真实视口布局与交互检查 |
@@ -12,7 +22,7 @@
 | `npm run deploy` | 构建校验后发布静态网站，并检查 Pages 工作流结果 |
 | `npm run server -- -p 4002` | 本地 Hexo 预览 |
 
-运行清理构建或部署前，请关闭正在运行的 Hexo 预览服务，避免两个进程同时操作
+预览、构建和部署使用进程互斥标记，异常退出的标记会自动清理。运行清理构建或部署前，请关闭正在运行的 Hexo 预览服务，避免两个进程同时操作
 `public/` 和 Hexo 数据库。构建完成后再启动预览。不要直接运行旧的 `hexo deploy`
 来发布未经校验的 `public/`。
 
@@ -30,7 +40,19 @@
 源码仍需要审核后提交并推送到源码分支（当前为 `master`）。备份、测试截图与本地管理器
 不会进入生成网站；管理器界面源文件会随源码仓库保存。
 
+发布记录在 `.content-backups/deployments/<静态提交>.json`。记录包含源码指纹、静态提交和上一个静态提交、工作流验证结果。若发布出错，先检查是否已推送。需要回退时在独立的最新 `main` 检出上对目标发布提交执行 `git revert <静态提交>`，检查生成结果再快进推送，随后修正源码。不要在 `master` 里回退静态提交。
+
 ## 内容同步与恢复
+
+内容工作台的 HTML 入口是 `content-manager/public/index.html`，请通过双击启动器访问，
+浏览器的 `file://` 页面不能直接写入项目。工作台支持文章正文与元数据、5 个独立页面、
+声像、首页精选、站点文案、评论开关，以及 Word/Markdown/文本导入和 JSON 内容包合并。
+具体使用说明见 `content-manager/README.md`。
+
+管理台编辑过的文章带有 `body_source: editor` 标记，正文以 `source/_posts` 为准。
+自动 Pipeline 会跳过相应的旧源文档，也不会因旧源文档删除而移除文章。
+要使用新版 Word 替换正文，请在管理台选择文章后使用“替换当前正文”。
+新文章无需在 `example/` 再创建一份文档。管理台保存不推送 GitHub，不触发线上发布。
 
 管理器、构建元数据同步、文档导入和声像封面同步共用 `.content-backups/.lock`。
 导入在转换前记录源文档、目标文章和配置，提交时拒绝覆盖期间发生的修改；同一导入进程
@@ -46,10 +68,32 @@
 恢复前先停止写入进程，再按清单核对和复制所需文件。不要直接删除正在使用的 `.lock`；
 若进程异常退出留下锁，应先确认相关进程已结束。备份只保存在本机，不随网站发布。
 
+## 字体与首页开场
+
+首页首屏的黑场可用任意键、触摸或滚轮跳过。系统减少动态、锚点直达与历史返回均直接显示内容。
+`npm run effects:check` 用已构建的站点验证黑场、玻璃卡片及桌面悬浮效果。
+
+默认站名字标由 `themes/next/layout/_partials/header/wordmark.swig` 绘制。
+更换首页标题后自动改用标题字体。站点只加载 `source/fonts/` 内的 WOFF2 子集。
+正文字体采用 `font-display: optional`，慢网首次阅读和字库外字符会使用系统无衬线字体，避免阅读中途换行跳动。日常构建无需 Python 或联网下载字体。
+
+如需扩充字形，先构建，再将下列原始文件与许可证放到同一个临时目录，保留表中名称。
+在安装了 fonttools 与 brotli 的 Python 环境中执行 `python tools/subset-fonts.py <临时目录>`，
+随后更新站点版本并重新构建。子集使用独立名称，保留原始授权。字体和许可证一起发布。
+
+| 字体来源 | 原始文件 | 许可文件 | 用途 |
+| --- | --- | --- | --- |
+| [站酷庆科黄油体](https://github.com/google/fonts/tree/main/ofl/zcoolqingkehuangyou) | ZCOOLQingKeHuangYou-Regular.ttf | zcoolqingkehuangyou-OFL.txt | sign，中文标题与菜单 |
+| [Russo One](https://github.com/google/fonts/tree/main/ofl/russoone) | RussoOne-Regular.ttf | russoone-OFL.txt | block，西文标题 |
+| [Special Elite](https://github.com/google/fonts/tree/main/apache/specialelite) | SpecialElite-Regular.ttf | specialelite-LICENSE.txt | type，副标题与日期 |
+| [IBM Plex Sans SC](https://github.com/IBM/plex/tree/master/packages/plex-sans-sc) | IBMPlexSansSC-Regular.ttf | ibm-LICENSE.txt | book，文章与关于页正文 |
+
 ## 检查范围与边界
 
-视口检查覆盖 320、375、390、430、768、1440px；包含首页、首页下方文章、第二页、
-关于、标签、归档、声像和长文。截图与 JSON 结果保存在 `artifacts/visual-regression/`。
+构建还检查站内链接、锚点、搜索索引、规范网址、站点地图和发布物资源。内容文件、模板或工具在构建期间改变会中止发布。
+
+视口检查覆盖 320、375、390、430、768、992、1440px，包含首页、首页下方文章、第二页、
+关于、标签、分类、资源、归档、声像和长文。截图与 JSON 结果保存在 `artifacts/visual-regression/`。
 可用 `TEST_WIDTHS` 选择宽度，用 `CHROME_PATH` 指定 Chrome/Edge。
 
 这不是实际 iOS Safari 或真机跑分。R2 封面、Bilibili 播放器与 Giscus 的联网表现需要
@@ -60,7 +104,13 @@
 
 Service Worker 只缓存本站的页面、静态文件与图片；页面网络等待上限 4 秒，缓存上限
 分别为 30 页、80 个静态资源、60 张图片。评论、播放器、API、跨域请求不进入这些缓存。
-# Mobile acceptance boundary
+## 评审与迭代
+
+`npm run review` 输出 `artifacts/visual-regression/review/index.html`。报告依赖同目录截图，可从本机直接打开。对同一次重构，先执行 `node tools/review-pages.js --first` 记录初稿，再对改后生成站点执行 `npm run perf:check` 和 `npm run review`。人工评审规则在 `tools/score-pages.js`，换版本后须重看截图再更新评分。报告和测试截图都不会进入发布目录。
+
+图片工具只生成派生资源。缺少匹配的原件时继续使用已有映射或原 URL。常规构建无需读取 Word。改版更新目录断点或顶部导航高度时，同时测试锚点跳转、续读和键盘焦点。
+
+## Mobile acceptance boundary
 
 `TEST_HEIGHT=440` with `TEST_WIDTHS=390,768` exercises compact viewports in the visual test runner; this approximates limited screen space, not an actual software keyboard or Safari toolbar.
 Before a production release, confirm on a physical iOS/Android phone: browser toolbar expansion, portrait/landscape rotation, navigation tapping, search focus without unwanted zoom, and Giscus login/comment input with the keyboard open. Third-party iframe input cannot be validated by same-origin DOM checks. Desktop emulation must not be reported as physical-device verification.

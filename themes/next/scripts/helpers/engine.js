@@ -3,6 +3,7 @@
 'use strict';
 
 const crypto = require('crypto');
+const { htmlTag, escapeHTML } = require('hexo-util');
 
 hexo.extend.helper.register('next_inject', function(point) {
   return hexo.theme.config.injects[point]
@@ -11,8 +12,12 @@ hexo.extend.helper.register('next_inject', function(point) {
 });
 
 hexo.extend.helper.register('next_js', function(...urls) {
-  const { js } = hexo.theme.config;
-  return urls.map(url => this.js(`${js}/${url}`)).join('');
+  const { js, asset_version } = hexo.theme.config;
+  // Hexo 5's js() appends another .js after a query string.
+  const version = asset_version ? `?v=${asset_version}` : '';
+  return urls.map(url => htmlTag('script', {
+    src: this.url_for(`${js}/${url}`) + version
+  }, '')).join('\n');
 });
 
 hexo.extend.helper.register('next_vendors', function(url) {
@@ -36,12 +41,12 @@ hexo.extend.helper.register('post_nav', function(post) {
   const prev = theme.post_navigation === 'right' ? post.prev : post.next;
   const next = theme.post_navigation === 'right' ? post.next : post.prev;
   const left = prev ? `
-    <a href="${this.url_for(prev.path)}" rel="prev" title="${prev.title}">
-      <i class="fa fa-chevron-left"></i> ${prev.title}
+    <a href="${this.url_for(prev.path)}" rel="prev">
+      ${escapeHTML(prev.title)}
     </a>` : '';
   const right = next ? `
-    <a href="${this.url_for(next.path)}" rel="next" title="${next.title}">
-      ${next.title} <i class="fa fa-chevron-right"></i>
+    <a href="${this.url_for(next.path)}" rel="next">
+      ${escapeHTML(next.title)}
     </a>` : '';
   return `
     <div class="post-nav">

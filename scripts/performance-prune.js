@@ -15,6 +15,12 @@ hexo.extend.filter.register('after_generate', () => {
       .forEach(remove);
   }
 
+  if (theme.scheme === 'Gemini') {
+    remove('js/schemes/pisces.js');
+    routes.filter(route => route.startsWith('lib/font-awesome/')).forEach(remove);
+    if (!theme.motion.enable) remove('lib/anime.min.js');
+  }
+
   if (!theme.three.enable) {
     routes
       .filter(route => route.startsWith('lib/three/'))

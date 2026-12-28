@@ -1,18 +1,8 @@
 <div class="search-header">
-  <span class="search-icon">
-    <i class="fa fa-search"></i>
-  </span>
-  <div class="search-input-container">
-    <input autocomplete="off" autocapitalize="off"
-           placeholder="{{ __('search.placeholder') }}" spellcheck="false"
-           type="search" class="search-input">
-  </div>
-  <span class="popup-btn-close">
-    <i class="fa fa-times-circle"></i>
-  </span>
+  <button type="button" class="search-icon" aria-label="搜索">{{ partial('_partials/header/magnifier.swig') }}</button>
+  <input autocomplete="off" autocapitalize="off" autofocus maxlength="120"
+         aria-label="搜索标题或正文" placeholder="搜索标题或正文" spellcheck="false"
+         type="search" class="search-input">
+  <button type="button" aria-label="关闭搜索" class="popup-btn-close">×</button>
 </div>
-<div id="search-result">
-  <div id="no-result">
-    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
-  </div>
-</div>
+<div id="search-result" aria-live="polite"></div>

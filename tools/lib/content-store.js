@@ -62,6 +62,10 @@ function planSync(registry, postsRoot) {
       categories: entry.categories || [], tags: entry.tags || [] };
     if (entry.description) front.description = entry.description;
     else delete front.description;
+    if (Object.prototype.hasOwnProperty.call(entry, 'header_image')) {
+      if (entry.header_image) front.header_image = entry.header_image;
+      else delete front.header_image;
+    }
     // Date, filename and permalink deliberately stay unchanged: comments use pathname.
     const content = `---\n${yaml.dump(front, yamlOptions)}---\n${post.body}`;
     if (content !== post.raw) writes.push({ file: post.file, content });

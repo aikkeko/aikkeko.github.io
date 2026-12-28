@@ -1,6 +1,6 @@
 {% import 'menu-item.swig' as menu_item with context %}
 
-<nav class="site-nav">
+<nav class="site-nav" id="navigation" aria-label="主导航">
 {%- if theme.menu %}
   <ul id="menu" class="main-menu menu">
     {%- for name, path in theme.menu %}
@@ -24,9 +24,9 @@
 
     {%- if theme.algolia_search.enable or theme.local_search.enable %}
       <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger">
-          {%- if theme.menu_settings.icons %}<i class="fa fa-search fa-fw"></i>{%- endif %}{{ __('menu.search') }}
-        </a>
+        <button class="popup-trigger" type="button" aria-haspopup="dialog">
+          {% include 'magnifier.swig' %}{{ __('menu.search') }}
+        </button>
       </li>
     {%- endif %}
   </ul>

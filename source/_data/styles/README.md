@@ -1,27 +1,15 @@
-# Style layers
+# 样式维护
 
-`source/_data/styles.styl` is the stable entry point consumed by NexT. Its
-imports are ordered from broad foundations to narrow final overrides:
+`source/_data/styles.styl` 定义字号以外的全局变量、字体栈、公共断点和导入顺序。Gemini 只编译站点自有样式，入口位于 `themes/next/source/css/main.styl`。修改组件时直接修改对应模块。
 
-1. `00-foundation.styl` — tokens, page shell, sidebar, baseline utilities.
-2. `10-home-editorial.styl` — homepage cover and article-list composition.
-3. `20-archive-pages.styl` — shared directory heroes, tags and chronology.
-4. `30-reading-shell.styl` — article banner, prose and reading navigation.
-5. `40-cards-media.styl` — cards, image loading states and signal archive.
-6. `50-comments-final.styl` — Giscus surface and deliberate final overrides.
-7. `55-reading-contract.styl` — shared prose/brand type scale and reading surfaces.
-8. `56-editorial-restraint.styl` — single-frame surfaces, card rhythm and quiet metadata.
-9. `57-dream-atmosphere.styl` — quiet twilight palette and signal-cover composition.
-10. `60-responsive.styl` — mobile geometry and accessible navigation controls.
+| 模块 | 负责区域 |
+| --- | --- |
+| 00-foundation | 导航、页脚、分页、焦点、共享容器 |
+| 10-home-editorial | 大图、文章列表、日期与摘要 |
+| 20-archive-pages | 归档、分类、标签、站内资源 |
+| 30-reading-shell | 文章与关于页正文、封面、目录、书签与进度 |
+| 40-cards-media | 播放器、封面失败状态、节目简介 |
+| 50-comments-final | 讨论区、站内搜索 |
+| 60-responsive | 768px 以下的导航与排版、992px 以下的折叠目录 |
 
-Put new rules in the narrowest matching layer. Avoid adding another global
-override at the end unless it intentionally resolves a cross-page conflict.
-
-Use `$viewport-mobile` / `$viewport-desktop` from the entry point for the shared
-768/769px breakpoint. Update versions only in `site-version.json`; `npm run build`
-synchronizes the stylesheet, theme asset query and service-worker mirrors.
-
-`node tools/style-audit.js` reports conservatively detectable shadowed declarations.
-Its optional `--fix` is a mechanical cleanup, not a substitute for visual review.
-Run `npm run visual:check` after changing the cascade. The September cleanup removed
-243 shadowed declarations while preserving sampled font/color/horizontal geometry.
+版本只编辑 `site-version.json`。执行 `node tools/style-audit.js` 排查同层重复声明。执行 `npm run check` 检查页面和交互。七档宽度之外，可用 `TEST_WIDTHS` 与 `TEST_HEIGHT` 加测。

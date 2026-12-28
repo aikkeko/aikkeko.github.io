@@ -15,28 +15,8 @@ const template = `
 {%- set echo_is_media = page.type == 'media' %}
 {%- set echo_surface = (surface_home and echo_is_home) or (surface_posts and echo_is_post) or (surface_about and echo_is_about) or (surface_media and echo_is_media) %}
 {%- if echo_surface %}
-  {%- if echo_is_home %}
-    {%- set echo_title = '公共回声' %}
-    {%- set echo_description = '在这里留下关于站点、文章或任何事情的话。每一条留言都会成为档案的一部分。' %}
-  {%- elif echo_is_about %}
-    {%- set echo_title = '给我留言' %}
-    {%- set echo_description = '想要交流、提问，或只是说声你来过，都可以在这里留下回声。' %}
-  {%- elif echo_is_media %}
-    {%- set echo_title = '节目回声' %}
-    {%- set echo_description = '谈谈某期节目、声音与画面，或推荐下一份值得收录的信号。' %}
-  {%- else %}
-    {%- set echo_title = '留下回声' %}
-    {%- set echo_description = '使用 GitHub 登录后留言或回复。讨论将与这份文章档案保持关联。' %}
-  {%- endif %}
   <section class="comments giscus-comments" aria-labelledby="echo-comments-title">
-    <header class="giscus-comments-header">
-      <div>
-        <span class="giscus-comments-kicker">ECHO TERMINAL</span>
-        <h2 id="echo-comments-title">{{ echo_title }}</h2>
-        <p>{{ echo_description }}</p>
-      </div>
-    </header>
-
+    <h2 id="echo-comments-title">{% if echo_is_about %}给我留言{% else %}讨论{% endif %}</h2>
     {%- if giscus_ready %}
       <div class="giscus-comments-body">
         <div class="giscus-comments-loading" aria-hidden="true">
@@ -61,14 +41,6 @@ const template = `
             const mount = host && host.querySelector('.giscus');
             if (!host || !mount) return;
 
-            const bindFrame = frame => {
-              if (!frame || frame.dataset.echoBound) return;
-              frame.dataset.echoBound = 'true';
-              const reveal = () => host.classList.add('is-giscus-ready');
-              frame.addEventListener('load', reveal, { once: true });
-              if (frame.contentWindow) window.setTimeout(reveal, 8000);
-            };
-
             const loadGiscus = () => {
               if (mount.dataset.giscusLoaded === 'true') return;
               mount.dataset.giscusLoaded = 'true';
@@ -90,17 +62,43 @@ const template = `
               script.dataset.lang = mount.dataset.giscusLanguage;
               script.dataset.loading = mount.dataset.giscusLoading;
 
-              new MutationObserver((records, observer) => {
+              const loading = host.querySelector('.giscus-comments-loading');
+              let notice;
+              const observer = new MutationObserver(() => {
                 const frame = mount.querySelector('.giscus-frame');
                 if (!frame) return;
-                bindFrame(frame);
                 observer.disconnect();
-              }).observe(mount, { childList: true });
+                frame.addEventListener('load', () => {
+                  clearTimeout(timeout);
+                  if (notice) notice.remove();
+                  host.classList.add('is-giscus-ready');
+                }, { once: true });
+              });
+              observer.observe(mount, { childList: true });
+
+              // A blocked client script never creates an iframe. Keep the
+              // direct Discussions link usable even when the request stalls.
+              const unavailable = () => {
+                clearTimeout(timeout);
+                if (notice || host.classList.contains('is-giscus-ready')) return;
+                loading.remove();
+                notice = document.createElement('p');
+                notice.setAttribute('role', 'status');
+                notice.textContent = '评论加载较慢，可在 GitHub 中查看。';
+                host.insertBefore(notice, mount);
+              };
+              const timeout = setTimeout(unavailable, 12000);
+              script.addEventListener('error', () => {
+                observer.disconnect();
+                unavailable();
+              }, { once: true });
 
               mount.appendChild(script);
             };
 
-            if ('IntersectionObserver' in window) {
+            if (mount.dataset.giscusLoading === 'eager') {
+              loadGiscus();
+            } else if ('IntersectionObserver' in window) {
               const observer = new IntersectionObserver(entries => {
                 if (!entries.some(entry => entry.isIntersecting)) return;
                 observer.disconnect();
@@ -147,7 +145,7 @@ hexo.extend.filter.register('theme_inject', injects => {
   const enabled = config.enabled !== false;
   const ready = enabled && repo && repoId && category && categoryId;
 
-  if (!enabled && !config.show_unconfigured) return;
+  if (!enabled) return;
 
   // Only pages that can actually render a discussion terminal should pay the
   // connection setup cost. Home, tags and archives stay completely quiet.
@@ -157,13 +155,13 @@ hexo.extend.filter.register('theme_inject', injects => {
     surfaces.media !== false ||
     surfaces.home === true;
 
-  if (enabled && hasCommentSurface) {
+  if (ready && config.lazy === false && hasCommentSurface) {
     injects.head.raw('giscus-preconnect', `
       {%- set echo_preconnect_post = page.layout == 'post' and ${surfaces.posts !== false} %}
       {%- set echo_preconnect_home = page.path == 'index.html' and ${surfaces.home === true} %}
       {%- set echo_preconnect_about = page.type == 'about' and ${surfaces.about !== false} %}
       {%- set echo_preconnect_media = page.type == 'media' and ${surfaces.media !== false} %}
-      {%- if echo_preconnect_post or echo_preconnect_home or echo_preconnect_about or echo_preconnect_media %}
+      {%- if page.comments !== false and (echo_preconnect_post or echo_preconnect_home or echo_preconnect_about or echo_preconnect_media) %}
         <link rel="preconnect" href="https://giscus.app" crossorigin>
         <link rel="dns-prefetch" href="//giscus.app">
       {%- endif %}
@@ -175,7 +173,7 @@ hexo.extend.filter.register('theme_inject', injects => {
     class           : 'giscus',
     button          : 'GitHub',
     surface_posts   : surfaces.posts !== false,
-    surface_home    : surfaces.home !== false,
+    surface_home    : surfaces.home === true,
     surface_about   : surfaces.about !== false,
     surface_media   : surfaces.media !== false,
     giscus_ready    : Boolean(ready),
@@ -203,11 +201,11 @@ hexo.extend.filter.register('template_locals', locals => {
   const surfaces = config.surfaces || {};
   const page = locals.page;
 
-  if (!page || config.enabled === false) return locals;
+  if (!page || config.enabled === false || page.comments === false) return locals;
 
   const path = String(page.path || '').replace(/\\/g, '/');
   const enabled =
-    (surfaces.home !== false && path === 'index.html') ||
+    (surfaces.home === true && path === 'index.html') ||
     (surfaces.posts !== false && page.layout === 'post') ||
     (surfaces.about !== false && page.type === 'about') ||
     (surfaces.media !== false && page.type === 'media');

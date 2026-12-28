@@ -1,97 +1,54 @@
-// ============================================
-// NexT 主题美化配置 - Z.A.T.O 后末日风格
-// 基于 Z.A.T.O_02_ca04.png 废墟美学设计
-// 
-// Version: 2026.09.10-01
-// Last Updated: 2026-09-10
-// ============================================
-
-// 版本信息（用于调试）
+// Aike · Echo
+// Version: 2026.12.28-02
+// Last Updated: 2026-12-28
 $viewport-mobile = 768px
 $viewport-desktop = 769px
+@font-face {
+  font-family: "Aike Block";
+  src: url('/fonts/block.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: "Aike Sign";
+  src: url('/fonts/sign.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: "Aike Type";
+  src: url('/fonts/type.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: "Aike Book";
+  src: url('/fonts/book.woff2') format('woff2');
+  // Keep already painted paragraphs stable on slow connections.
+  font-display: optional;
+}
 :root {
-  --theme-version: "2026.09.10-01";
-  --theme-name: "Z.A.T.O Apocalypse";
-  --font-reading:
-    "Noto Sans SC",
-    "Source Han Sans SC",
-    "Noto Sans CJK SC",
-    "PingFang SC",
-    "Microsoft YaHei UI",
-    "Microsoft YaHei",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  --font-display:
-    "Noto Sans SC",
-    "Source Han Sans SC",
-    "Noto Sans CJK SC",
-    "PingFang SC",
-    "Microsoft YaHei UI",
-    "Microsoft YaHei",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  --font-prose:
-    "Noto Sans SC",
-    "Source Han Sans SC",
-    "Noto Sans CJK SC",
-    "PingFang SC",
-    "Microsoft YaHei UI",
-    "Microsoft YaHei",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  --font-latin-display:
-    "Bodoni MT",
-    Didot,
-    "Times New Roman",
-    Georgia,
-    serif;
-  --font-label:
-    "IBM Plex Mono",
-    "Cascadia Mono",
-    Consolas,
-    "Courier New",
-    monospace;
-  // ===== 全面覆盖 NexT 默认白色系 CSS 变量 =====
-  // 背景色
-  --content-bg-color: rgba(35, 38, 45, 0.85);
-  --body-bg-color: #1e2128;
-  --card-bg-color: rgba(40, 43, 50, 0.7);
-  --table-row-odd-bg-color: rgba(35, 38, 45, 0.5);
-  --table-row-hover-bg-color: rgba(50, 53, 60, 0.5);
-  --menu-item-bg-color: rgba(180, 160, 120, 0.1);
-  // 文字色
-  --text-color: #c8c8cc;
-  --blockquote-color: #a0a0a0;
-  // 链接色
-  --link-color: #d4c4a8;
-  --link-hover-color: #e4d4b8;
-  // 品牌色
-  --brand-color: #e8e4dc;
-  --brand-hover-color: #d4c4a8;
-  // 按钮
-  --btn-default-bg: rgba(40, 43, 50, 0.8);
-  --btn-default-color: #c8c8cc;
-  --btn-default-border-color: rgba(180, 160, 120, 0.3);
-  --btn-default-hover-bg: rgba(180, 160, 120, 0.2);
-  --btn-default-hover-color: #e8e4dc;
-  --btn-default-hover-border-color: rgba(180, 160, 120, 0.5);
+  --theme-version: "2026.12.28-02";
+  --font-reading: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
+  --font-display: "Aike Block", "Aike Sign", var(--font-reading);
+  --font-mono: "Aike Type", "Courier New", "Liberation Mono", var(--font-reading);
+  --paper: #11151d;
+  --panel: #1c222c;
+  --ink: #f3f0e8;
+  --text: #d8dce1;
+  --muted: #b7c0cc;
+  --accent: #f0ce8d;
+  --rule: rgba(203, 215, 231, .21);
+  --glass: rgba(17, 23, 32, .63);
+  --frost: blur(12px) saturate(80%);
+  --city: url('/images/city-1440.webp');
+  --pad: clamp(26px, 3.4vw, 48px);
+  --column: 1100px;
+  --gutter: 6vw;
+  --bar: 72px;
 }
 
-
-// Ordered modules: keep this sequence stable because later layers refine earlier rules.
 @import "styles/00-foundation"
 @import "styles/10-home-editorial"
 @import "styles/20-archive-pages"
 @import "styles/30-reading-shell"
 @import "styles/40-cards-media"
 @import "styles/50-comments-final"
-@import "styles/55-reading-contract"
-@import "styles/56-editorial-restraint"
-@import "styles/57-dream-atmosphere"
 @import "styles/60-responsive"

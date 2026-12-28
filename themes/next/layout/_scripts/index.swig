@@ -5,11 +5,13 @@
   {{- next_js('motion.js') }}
 {%- endif %}
 
+{%- if theme.scheme !== 'Gemini' %}
 {%- set scheme_script = 'schemes/' + theme.scheme | lower + '.swig' %}
 {% include scheme_script %}
+{%- endif %}
 
 {{- next_js('next-boot.js') }}
-{%- if theme.bookmark.enable %}
+{%- if is_post() and theme.bookmark.enable %}
   {{- next_js('bookmark.js') }}
 {%- endif %}
 {%- if theme.pjax %}

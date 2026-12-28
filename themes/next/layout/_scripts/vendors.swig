@@ -1,5 +1,7 @@
 {%- set js_vendors = {} %}
-{%- set js_vendors = js_vendors | attr('anime', 'anime.min.js') %}
+{%- if theme.scheme == 'Muse' or theme.scheme == 'Mist' %}
+  {%- set js_vendors = js_vendors | attr('anime', 'anime.min.js') %}
+{%- endif %}
 
 {%- if theme.pjax %}
   {%- set js_vendors = js_vendors | attr('pjax', 'pjax/pjax.min.js') %}

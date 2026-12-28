@@ -1,5 +1,4 @@
 {% extends '_layout.swig' %}
-{% import '_macro/sidebar.swig' as sidebar_template with context %}
 
 {% block title %}
   {%- set page_title_suffix = ' | ' + title %}
@@ -15,7 +14,7 @@
   {%- endif %}
 {% endblock %}
 
-{% block class %}page posts-expand{% endblock %}
+{% block class %}page page-{{ page.type }} posts-expand{% endblock %}
 
 {% block content %}
 
@@ -31,65 +30,27 @@
     {### PAGE BLOCK ###}
     {##################}
     <div class="post-block{% if page.type === 'about' %} reading-surface{% endif %}" lang="{{ page.lang or config.language }}">
-      {%- if page.type === 'about' %}
-        {{ partial('_partials/page/identity-hero.swig', {
-          hero_class: 'about-hero', hero_label: '关于本站', hero_kicker: 'KEEPER PROFILE',
-          hero_title: '关于', hero_desc: '记录书籍、动画、游戏、日常，以及未被归类的回声。'
-        }) }}
-      {%- elif page.type === 'tags' %}
-        {{ partial('_partials/page/identity-hero.swig', {
-          hero_class: 'tag-index-hero', hero_label: '标签索引', hero_kicker: 'TAG DIRECTORY',
-          hero_title: '标签索引', hero_desc: '按照主题与内容线索查找文章。',
-          hero_stats: [{ value: site.tags.length, label: '个标签' }, { value: site.posts.length, label: '篇文章' }]
-        }) }}
-      {%- elif page.type === 'categories' %}
-        <section class="category-index-hero page-identity-hero" aria-label="分类索引">
-          <div class="page-hero-kicker">CATEGORY DIRECTORY</div>
-          <h1 class="page-hero-title">分类索引</h1>
-          <p class="page-hero-desc">按照主要内容类别浏览文章。</p>
-          <div class="page-hero-stats">
-            <span><strong>{{ site.categories.length }}</strong> 个分类</span>
-            <span><strong>{{ site.tags.length }}</strong> 个标签</span>
-          </div>
-        </section>
-      {%- elif page.type === 'resources' %}
-        <section class="resource-hero page-identity-hero" aria-label="资源索引">
-          <div class="page-hero-kicker">RESOURCE DIRECTORY</div>
-          <h1 class="page-hero-title">资源索引</h1>
-          <p class="page-hero-desc">收录链接、书单与常用工具。</p>
-          <div class="page-hero-stats">
-            <span><strong>资料</strong> 索引</span>
-            <span><strong>逐步</strong> 补充</span>
-          </div>
-        </section>
-      {%- elif page.type === 'media' %}
-        {{ partial('_partials/page/identity-hero.swig', {
-          hero_class: 'media-hero', hero_label: '声像档案', hero_kicker: media_page.kicker or 'SIGNAL ARCHIVE',
-          hero_title: media_page.title or '声像档案',
-          hero_desc: media_page.description or '收录电台、视频与那些值得被保留的声音。',
-          hero_stats: [{ value: media_items.length, label: '条声像' }]
-        }) }}
-      {%- else %}
-        {% include '_partials/page/page-header.swig' %}
-      {%- endif %}
-      {#################}
-      {### PAGE BODY ###}
-      {#################}
+      <header class="page-identity-hero">
+        {%- if page.type === 'media' %}
+          {% if media_page.kicker %}<span class="page-kicker">{{ (media_page.kicker) | escape }}</span>{% endif %}
+          <h1>{{ (page.hero_title or media_page.title or page.title) | escape }}</h1>
+          <p>{{ (page.description or media_page.description) | escape }}</p>
+        {%- else %}
+          <h1>{{ (page.hero_title or page.title) | escape }}</h1>
+          {% if page.description %}<p>{{ (page.description) | escape }}</p>{% endif %}
+        {%- endif %}
+      </header>
       <div class="post-body{%- if page.direction and page.direction.toLowerCase() === 'rtl' %} rtl{%- endif %}">
+        {% if page.content and (page.type === 'tags' or page.type === 'categories' or page.type === 'media') %}
+          <div class="page-introduction">{{ page.content }}</div>
+        {% endif %}
         {%- if page.type === 'tags' %}
           <div class="tag-cloud tag-index-panel">
             <div class="tag-cloud-title">
               共收录 {{ site.tags.length }} 个标签
             </div>
             <div class="tag-cloud-tags">
-              {{ tagcloud({
-                min_font   : theme.tagcloud.min,
-                max_font   : theme.tagcloud.max,
-                amount     : theme.tagcloud.amount,
-                color      : true,
-                start_color: theme.tagcloud.start,
-                end_color  : theme.tagcloud.end})
-              }}
+              {{ list_tags({style: 'list', orderby: 'length', order: -1}) }}
             </div>
           </div>
         {% elif page.type === 'about' %}
@@ -109,15 +70,21 @@
           </div>
         {% elif page.type === 'resources' %}
           <div class="resource-panel">
-            <span class="resource-panel-kicker">资源说明</span>
-            <p>这里将逐步整理链接、阅读路径与站外资料。</p>
+            {% if page.content %}{{ page.content }}{% endif %}
+            <nav class="resource-links" aria-label="站内资源">
+              <a href="{{ url_for('/categories/') }}">按分类找文章<span>{{ site.categories.length }} 个分类</span></a>
+              <a href="{{ url_for('/archives/') }}">按时间浏览<span>{{ site.posts.length }} 篇文章</span></a>
+              <a href="{{ url_for('/media/') }}">收听与观看<span>{{ media_items.length }} 期节目</span></a>
+              {% if config.feed.enable %}<a href="{{ url_for(config.feed.path) }}">订阅更新<span>RSS / Atom ↗</span></a>{% endif %}
+              <a href="{{ url_for(config.sitemap.path) }}">网站地图<span>XML ↗</span></a>
+            </nav>
           </div>
         {% elif page.type === 'media' %}
           <section class="media-archive" data-media-archive>
             {% if media_items.length %}
               <div class="media-toolbar" aria-label="筛选声像档案">
                 <label class="media-search">
-                  <i class="fa fa-search" aria-hidden="true"></i>
+
                   <span class="media-visually-hidden">搜索声像档案</span>
                   <input type="search" autocomplete="off" placeholder="搜索标题、平台或标签" data-media-search>
                 </label>
@@ -129,39 +96,36 @@
                   <article class="media-card{% if item.id === media_featured_id %} is-featured{% endif %}{% if item.embed %} has-player{% endif %}" data-media-card>
                     <div class="media-card-cover{% if item.embed %} has-embed{% elif not item.cover %} is-placeholder{% endif %}">
                       {% if item.embed %}
-                        <div class="media-card-player" data-media-player data-media-embed="{{ item.embed }}">
-                          <button class="media-player-launch" type="button" data-media-play aria-label="播放：{{ item.title }}">
+                        <div class="media-card-player" data-media-player data-media-embed="{{ item.embed | escape }}">
+                          <button class="media-player-launch" type="button" data-media-play aria-label="播放：{{ item.title | escape }}">
                             {% if item.cover %}
-                              <img class="media-cover-image is-loading" src="{{ item.cover }}" alt="" loading="{% if item.id === media_featured_id %}eager{% else %}lazy{% endif %}"{% if item.id === media_featured_id %} fetchpriority="high"{% endif %} referrerpolicy="no-referrer">
+                              <img class="media-cover-image is-loading" src="{{ item.cover | escape }}" alt="" loading="{% if item.id === media_featured_id %}eager{% else %}lazy{% endif %}"{% if item.id === media_featured_id %} fetchpriority="high"{% endif %} referrerpolicy="no-referrer">
                             {% endif %}
-                            <span class="media-player-play" aria-hidden="true"><i class="fa fa-play"></i></span>
+                            <span class="media-fallback" aria-hidden="true">{{ (item.episode or item.platform) | escape }} &nbsp; · &nbsp; {{ (item.duration) | escape }}</span>
+                            <span class="media-player-play" aria-hidden="true"></span>
                           </button>
                           <div class="media-player-frame" data-media-frame hidden></div>
                         </div>
                       {% elif item.cover %}
-                        <img src="{{ item.cover }}" alt="" loading="lazy" referrerpolicy="no-referrer">
-                      {% else %}
-                        <i class="fa fa-wave-square" aria-hidden="true"></i>
+                        <img src="{{ item.cover | escape }}" alt="" loading="lazy" referrerpolicy="no-referrer">
                       {% endif %}
                       {% if not item.embed %}<span class="media-card-kind">已归档</span>{% endif %}
                     </div>
                     <div class="media-card-content">
-                      <h2 class="media-card-title">{{ item.title }}</h2>
-                      {% if item.description %}<p class="media-card-description">{{ item.description }}</p>{% endif %}
+                      <h2 class="media-card-title">{{ item.title | escape }}</h2>
+                      {% if item.description %}<p class="media-card-description">{{ item.description | escape }}</p>{% endif %}
                       <div class="media-card-meta">
-                        {% if item.platform %}<span><i class="fa fa-satellite-dish" aria-hidden="true"></i>{{ item.platform }}</span>{% endif %}
-                        {% if item.date %}<time datetime="{{ item.date }}"><i class="far fa-calendar" aria-hidden="true"></i>{{ moment(item.date).locale('en').format('MMM DD, YYYY') }}</time>{% endif %}
-                        {% if item.duration %}<span><i class="far fa-clock" aria-hidden="true"></i>{{ item.duration }}</span>{% endif %}
+                        {% if item.platform %}<span>{{ item.platform | escape }}</span>{% endif %}
+                        {% if item.date %}<time datetime="{{ item.date }}">{{ moment(item.date).format('YYYY.MM.DD') }}</time>{% endif %}
+                        {% if item.duration %}<span>{{ item.duration | escape }}</span>{% endif %}
                       </div>
                       {% if item.tags and item.tags.length %}
                         <div class="media-card-tags" aria-label="标签">
-                          {% for tag in item.tags %}<span># {{ tag }}</span>{% endfor %}
+                          {% for tag in item.tags %}<span># {{ (tag) | escape }}</span>{% endfor %}
                         </div>
                       {% endif %}
                       {% if item.url %}
-                        <button class="media-card-action" type="button" data-media-open="{{ item.url }}">
-                          打开原页面 <i class="fa fa-arrow-right" aria-hidden="true"></i>
-                        </button>
+                        <a class="media-card-action" href="{{ item.url | escape }}" data-media-open>打开原页面 ↗</a>
                       {% else %}
                         <span class="media-card-action is-disabled">链接待补</span>
                       {% endif %}
@@ -177,13 +141,13 @@
               </div>
             {% else %}
               <div class="media-empty-state">
-                <i class="fa fa-wave-square" aria-hidden="true"></i>
+
                 <span>尚未收录声像</span>
                 <p>可在 <code>source/_data/archive.yml</code> 中添加第一条记录。</p>
               </div>
             {% endif %}
           </section>
-          <script src="{{ url_for('/js/media-archive.js') }}" defer></script>
+          <script src="{{ url_for('/js/media-archive.js') }}?v={{ theme.asset_version }}" defer></script>
         {% elif page.type === 'schedule' %}
           <div class="event-list">
           </div>
@@ -201,8 +165,4 @@
     {### END PAGE BLOCK ###}
     {######################}
 
-{% endblock %}
-
-{% block sidebar %}
-  {{ sidebar_template.render(true) }}
 {% endblock %}

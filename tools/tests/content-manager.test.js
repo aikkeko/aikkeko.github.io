@@ -28,16 +28,17 @@ test('manager saves with backup, rejects stale revisions, and refuses partial sa
   });
   let output = '';
   child.stderr.on('data', data => { output += data; });
+  child.stdout.on('data', data => { output += data; });
   t.after(async () => {
     child.kill(); await new Promise(resolve => child.exitCode !== null ? resolve() : child.once('exit', resolve));
     fs.rmSync(root, { recursive: true, force: true });
   });
   const base = `http://127.0.0.1:${port}`;
-  let snapshot;
+  let snapshot, lastError;
   for (let i = 0; i < 50; i++) {
-    try { snapshot = await (await fetch(base + '/api/data')).json(); break; } catch { await new Promise(resolve => setTimeout(resolve, 100)); }
+    try { snapshot = await (await fetch(base + '/api/data')).json(); break; } catch (error) { lastError = error; await new Promise(resolve => setTimeout(resolve, 100)); }
   }
-  assert.ok(snapshot?.revision, output);
+  assert.ok(snapshot?.revision, `${output}\n${lastError?.stack || ''}\n${JSON.stringify(snapshot)}`);
   snapshot.registry.articles['20260908_测试'].title = '改名';
   snapshot.registry.articles['20260908_测试'].description = '新的第一行\n新的第二行';
   const save = data => fetch(base + '/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: base }, body: JSON.stringify(data) });

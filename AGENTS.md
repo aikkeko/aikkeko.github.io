@@ -1,16 +1,21 @@
 # AGENTS.md - 博客项目代理配置
 
-## 当前维护约定（2026-09-10，优先于下方历史记录）
+## 当前维护约定（2026-12-28，优先于下方历史记录）
 
-- 当前版本为 `2026.09.10-01`，缓存为 `blog-v166`。版本唯一来源是 `site-version.json`；构建自动同步样式入口、基础样式版本标记、主题 asset_version 和 sw.js。保留隐藏版本标记，不恢复左上角的可见版本号。
+- 当前版本为 `2026.12.28-02`，缓存为 `blog-v170`。版本唯一来源是 `site-version.json`；构建自动同步样式入口、基础样式版本标记、主题 asset_version 和 sw.js。保留隐藏版本标记，不恢复左上角的可见版本号。
 - `npm run build` 包含元数据同步、清理构建和生成结果校验；`npm run deploy` 构建校验后普通快进推送到静态 `main` 分支，并验证 Pages 工作流，不使用强制推送。源码分支为 `master`。
 - 运行构建/部署前关闭 Hexo 预览进程，避免共享数据库与 public 目录的并发写入。具体操作参见 `MAINTENANCE.md`。
 - 文章关联使用 archive.yml 的固定 `id` / `post_file` 与文章 frontmatter 的 `article_id` / `source_key`。不得只按日期匹配，不得因改标题改变 URL。
 - 管理工具保存有版本冲突检查、备份与失败回滚；本地备份在 `.content-backups/`，不可发布。
+- 双击 `start-manager.cmd` 打开本地 HTML 内容工作台；支持正文、页面、声像、站点信息、文档导入及 JSON 内容包。`npm run manage:check` 在隔离副本中检查浏览器编辑和导入流程。
+- 管理台修改的文章标记 `body_source: editor`，`source/_posts` 为正文来源，Pipeline 不再用旧 Word/Markdown 重建或删除它。重新导入正文应通过管理台的“替换当前正文”，保留固定 ID 和 URL。
 - 内容导入、元数据同步与封面同步共用写入锁和备份；导入检查转换期间的源文档、目标文章及配置变更。导入失败返回非零状态，封面同步按节目 ID 合并最新配置，不覆盖整份旧快照。
 - 长文在构建时分段，完整 DOM 保留，不在浏览器初始化时重新搬动正文，不使用猜测高度占位。图片原生 `loading="lazy"`，不再依赖 lozad CDN。
 - Giscus 已启用，但首页不显示评论；第三方评论、播放器与 API 不进入 Service Worker 缓存。
 - 手机公共断点在 styles.styl 定义，窄屏几何集中于 `60-responsive.styl`。测试命令为 `npm test` 和 `npm run visual:check`；后者是真实视口模拟，不等同于真机或 Lighthouse 跑分。
+- 本地新版保留 Hexo 与 NexT 的内容接口。Gemini 使用顶栏、首页横幅与独立正文列，桌面右侧章节目录，窄屏原生折叠目录。请勿恢复旧侧栏滚动脚本。首页首屏保留可跳过的黑场，减少动态、锚点直达及历史返回时跳过。全站中文使用无衬线黑体，不使用宋体。
+- 使用 `npm run check` 做完整离线检查及发布预演。单独执行 `npm run perf:check` 做限速采样，`npm run review` 生成逐页报告。人工视觉分按版本复核，不能沿用成新版本的实测结果。
+- 图片派生文件在 `source/images/covers/`，含不发布的 `_manifest.json`。原文档修改后可运行 `npm run images:prepare`。不要改写旧图片地址、文章 ID 或 permalink。
 - themes/next 当前文件随主仓库跟踪；提交前以 `git ls-files` 的实际结果为准，不照搬历史子模块流程。
 
 ## Persona (角色)

@@ -140,6 +140,10 @@ class ContentPipeline {
     
     try {
       await this.loadArticleMetadata();
+      if (this.getArticleMetadata(filename).body_source === 'editor') {
+        console.log(`⏭️  正文由管理台维护，跳过旧源文档：${filename}`);
+        return;
+      }
       const metadataSnapshot = this.metadataSnapshot;
       const sourceSnapshot = store.readSnapshot(filePath);
       const outputFilename = this.generateOutputFilename(filename);
@@ -327,6 +331,7 @@ class ContentPipeline {
       const filename = path.basename(filePath);
       if (!this.isPublishableFilename(filename)) return;
       await this.loadArticleMetadata();
+      if (this.getArticleMetadata(filename).body_source === 'editor') return;
       const outputPath = path.resolve(this.options.outputPath, this.generateOutputFilename(filename));
       store.commitWrites(() => {
         store.assertUnchanged(this.metadataPath, this.metadataSnapshot);

@@ -1,5 +1,8 @@
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+{%- if is_post() or page.type === 'about' %}
+  <link rel="preload" href="{{ url_for('/fonts/book.woff2') }}" as="font" type="font/woff2" crossorigin>
+{%- endif %}
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="{{ theme.android_chrome_color }}">
 <meta name="generator" content="Hexo {{ hexo_version }}">
 
@@ -20,9 +23,9 @@
 <link rel="manifest" href="{{ url_for('/manifest.json') }}">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Aike · Echo">
-<meta name="application-name" content="Aike · Echo">
-<meta name="msapplication-TileColor" content="#1e2128">
+<meta name="apple-mobile-web-app-title" content="{{ config.title | escape }}">
+<meta name="application-name" content="{{ config.title | escape }}">
+<meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
 {%- if theme.favicon.ms_browserconfig %}
@@ -48,14 +51,10 @@
 
 <link rel="stylesheet" href="{{ url_for(theme.css) }}/main.css?v={{ theme.asset_version }}">
 
-{# The archive background is used by every page. Discover it before CSS
-   parsing so the homepage hero can paint as soon as the connection is ready. #}
-<link rel="preload" as="image" href="{{ url_for('/images/Z.A.T.O_02_ca04.jpg') }}" fetchpriority="high">
+{# The first <picture> is in the initial HTML with fetchpriority=high.
+   A separate fixed preload would double-download artwork on small screens. #}
 
 {{ next_font() }}
-
-{%- set font_awesome_uri = theme.vendors.fontawesome or next_vendors('font-awesome/css/all.min.css') %}
-<link rel="stylesheet" href="{{ font_awesome_uri }}">
 
 {%- if theme.fancybox %}
   {%- set fancybox_css_uri = theme.vendors.fancybox_css or next_vendors('//cdn.jsdelivr.net/gh/fancyapps/fancybox@3/dist/jquery.fancybox.min.css') %}
@@ -71,8 +70,6 @@
 
 {{ next_config() }}
 
-<script src="{{ url_for('/js/mobile-background.js') }}" defer></script>
-
 {# Service Worker Registration: disabled and cleaned on local preview #}
 <script>
 if ('serviceWorker' in navigator) {
@@ -82,12 +79,15 @@ if ('serviceWorker' in navigator) {
       /^192\.168\./.test(hostname) ||
       /^172\.(1[6-9]|2\d|3[01])\./.test(hostname) ||
       /\.local$/i.test(hostname);
-    var isLocalPreview = ['localhost', '127.0.0.1', '0.0.0.0', '::1'].indexOf(hostname) !== -1 || isPrivateNetwork;
+    var isLocalPreview = ['localhost', '127.0.0.1', '0.0.0.0', '::1', '[::1]'].indexOf(hostname) !== -1 || isPrivateNetwork;
 
     if (isLocalPreview) {
       navigator.serviceWorker.getRegistrations()
         .then(function(registrations) {
-          return Promise.all(registrations.map(function(registration) {
+          return Promise.all(registrations.filter(function(registration) {
+            var worker = registration.active || registration.waiting || registration.installing;
+            return worker && new URL(worker.scriptURL).pathname === '/sw.js';
+          }).map(function(registration) {
             return registration.unregister();
           }));
         })

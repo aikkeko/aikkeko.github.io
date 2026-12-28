@@ -1,17 +1,19 @@
 {%- set echo_social_image = page.header_image or page.cover or (page.photos[0] if page.photos and page.photos.length else null) %}
-{%- if not echo_social_image and is_home() %}
-  {%- set echo_social_image = '/images/Z.A.T.O_02_ca04.jpg' %}
-{%- endif %}
+{%- set echo_social_image = cover_url(echo_social_image) or theme.index_hero_image %}
 {{ open_graph({
   image: echo_social_image,
   twitter_card: 'summary_large_image' if echo_social_image else 'summary'
 }) }}
 
 {{ canonical() }}
+{% if is_post() or (is_home() and page.current == 1) %}
+  <script type="application/ld+json">{{ editorial_schema(page, is_post(), echo_social_image) }}</script>
+{% endif %}
 
-{# This partial is intentionally uncached, so article size is evaluated per page. #}
-{%- if is_post() and page.content and page.content.length > 3000 %}
-  <script src="{{ url_for('/js/long-text-loader.js') }}" defer></script>
+{# The build already segments articles. Only load the fallback progress keeper
+   when the main bookmark handler is disabled. #}
+{%- if not theme.bookmark.enable and is_post() and page.content and page.content.length > 3000 %}
+  <script src="{{ url_for('/js/long-text-loader.js') }}?v={{ theme.asset_version }}" defer></script>
 {%- endif %}
 
 {# Exports some front-matter variables to Front-End #}

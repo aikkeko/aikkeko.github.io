@@ -1,42 +1,16 @@
 {% extends '_layout.swig' %}
 {% import '_macro/post-collapse.swig' as post_template with context %}
-{% import '_macro/sidebar.swig' as sidebar_template with context %}
-
-{% block title %}分类：{{ page.category }} | {{ title }}{% endblock %}
-
+{% block title %}{{ page.category }}{% if page.current > 1 %} · 第 {{ page.current }} 页{% endif %} | {{ title }}{% endblock %}
 {% block class %}category{% endblock %}
-
 {% block content %}
-
-  {######################}
-  {### CATEGORY BLOCK ###}
-  {######################}
-  <div class="post-block">
-    {{ partial('_partials/page/identity-hero.swig', {
-      hero_class: 'category-detail-hero', hero_label: '分类文章', hero_kicker: 'CATEGORY RECORD',
-      hero_title: page.category, hero_desc: '收录在同一内容分类下的文章。',
-      hero_stats: [{ value: page.posts.length, label: '篇文章' }, { value: '分类', label: '记录' }]
-    }) }}
-
-    <div class="posts-collapse">
-      <div class="collection-title">
-        <h2 class="collection-header">
-          {{- page.category }}
-          <small>分类</small>
-        </h2>
-      </div>
-
-      {{ post_template.render(page.posts) }}
-    </div>
-  </div>
-  {##########################}
-  {### END CATEGORY BLOCK ###}
-  {##########################}
-
+  <header class="archive-hero page-identity-hero">
+    <h1>{{ page.category }}{% if page.current > 1 %}<small>第 {{ page.current }} 页</small>{% endif %}</h1>
+    <a href="{{ url_for('/categories/') }}">全部分类</a>
+  </header>
+  {% if page.posts.length == 1 %}
+    <div class="single-result">{{ partial('_partials/post/entry.swig', {post: page.posts.first(), single: true}) }}</div>
+  {% else %}
+    <div class="posts-collapse">{{ post_template.render(page.posts) }}</div>
+  {% endif %}
   {% include '_partials/pagination.swig' %}
-
-{% endblock %}
-
-{% block sidebar %}
-  {{ sidebar_template.render(false) }}
 {% endblock %}

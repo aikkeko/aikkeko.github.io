@@ -1,4 +1,4 @@
-/* global NexT, CONFIG, Velocity */
+/* global NexT, CONFIG */
 
 NexT.boot = {};
 
@@ -8,69 +8,28 @@ NexT.boot.registerEvents = function() {
   NexT.utils.registerCanIUseTag();
 
   // Mobile top menu bar.
-  document.querySelector('.site-nav-toggle .toggle').addEventListener('click', event => {
-    event.currentTarget.classList.toggle('toggle-close');
-    var siteNav = document.querySelector('.site-nav');
-    var animateAction = siteNav.classList.contains('site-nav-on') ? 'slideUp' : 'slideDown';
-    event.currentTarget.setAttribute('aria-expanded', String(!siteNav.classList.contains('site-nav-on')));
-
-    if (typeof Velocity === 'function') {
-      Velocity(siteNav, animateAction, {
-        duration: 200,
-        complete: function() {
-          siteNav.classList.toggle('site-nav-on');
-        }
-      });
-    } else {
-      siteNav.classList.toggle('site-nav-on');
-    }
-  });
-
-  var TAB_ANIMATE_DURATION = 200;
-  document.querySelectorAll('.sidebar-nav li').forEach((element, index) => {
-    element.addEventListener('click', event => {
-      var item = event.currentTarget;
-      var activeTabClassName = 'sidebar-nav-active';
-      var activePanelClassName = 'sidebar-panel-active';
-      if (item.classList.contains(activeTabClassName)) return;
-
-      var targets = document.querySelectorAll('.sidebar-panel');
-      var target = targets[index];
-      var currentTarget = targets[1 - index];
-      window.anime({
-        targets : currentTarget,
-        duration: TAB_ANIMATE_DURATION,
-        easing  : 'linear',
-        opacity : 0,
-        complete: () => {
-          // Prevent adding TOC to Overview if Overview was selected when close & open sidebar.
-          currentTarget.classList.remove(activePanelClassName);
-          target.style.opacity = 0;
-          target.classList.add(activePanelClassName);
-          window.anime({
-            targets : target,
-            duration: TAB_ANIMATE_DURATION,
-            easing  : 'linear',
-            opacity : 1
-          });
-        }
-      });
-
-      [...item.parentNode.children].forEach(element => {
-        element.classList.remove(activeTabClassName);
-      });
-      item.classList.add(activeTabClassName);
+  const menuButton = document.querySelector('.site-nav-toggle .toggle');
+  const siteNav = document.querySelector('.site-nav');
+  if (menuButton && siteNav) {
+    const setMenu = open => {
+      menuButton.classList.toggle('toggle-close', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+      siteNav.classList.toggle('site-nav-on', open);
+    };
+    menuButton.addEventListener('click', () => setMenu(!siteNav.classList.contains('site-nav-on')));
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !siteNav.classList.contains('site-nav-on') ||
+          document.querySelector('.search-pop-overlay.search-active')) return;
+      setMenu(false);
+      menuButton.focus();
     });
-  });
-
-  window.addEventListener('resize', NexT.utils.initSidebarDimension);
+  }
 
   window.addEventListener('hashchange', () => {
-    var tHash = location.hash;
-    if (tHash !== '' && !tHash.match(/%\S{2}/)) {
-      var target = document.querySelector(`.tabs ul.nav-tabs li a[href="${tHash}"]`);
-      target && target.click();
-    }
+    if (!location.hash) return;
+    const tabs = document.querySelectorAll('.tabs ul.nav-tabs li a[href^="#"]');
+    const target = [...tabs].find(tab => tab.hash === location.hash);
+    target?.click();
   });
 };
 
@@ -105,7 +64,6 @@ NexT.boot.motion = function() {
       .add(NexT.motion.middleWares.sidebar)
       .bootstrap();
   }
-  NexT.utils.updateSidebarPosition();
 };
 
 document.addEventListener('DOMContentLoaded', () => {

@@ -9,7 +9,8 @@ async function launchBrowser() {
   const executable = [process.env.CHROME_PATH,
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-    '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean).find(fs.existsSync);
+    '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium',
+    '/usr/bin/chromium-browser'].filter(Boolean).find(fs.existsSync);
   if (!executable) throw new Error('Set CHROME_PATH to an installed Chrome/Edge executable');
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'aike-browser-test-'));
   const child = spawn(executable, ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run',
@@ -60,7 +61,7 @@ async function launchBrowser() {
     }
     async function evaluate(expression) {
       const result = await call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
-      if (result.exceptionDetails) throw new Error(result.exceptionDetails.text);
+      if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
       return result.result.value;
     }
     await call('Page.enable'); await call('Runtime.enable');

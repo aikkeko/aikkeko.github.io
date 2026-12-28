@@ -9,17 +9,43 @@ test('offline directory lists newest existing page cache without creating old ca
   const html = fs.readFileSync(path.join(__dirname, '../../source/offline.html'), 'utf8');
   const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   for (const names of [['blog-v99-pages', 'blog-v166-pages', 'blog-v166-images'], []]) {
-    const list = { innerHTML: '' }, opened = [];
-    vm.runInNewContext(script, {
-      window: { caches: true }, navigator: {}, location: { hostname: 'aikkeko.github.io' }, URL,
-      document: { getElementById: () => list },
+    const opened = [];
+    const origin = 'https://aikkeko.github.io';
+    const article = origin + '/2026-09-10-test.html';
+    const list = { items: [], replaceChildren(...items) { this.items = items; } };
+    const document = {
+      getElementById: () => list,
+      createElement(tag) {
+        if (tag !== 'template') return { appendChild(child) { this.child = child; } };
+        return {
+          set innerHTML(source) {
+            const $ = require('cheerio').load(source);
+            this.content = { querySelector(selector) {
+              const target = $(selector);
+              if (!target.length) return null;
+              return { childNodes: target.contents().toArray().map(node => ({ textContent: $(node).text() })) };
+            } };
+          }
+        };
+      }
+    };
+    await vm.runInNewContext(script, {
+      window: { caches: true }, location: { origin }, URL, document,
       caches: { keys: async () => names, open: async name => {
-        opened.push(name); return { keys: async () => [{ url: 'https://aikkeko.github.io/2026-09-10-test.html' }] };
+        opened.push(name);
+        return {
+          keys: async () => [{ url: article }, { url: origin + '/archives/' }, {url: 'https://example.org/'}],
+          match: async req => new Response(req.url === article
+            ? '<h1 class="post-banner-title">随笔<span>引言 &amp; 结语</span></h1>' : '<h1>归档</h1>')
+        };
       } }
     });
-    await new Promise(resolve => setImmediate(resolve));
     assert.deepEqual(opened, names.length ? ['blog-v166-pages'] : []);
-    assert.ok(list.innerHTML.includes(names.length ? '2026-09-10-test' : '暂无已缓存文章'));
+    assert.equal(list.items.length, names.length ? 1 : 0);
+    if (names.length) {
+      assert.equal(list.items[0].child.href, article);
+      assert.equal(list.items[0].child.textContent, '随笔 | 引言 & 结语');
+    } else assert.match(html, /暂无已缓存文章/);
   }
 });
 

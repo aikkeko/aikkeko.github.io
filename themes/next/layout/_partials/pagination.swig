@@ -1,12 +1,12 @@
 {%- if page.prev or page.next %}
-  <nav class="pagination">
+  <nav class="pagination" aria-label="分页">
     {{
       paginator({
-        prev_text: '<i class="fa fa-angle-left" aria-label="' + __('accessibility.prev_page') + '"></i>',
-        next_text: '<i class="fa fa-angle-right" aria-label="' + __('accessibility.next_page') + '"></i>',
+        prev_text: '上一页',
+        next_text: '下一页',
         mid_size : 1,
         escape   : false
-      })
+      }) | replace('class="page-number current"', 'class="page-number current" aria-current="page"')
     }}
   </nav>
 {%- endif %}
