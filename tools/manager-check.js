@@ -58,13 +58,17 @@ async function main() {
     await browser.evaluate('document.querySelector("#body").value += "\\n\\n## 浏览器测试章节\\n\\n测试正文"; document.querySelector("#body").dispatchEvent(new Event("input",{bubbles:true}));');
     await delay(850);
     assert.equal(await browser.evaluate('Object.keys(localStorage).filter(key=>key.startsWith("aike-echo-editor-draft-v2/")).length'),1);
-    await browser.evaluate('document.querySelector(\'[data-view="split"]\').click()');
+    await browser.evaluate(`(() => {
+      const frame = document.querySelector('#preview');
+      frame.addEventListener('load', () => {
+        if (frame.srcdoc.includes('浏览器测试章节')) frame.dataset.testLoaded = 'yes';
+      });
+      document.querySelector('[data-view="split"]').click();
+    })()`);
     await until('document.querySelector("#preview").srcdoc.includes("浏览器测试章节")');
     assert.equal(await browser.evaluate('document.querySelector("#preview").getAttribute("sandbox")'),'');
-    await delay(800);
-    // Sandboxed srcdoc uses a separate process in modern Chrome.
-    const targets=await browser.call('Target.getTargets');
-    assert.ok(targets.targetInfos.some(target=>target.type==='iframe' && target.url==='about:srcdoc'),'preview iframe loaded');
+    // A sandboxed frame need not have a separate DevTools target.
+    await until('document.querySelector("#preview").dataset.testLoaded === "yes"');
     await browser.screenshot(path.join(artifacts,'editing.png'));
     await browser.evaluate('document.querySelector("#save").click()');
     await until('document.querySelector("#status").textContent.startsWith("已保存到项目")');

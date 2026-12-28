@@ -14,7 +14,10 @@ async function launchBrowser() {
   if (!executable) throw new Error('Set CHROME_PATH to an installed Chrome/Edge executable');
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'aike-browser-test-'));
   const child = spawn(executable, ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run',
-    '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
+    '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true });
+  let diagnostic = '';
+  child.stderr.setEncoding('utf8');
+  child.stderr.on('data', chunk => { diagnostic = (diagnostic + chunk).slice(-1500); });
   let socket;
   let spawnError;
   child.once('error', error => { spawnError = error; });
@@ -30,7 +33,10 @@ async function launchBrowser() {
     const portFile = path.join(profile, 'DevToolsActivePort');
     for (let i = 0; !fs.existsSync(portFile); i++) {
       if (spawnError) throw spawnError;
-      if (i > 100) throw new Error('Browser startup timed out');
+      if (child.exitCode !== null || child.signalCode || i > 300) {
+        const status = child.signalCode || (child.exitCode === null ? 'timeout' : 'exit ' + child.exitCode);
+        throw new Error(`Browser failed to start (${status}): ${executable}\n${diagnostic}`);
+      }
       await delay(100);
     }
     const port = fs.readFileSync(portFile, 'utf8').split('\n')[0];
