@@ -12,7 +12,6 @@
     const resultCount = archive.querySelector('[data-media-result-count]');
     const noResults = archive.querySelector('[data-media-no-results]');
     const reset = archive.querySelector('[data-media-reset]');
-    const recordLinks = Array.from(archive.querySelectorAll('[data-media-open]'));
     const players = Array.from(archive.querySelectorAll('[data-media-player]'));
     const coverImages = Array.from(archive.querySelectorAll('.media-cover-image'));
     const descriptions = Array.from(archive.querySelectorAll('.media-card-description'));
@@ -80,13 +79,6 @@
         if (search) search.focus();
       });
     }
-
-    recordLinks.forEach(button => {
-      button.addEventListener('click', () => {
-        const url = button.dataset.mediaOpen;
-        if (url) window.location.assign(url);
-      });
-    });
 
     function stopPlayer(player) {
       if (!player) return;

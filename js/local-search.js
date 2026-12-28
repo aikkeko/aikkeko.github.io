@@ -75,17 +75,20 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   };
 
-  // Highlight title and content
+  // Search data is plain text, including the snippets around each match.
+  const escapeText = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
   const highlightKeyword = (text, slice) => {
     let result = '';
     let prevEnd = slice.start;
     slice.hits.forEach(hit => {
-      result += text.substring(prevEnd, hit.position);
+      result += escapeText(text.substring(prevEnd, hit.position));
       let end = hit.position + hit.length;
-      result += `<b class="search-keyword">${text.substring(hit.position, end)}</b>`;
+      result += `<b class="search-keyword">${escapeText(text.substring(hit.position, end))}</b>`;
       prevEnd = end;
     });
-    result += text.substring(prevEnd, slice.end);
+    result += escapeText(text.substring(prevEnd, slice.end));
     return result;
   };
 
@@ -172,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (slicesOfTitle.length !== 0) {
             resultItem += `<li><a href="${url}" class="search-result-title">${highlightKeyword(title, slicesOfTitle[0])}</a>`;
           } else {
-            resultItem += `<li><a href="${url}" class="search-result-title">${title}</a>`;
+            resultItem += `<li><a href="${url}" class="search-result-title">${escapeText(title)}</a>`;
           }
 
           slicesOfContent.forEach(slice => {
@@ -190,9 +193,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
     if (keywords.length === 1 && keywords[0] === '') {
-      resultContent.innerHTML = '<div id="no-result"><i class="fa fa-search fa-5x"></i></div>';
+      resultContent.textContent = '输入关键词查找文章';
     } else if (resultItems.length === 0) {
-      resultContent.innerHTML = '<div id="no-result"><i class="far fa-frown fa-5x"></i></div>';
+      resultContent.textContent = '没有找到相关文章，试试更短的词。';
     } else {
       resultItems.sort((resultLeft, resultRight) => {
         if (resultLeft.searchTextCount !== resultRight.searchTextCount) {
@@ -231,9 +234,10 @@ document.addEventListener('DOMContentLoaded', () => {
         datas = datas.filter(data => data.title).map(data => {
           data.title = data.title.trim();
           data.content = data.content ? data.content.trim().replace(/<[^>]+>/g, '') : '';
-          data.url = decodeURIComponent(data.url).replace(/\/{2,}/g, '/');
+          const link = new URL(data.url, location.origin);
+          data.url = link.origin === location.origin ? escapeText(link.href) : '';
           return data;
-        });
+        }).filter(data => data.url);
         // Remove loading animation
         isfetched = true;
         inputEventFunction();
@@ -266,32 +270,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Handle and trigger popup window
+  const dialog = document.querySelector('.search-pop-overlay');
   document.querySelectorAll('.popup-trigger').forEach(element => {
     element.addEventListener('click', () => {
-      document.body.style.overflow = 'hidden';
-      document.querySelector('.search-pop-overlay').classList.add('search-active');
+      dialog.classList.add('search-active');
+      dialog.showModal();
       input.focus();
       if (!isfetched) fetchData();
     });
   });
 
-  // Monitor main search box
-  const onPopupClose = () => {
-    document.body.style.overflow = '';
-    document.querySelector('.search-pop-overlay').classList.remove('search-active');
-  };
-
-  document.querySelector('.search-pop-overlay').addEventListener('click', event => {
-    if (event.target === document.querySelector('.search-pop-overlay')) {
-      onPopupClose();
-    }
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.isComposing) return;
+    event.preventDefault();
+    dialog.close();
   });
-  document.querySelector('.popup-btn-close').addEventListener('click', onPopupClose);
-  window.addEventListener('pjax:success', onPopupClose);
-  window.addEventListener('keyup', event => {
-    if (event.key === 'Escape') {
-      onPopupClose();
-    }
+  dialog.addEventListener('close', () => dialog.classList.remove('search-active'));
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
   });
+  dialog.querySelector('.popup-btn-close').addEventListener('click', () => dialog.close());
+  window.addEventListener('pjax:success', () => dialog.close());
 });

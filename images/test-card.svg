@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse" y="20">
+      <path d="M0 40V0h40" stroke="#7b8796" stroke-width="2" fill="none"/>
+    </pattern>
+    <pattern id="stripes" width="8" height="40" patternUnits="userSpaceOnUse">
+      <rect width="4" height="40" fill="#d3d4d1"/>
+    </pattern>
+    <pattern id="scan" width="1" height="4" patternUnits="userSpaceOnUse">
+      <rect width="1" height="1" fill="#000" opacity=".28"/>
+    </pattern>
+    <radialGradient id="shade" r=".66">
+      <stop stop-color="#0c1927" stop-opacity="0"/>
+      <stop offset=".74" stop-color="#0c1927" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#040912" stop-opacity=".82"/>
+    </radialGradient>
+    <g id="target" stroke="#d5d6d1" fill="#303a48" stroke-width="2">
+      <circle r="34"/><path d="M-34 0a34 34 0 0 1 68 0" fill="#d5d6d1"/>
+    </g>
+  </defs>
+  <rect width="640" height="360" fill="#36414d"/>
+  <rect width="640" height="360" fill="url(#grid)"/>
+  <g fill="#121b24" stroke="#d5d6d1" stroke-width="2">
+    <rect x="20" y="20" width="600" height="320" fill="none"/>
+    <circle cx="320" cy="180" r="167"/>
+    <circle cx="320" cy="180" r="149" fill="url(#grid)"/>
+  </g>
+  <use href="#target" transform="translate(80 80)"/>
+  <use href="#target" transform="translate(560 80) rotate(90)"/>
+  <use href="#target" transform="translate(80 280) rotate(270)"/>
+  <use href="#target" transform="translate(560 280) rotate(180)"/>
+  <path fill="#10151b" d="M40 140h560v80H40zM160 276h320v70H160z"/>
+  <path fill="url(#stripes)" d="M40 148h128v64H40zM472 148h128v64H472zM240 232h160v36H240z"/>
+  <path stroke-width="40" stroke-dasharray="40 40" stroke="#e3e0d3" d="M220 96h200"/>
+  <path stroke-width="40" stroke-dasharray="40 40" stroke="#818b92" d="M260 96h120"/>
+  <path stroke-width="3" stroke="#ec8858" d="M320 48v78M186 180h40m188 0h40"/>
+  <rect width="640" height="360" fill="url(#scan)"/>
+  <rect width="640" height="360" fill="url(#shade)"/>
+</svg>

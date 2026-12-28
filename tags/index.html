@@ -2,13 +2,13 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
-<meta name="theme-color" content="#1e2128">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11151d">
 <meta name="generator" content="Hexo 5.4.0">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/branding/aike-echo-logo-180.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/branding/aike-echo-logo-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/branding/aike-echo-logo-16.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#1e2128">
+  <link rel="mask-icon" href="/images/logo.svg" color="#11151d">
 
 
 <link rel="manifest" href="/manifest.json">
@@ -16,23 +16,19 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Aike · Echo">
 <meta name="application-name" content="Aike · Echo">
-<meta name="msapplication-TileColor" content="#1e2128">
+<meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026091001">
+<link rel="stylesheet" href="/css/main.css?v=2026122802">
 
 
-<link rel="preload" as="image" href="/images/Z.A.T.O_02_ca04.jpg" fetchpriority="high">
 
 
-<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
 
 <script id="hexo-configurations">
     var NexT = window.NexT || {};
     var CONFIG = {"hostname":"aikkeko.github.io","root":"/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"always","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":true,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.json"};
   </script>
-
-<script src="/js/mobile-background.js" defer></script>
 
 
 <script>
@@ -43,12 +39,15 @@ if ('serviceWorker' in navigator) {
       /^192\.168\./.test(hostname) ||
       /^172\.(1[6-9]|2\d|3[01])\./.test(hostname) ||
       /\.local$/i.test(hostname);
-    var isLocalPreview = ['localhost', '127.0.0.1', '0.0.0.0', '::1'].indexOf(hostname) !== -1 || isPrivateNetwork;
+    var isLocalPreview = ['localhost', '127.0.0.1', '0.0.0.0', '::1', '[::1]'].indexOf(hostname) !== -1 || isPrivateNetwork;
 
     if (isLocalPreview) {
       navigator.serviceWorker.getRegistrations()
         .then(function(registrations) {
-          return Promise.all(registrations.map(function(registration) {
+          return Promise.all(registrations.filter(function(registration) {
+            var worker = registration.active || registration.waiting || registration.installing;
+            return worker && new URL(worker.scriptURL).pathname === '/sw.js';
+          }).map(function(registration) {
             return registration.unregister();
           }));
         })
@@ -90,12 +89,15 @@ if ('serviceWorker' in navigator) {
 <meta property="og:site_name" content="Aike · Echo">
 <meta property="og:description" content="你找到祈祷的意义了吗？">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aikkeko.github.io/images/Z.A.T.O_02_ca04.jpg">
 <meta property="article:published_time" content="2021-12-11T07:37:57.000Z">
 <meta property="article:modified_time" content="2026-07-29T00:45:40.405Z">
 <meta property="article:author" content="AikeKo">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aikkeko.github.io/images/Z.A.T.O_02_ca04.jpg">
 
 <link rel="canonical" href="https://aikkeko.github.io/tags/">
+
 
 
 
@@ -110,7 +112,6 @@ if ('serviceWorker' in navigator) {
   };
 </script>
 
-    
 
   <title>标签 | Aike · Echo
 </title>
@@ -123,24 +124,13 @@ if ('serviceWorker' in navigator) {
 
   <noscript>
   <style>
-  .use-motion .brand,
-  .use-motion .menu-item,
-  .sidebar-inner,
-  .use-motion .post-block,
-  .use-motion .pagination,
-  .use-motion .comments,
-  .use-motion .post-header,
-  .use-motion .post-body,
-  .use-motion .collection-header { opacity: initial; }
-
-  .use-motion .site-title,
-  .use-motion .site-subtitle {
-    opacity: initial;
-    top: initial;
-  }
-
-  .use-motion .logo-line-before i { left: initial; }
-  .use-motion .logo-line-after i { right: initial; }
+    .header { position: static; }
+    .header-inner { display: block; }
+    .header .site-nav { display: block; position: static; }
+    .header .menu { display: flex; flex-wrap: wrap; }
+    .header .site-nav-right, .header .site-nav-toggle, .header .menu-item-search,
+    .book-mark-link, .reading-progress-bar, .media-toolbar { display: none; }
+    .media-card-description:not(.is-expanded) { display: block; }
   </style>
 </noscript>
 
@@ -148,79 +138,71 @@ if ('serviceWorker' in navigator) {
 </head>
 
 <body class="" itemscope itemtype="http://schema.org/WebPage">
+  <a class="skip-link" href="#main">跳至正文</a>
   <div class="container">
-    <div class="zato-background-quotes" aria-hidden="true">
-      <span class="zato-quote zato-quote-left">ALL STORIES ARE LOST PROPERTY</span>
-      <span class="zato-quote zato-quote-right">THE LAST ARCHIVE REMAINS OPEN</span>
-      <span class="zato-quote zato-quote-top">PLEASE RETURN BORROWED DREAMS</span>
-      <span class="zato-quote zato-quote-mid">MEMORY IS AN INDEX WITHOUT A MAP</span>
-      <span class="zato-quote zato-quote-bottom">NO REFUNDS AFTER THE END OF THE WORLD</span>
-      <span class="zato-quote zato-quote-code">WATER &amp; BISCUIT / AISLE 30</span>
-    </div>
-    <div class="headband"></div>
-
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <button type="button" class="toggle" aria-expanded="false" aria-label="切换导航栏">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
-    </button>
-  </div>
+  <a href="/" class="brand" rel="start" aria-label="Aike · Echo">
+      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt="">
+    <span class="site-title">Aike · Echo</span>
+  </a>
+    <div class="site-nav-right">
+      <button type="button" class="toggle popup-trigger" aria-haspopup="dialog" aria-label="搜索">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+  <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg>
 
-  <div class="site-meta custom-logo">
-      <a href="/" class="site-logo-link" rel="start" aria-label="Aike · Echo">
-        <img class="custom-logo-image" src="/images/branding/aike-echo-logo-180.png" alt="">
-      </a>
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <span class="site-title">Aike · Echo</span>
-      <span class="logo-line-after"><i></i></span>
-    </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-        <i class="fa fa-search fa-fw fa-lg"></i>
+      </button>
     </div>
+  <div class="site-nav-toggle">
+    <button type="button" class="toggle" aria-controls="navigation" aria-expanded="false" aria-label="切换导航栏">
+      <span class="toggle-line"></span><span class="toggle-line"></span>
+    </button>
   </div>
 </div>
 
 
 
 
-<nav class="site-nav">
+<nav class="site-nav" id="navigation" aria-label="主导航">
   <ul id="menu" class="main-menu menu">
         <li class="menu-item menu-item-home">
 
-    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
-
-  </li>
-        <li class="menu-item menu-item-about">
-
-    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
-
-  </li>
-        <li class="menu-item menu-item-tags">
-
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a>
+    <a href="/" rel="section">首页</a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+    <a href="/archives/" rel="section">归档</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section">分类</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section">标签</a>
 
   </li>
         <li class="menu-item menu-item-media">
 
-    <a href="/media/" rel="section"><i class="fa fa-headphones fa-fw"></i>声像</a>
+    <a href="/media/" rel="section">声像</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section">关于</a>
 
   </li>
       <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
-        </a>
+        <button class="popup-trigger" type="button" aria-haspopup="dialog">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+  <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg>
+搜索
+        </button>
       </li>
   </ul>
 </nav>
@@ -229,52 +211,38 @@ if ('serviceWorker' in navigator) {
     </header>
 
     
-  <div class="back-to-top">
-    <i class="fa fa-arrow-up"></i>
-    <span>0%</span>
+  <div class="back-to-top" role="button" tabindex="-1" aria-label="返回顶部">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-8 8 8M12 3v18"/></svg>
+    
   </div>
   <div class="reading-progress-bar"></div>
-  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
 
 
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
       <div class="main-inner">
         <div class="content-wrap">
           
   
   
 
-          <div class="content page posts-expand">
+          <div class="content page page-tags posts-expand">
             
     
     
     
     <div class="post-block" lang="zh-CN">
-        <section class="page-identity-hero tag-index-hero" aria-label="标签索引">
-  <div class="page-hero-kicker">TAG DIRECTORY</div>
-  <h1 class="page-hero-title">标签索引</h1>
-  <p class="page-hero-desc">按照主题与内容线索查找文章。</p>
-  
-    <div class="page-hero-stats">
-      
-        <span><strong>19</strong> 个标签</span>
-      
-        <span><strong>20</strong> 篇文章</span>
-      
-    </div>
-  
-</section>
-
-      
-      
-      
+      <header class="page-identity-hero">
+          <h1>标签</h1>
+          
+      </header>
       <div class="post-body">
+        
           <div class="tag-cloud tag-index-panel">
             <div class="tag-cloud-title">
               共收录 19 个标签
             </div>
             <div class="tag-cloud-tags">
-              <a href="/tags/CARNIVAL/" style="font-size: 12px; color: #ccc">CARNIVAL</a> <a href="/tags/Cross-Game/" style="font-size: 12px; color: #ccc">Cross Game</a> <a href="/tags/EVA/" style="font-size: 12px; color: #ccc">EVA</a> <a href="/tags/Narcissu/" style="font-size: 12px; color: #ccc">Narcissu</a> <a href="/tags/Z-A-T-O/" style="font-size: 12px; color: #ccc">Z.A.T.O</a> <a href="/tags/%E3%82%AD%E3%83%A9%E2%98%86%E3%82%AD%E3%83%A9/" style="font-size: 12px; color: #ccc">キラ☆キラ</a> <a href="/tags/%E4%BD%A0%E7%9A%84%E6%95%85%E4%BA%8B/" style="font-size: 12px; color: #ccc">你的故事</a> <a href="/tags/%E5%8D%A1%E6%8B%89%E9%A9%AC%E4%BD%90%E5%A4%AB%E5%85%84%E5%BC%9F/" style="font-size: 12px; color: #ccc">卡拉马佐夫兄弟</a> <a href="/tags/%E5%96%A7%E5%93%97%E4%B8%8E%E9%AA%9A%E5%8A%A8/" style="font-size: 12px; color: #ccc">喧哗与骚动</a> <a href="/tags/%E5%9C%B0%E4%B8%8B%E5%AE%A4%E6%89%8B%E8%AE%B0/" style="font-size: 12px; color: #ccc">地下室手记</a> <a href="/tags/%E6%80%BB%E7%BB%93/" style="font-size: 12px; color: #ccc">总结</a> <a href="/tags/%E6%88%91%E7%9A%84%E9%9D%92%E6%98%A5%E6%81%8B%E7%88%B1%E7%89%A9%E8%AF%AD%E6%9E%9C%E7%84%B6%E6%9C%89%E9%97%AE%E9%A2%98/" style="font-size: 30px; color: #111">我的青春恋爱物语果然有问题</a> <a href="/tags/%E6%AD%BB%E4%BA%A1%E6%90%81%E6%B5%85/" style="font-size: 12px; color: #ccc">死亡搁浅</a> <a href="/tags/%E6%AD%BB%E5%B1%8B%E6%89%8B%E8%AE%B0/" style="font-size: 12px; color: #ccc">死屋手记</a> <a href="/tags/%E7%94%9F%E6%B4%BB/" style="font-size: 12px; color: #ccc">生活</a> <a href="/tags/%E7%99%BD%E7%97%B4/" style="font-size: 12px; color: #ccc">白痴</a> <a href="/tags/%E7%A5%9E%E7%9A%84%E8%AE%B0%E4%BA%8B%E6%9C%AC/" style="font-size: 12px; color: #ccc">神的记事本</a> <a href="/tags/%E7%A6%BB%E5%88%AB%E7%9A%84%E9%92%A2%E7%90%B4%E5%A5%8F%E9%B8%A3%E6%9B%B2/" style="font-size: 12px; color: #ccc">离别的钢琴奏鸣曲</a> <a href="/tags/%E8%A5%BF%E5%8E%862236/" style="font-size: 12px; color: #ccc">西历2236</a>
+              <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%88%91%E7%9A%84%E9%9D%92%E6%98%A5%E6%81%8B%E7%88%B1%E7%89%A9%E8%AF%AD%E6%9E%9C%E7%84%B6%E6%9C%89%E9%97%AE%E9%A2%98/" rel="tag">我的青春恋爱物语果然有问题</a><span class="tag-list-count">2</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E3%82%AD%E3%83%A9%E2%98%86%E3%82%AD%E3%83%A9/" rel="tag">キラ☆キラ</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%A6%BB%E5%88%AB%E7%9A%84%E9%92%A2%E7%90%B4%E5%A5%8F%E9%B8%A3%E6%9B%B2/" rel="tag">离别的钢琴奏鸣曲</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%A5%9E%E7%9A%84%E8%AE%B0%E4%BA%8B%E6%9C%AC/" rel="tag">神的记事本</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/CARNIVAL/" rel="tag">CARNIVAL</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Narcissu/" rel="tag">Narcissu</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/EVA/" rel="tag">EVA</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%BD%A0%E7%9A%84%E6%95%85%E4%BA%8B/" rel="tag">你的故事</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%99%BD%E7%97%B4/" rel="tag">白痴</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Cross-Game/" rel="tag">Cross Game</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%8D%A1%E6%8B%89%E9%A9%AC%E4%BD%90%E5%A4%AB%E5%85%84%E5%BC%9F/" rel="tag">卡拉马佐夫兄弟</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%96%A7%E5%93%97%E4%B8%8E%E9%AA%9A%E5%8A%A8/" rel="tag">喧哗与骚动</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%AD%BB%E5%B1%8B%E6%89%8B%E8%AE%B0/" rel="tag">死屋手记</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%9C%B0%E4%B8%8B%E5%AE%A4%E6%89%8B%E8%AE%B0/" rel="tag">地下室手记</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%80%BB%E7%BB%93/" rel="tag">总结</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%94%9F%E6%B4%BB/" rel="tag">生活</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%A5%BF%E5%8E%862236/" rel="tag">西历2236</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%AD%BB%E4%BA%A1%E6%90%81%E6%B5%85/" rel="tag">死亡搁浅</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Z-A-T-O/" rel="tag">Z.A.T.O</a><span class="tag-list-count">1</span></li></ul>
             </div>
           </div>
         
@@ -316,77 +284,6 @@ if ('serviceWorker' in navigator) {
 </script>
 
         </div>
-          
-  
-  <div class="toggle sidebar-toggle">
-    <span class="toggle-line toggle-line-first"></span>
-    <span class="toggle-line toggle-line-middle"></span>
-    <span class="toggle-line toggle-line-last"></span>
-  </div>
-
-  <aside class="sidebar">
-    <div class="sidebar-inner">
-
-      <ul class="sidebar-nav motion-element">
-        <li class="sidebar-nav-toc">
-          文章目录
-        </li>
-        <li class="sidebar-nav-overview">
-          站点概览
-        </li>
-      </ul>
-
-      <!--noindex-->
-      <div class="post-toc-wrap sidebar-panel">
-      </div>
-      <!--/noindex-->
-
-      <div class="site-overview-wrap sidebar-panel">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="AikeKo"
-      src="/images/avatar.gif">
-  <p class="site-author-name" itemprop="name">AikeKo</p>
-  <div class="site-description" itemprop="description">你找到祈祷的意义了吗？</div>
-</div>
-<div class="site-state-wrap motion-element">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-          <a href="/archives/">
-        
-          <span class="site-state-item-count">20</span>
-          <span class="site-state-item-name">日志</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-tags">
-            <a href="/tags/">
-          
-        <span class="site-state-item-count">19</span>
-        <span class="site-state-item-name">标签</span></a>
-      </div>
-      <div class="site-state-item site-state-media">
-          <a href="/media/">
-        
-          <span class="site-state-item-count">9</span>
-          <span class="site-state-item-name">声像</span>
-        </a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author motion-element">
-      <span class="links-of-author-item">
-        <a href="https://github.com/aikkeko" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;aikkeko" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i></a>
-      </span>
-  </div>
-
-
-
-      </div>
-
-    </div>
-  </aside>
-  <div id="sidebar-dimmer"></div>
-
-
       </div>
     </main>
 
@@ -395,38 +292,30 @@ if ('serviceWorker' in navigator) {
         
 
         
-
-<p class="footer-signoff">THE SIGNAL RESTS. THE ECHO REMAINS.</p>
-<div class="copyright">
+<div class="footer-row">
   
-  &copy; 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">AikeKo</span>
+  <span>&copy; 2026 AikeKo</span>
+  <nav aria-label="页脚">
+    <a href="/resources/">资源</a>
+      <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
+    <a href="/atom.xml">RSS 订阅</a>
+  </nav>
 </div>
-  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  <div class="powered-by">
+    <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> · <a href="https://theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT</a>
   </div>
-
-
-
 
         
 <div class="busuanzi-count">
   <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
     <span class="post-meta-item" id="busuanzi_container_site_uv" style="display: none;">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-user"></i>
-      </span>
+      访客
       <span class="site-uv" title="总访客量">
         <span id="busuanzi_value_site_uv"></span>
       </span>
     </span>
     <span class="post-meta-item" id="busuanzi_container_site_pv" style="display: none;">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-eye"></i>
-      </span>
+      浏览
       <span class="site-pv" title="总访问量">
         <span id="busuanzi_value_site_pv"></span>
       </span>
@@ -445,46 +334,28 @@ if ('serviceWorker' in navigator) {
   </div>
 
   
-  <div class="search-pop-overlay">
+  <dialog class="search-pop-overlay" aria-label="搜索文章">
     <div class="popup search-popup">
         <div class="search-header">
-  <span class="search-icon">
-    <i class="fa fa-search"></i>
-  </span>
-  <div class="search-input-container">
-    <input autocomplete="off" autocapitalize="off"
-           placeholder="搜索..." spellcheck="false"
-           type="search" class="search-input">
-  </div>
-  <span class="popup-btn-close">
-    <i class="fa fa-times-circle"></i>
-  </span>
+  <button type="button" class="search-icon" aria-label="搜索"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+  <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg>
+</button>
+  <input autocomplete="off" autocapitalize="off" autofocus maxlength="120"
+         aria-label="搜索标题或正文" placeholder="搜索标题或正文" spellcheck="false"
+         type="search" class="search-input">
+  <button type="button" aria-label="关闭搜索" class="popup-btn-close">×</button>
 </div>
-<div id="search-result">
-  <div id="no-result">
-    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
-  </div>
-</div>
+<div id="search-result" aria-live="polite"></div>
 
     </div>
-  </div>
+  </dialog>
 
 
   
 
 
-  <script src="/lib/anime.min.js"></script>
-
-<script src="/js/utils.js"></script>
-
-
-<script src="/js/schemes/pisces.js"></script>
-
-
-<script src="/js/next-boot.js"></script>
-
-<script src="/js/bookmark.js"></script>
-
+<script src="/js/utils.js?v=2026122802"></script><script src="/js/next-boot.js?v=2026122802"></script>
 
 
 
@@ -493,9 +364,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  
-<script src="/js/local-search.js"></script>
-
+  <script src="/js/local-search.js?v=2026122802"></script>
 
 
 

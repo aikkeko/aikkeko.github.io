@@ -135,33 +135,53 @@ NexT.utils = {
   },
 
   registerScrollPercent: function() {
-    var THRESHOLD = 50;
-    var backToTop = document.querySelector('.back-to-top');
-    var readingProgressBar = document.querySelector('.reading-progress-bar');
-    // For init back to top in sidebar if page was scrolled after page refresh.
-    window.addEventListener('scroll', () => {
-      if (backToTop || readingProgressBar) {
-        var docHeight = document.querySelector('.container').offsetHeight;
-        var winHeight = window.innerHeight;
-        var contentVisibilityHeight = docHeight > winHeight ? docHeight - winHeight : document.body.scrollHeight - winHeight;
-        var scrollPercent = Math.min(100 * window.scrollY / contentVisibilityHeight, 100);
-        if (backToTop) {
-          backToTop.classList.toggle('back-to-top-on', window.scrollY > THRESHOLD);
-          backToTop.querySelector('span').innerText = Math.round(scrollPercent) + '%';
-        }
-        if (readingProgressBar) {
-          readingProgressBar.style.width = scrollPercent.toFixed(2) + '%';
-        }
+    const backToTop = document.querySelector('.back-to-top');
+    const bar = document.querySelector('.reading-progress-bar');
+    if (!backToTop && !bar) return;
+    const label = CONFIG.back2top.scrollpercent && backToTop && backToTop.querySelector('span');
+    let pending = false;
+    let visible;
+    const update = () => {
+      pending = false;
+      const scroller = document.scrollingElement || document.documentElement;
+      const range = scroller.scrollHeight - scroller.clientHeight;
+      const fraction = range > 0 ? Math.max(0, Math.min(window.scrollY / range, 1)) : 0;
+      const show = window.scrollY > 50;
+      if (bar) bar.style.transform = `scaleX(${fraction})`;
+      if (backToTop && visible !== show) {
+        visible = show;
+        backToTop.classList.toggle('back-to-top-on', show);
+        backToTop.tabIndex = show ? 0 : -1;
       }
-    });
+      if (label) {
+        const percent = Math.round(fraction * 100) + '%';
+        if (label.textContent !== percent) label.textContent = percent;
+      }
+    };
+    const schedule = () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(update);
+    };
+    // Scale the bar without relaying out the page on every scroll event.
+    if (bar) {
+      bar.style.transformOrigin = 'left';
+      bar.style.transform = 'scaleX(0)';
+      bar.style.width = '100%';
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+    schedule();
 
-    backToTop && backToTop.addEventListener('click', () => {
-      window.anime({
-        targets  : document.scrollingElement,
-        duration : 500,
-        easing   : 'linear',
-        scrollTop: 0
-      });
+    if (!backToTop) return;
+    backToTop.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      backToTop.click();
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
   },
 
@@ -199,12 +219,14 @@ NexT.utils = {
 
   registerCanIUseTag: function() {
     // Get responsive height passed from iframe.
-    window.addEventListener('message', ({ data }) => {
-      if ((typeof data === 'string') && data.includes('ciu_embed')) {
-        var featureID = data.split(':')[1];
-        var height = data.split(':')[2];
-        document.querySelector(`iframe[data-feature=${featureID}]`).style.height = parseInt(height, 10) + 5 + 'px';
-      }
+    const frames = [...document.querySelectorAll('iframe[data-feature]')];
+    if (!frames.length) return;
+    window.addEventListener('message', ({ data, source }) => {
+      if (typeof data !== 'string' || !data.includes('ciu_embed')) return;
+      const [, feature, height] = data.split(':');
+      const frame = frames.find(item => item.contentWindow === source && item.dataset.feature === feature);
+      const pixels = parseInt(height, 10);
+      if (frame && pixels > 0) frame.style.height = (pixels + 5) + 'px';
     }, false);
   },
 
@@ -214,7 +236,10 @@ NexT.utils = {
       if (!target) return;
       var isSamePath = target.pathname === location.pathname || target.pathname === location.pathname.replace('index.html', '');
       var isSubPath = !CONFIG.root.startsWith(target.pathname) && location.pathname.startsWith(target.pathname);
-      element.classList.toggle('menu-item-active', target.hostname === location.hostname && (isSamePath || isSubPath));
+      const active = target.hostname === location.hostname && (isSamePath || isSubPath);
+      element.classList.toggle('menu-item-active', active);
+      if (active) target.setAttribute('aria-current', isSamePath ? 'page' : 'location');
+      else target.removeAttribute('aria-current');
     });
   },
 
@@ -232,83 +257,73 @@ NexT.utils = {
   },
 
   registerSidebarTOC: function() {
-    const navItems = document.querySelectorAll('.post-toc li');
-    const sections = [...navItems].map(element => {
-      var link = element.querySelector('a.nav-link');
-      var target = document.getElementById(decodeURI(link.getAttribute('href')).replace('#', ''));
-      // TOC item animation navigate.
-      link.addEventListener('click', event => {
-        event.preventDefault();
-        var offset = target.getBoundingClientRect().top + window.scrollY;
-        window.anime({
-          targets  : document.scrollingElement,
-          duration : 500,
-          easing   : 'linear',
-          scrollTop: offset + 10
-        });
-      });
-      return target;
-    });
-
-    var tocElement = document.querySelector('.post-toc-wrap');
-    function activateNavByIndex(target) {
-      if (target.classList.contains('active-current')) return;
-
-      document.querySelectorAll('.post-toc .active').forEach(element => {
-        element.classList.remove('active', 'active-current');
-      });
-      target.classList.add('active', 'active-current');
-      var parent = target.parentNode;
-      while (!parent.matches('.post-toc')) {
-        if (parent.matches('li')) parent.classList.add('active');
-        parent = parent.parentNode;
-      }
-      // Scrolling to center active TOC element if TOC content is taller then viewport.
-      window.anime({
-        targets  : tocElement,
-        duration : 200,
-        easing   : 'linear',
-        scrollTop: tocElement.scrollTop - (tocElement.offsetHeight / 2) + target.getBoundingClientRect().top - tocElement.getBoundingClientRect().top
+    const wrap = document.querySelector('.post-toc-wrap');
+    if (!wrap) return;
+    const desktop = window.matchMedia('(min-width: 992px)');
+    if (wrap.matches('details')) {
+      wrap.open = desktop.matches;
+      desktop.addEventListener('change', event => { wrap.open = event.matches; });
+      // Collapse before native fragment navigation computes the target scroll
+      // offset. This preserves the URL, history and scroll-margin-top.
+      wrap.addEventListener('click', event => {
+        if (!desktop.matches && !event.defaultPrevented && !event.ctrlKey && !event.metaKey &&
+            !event.shiftKey && !event.altKey && event.target.closest('a[href^="#"]')) wrap.open = false;
       });
     }
 
-    function findIndex(entries) {
-      let index = 0;
-      let entry = entries[index];
-      if (entry.boundingClientRect.top > 0) {
-        index = sections.indexOf(entry.target);
-        return index === 0 ? 0 : index - 1;
-      }
-      for (; index < entries.length; index++) {
-        if (entries[index].boundingClientRect.top <= 0) {
-          entry = entries[index];
-        } else {
-          return sections.indexOf(entry.target);
+    if (!('IntersectionObserver' in window)) return;
+    const links = new Map();
+    for (const link of wrap.querySelectorAll('.post-toc a[href^="#"]')) {
+      try {
+        const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        if (heading) links.set(heading, link);
+      } catch (_) { /* Invalid fragments leave other chapters usable. */ }
+    }
+    const headings = [...links.keys()];
+    if (!headings.length) return;
+    let active;
+    let observer;
+    let margin;
+    const observe = () => {
+      // Observe all headings above the reading line. The set of passed
+      // headings handles both large jumps and reverse scrolling.
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const offset = parseFloat(getComputedStyle(headings[0]).scrollMarginTop) || 0;
+      const line = Math.round(padding + offset) + 2;
+      const top = Math.ceil(document.documentElement.scrollHeight / 10000) * 10000;
+      const nextMargin = `${top}px 0px ${line - window.innerHeight}px 0px`;
+      if (margin === nextMargin) return;
+      margin = nextMargin;
+      observer?.disconnect();
+      const passed = new Set();
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => entry.isIntersecting ? passed.add(entry.target) : passed.delete(entry.target));
+        let index = headings.length - 1;
+        while (index > 0 && !passed.has(headings[index])) index--;
+        const link = links.get(headings[index]);
+        if (link === active) return;
+        active?.removeAttribute('aria-current');
+        active = link;
+        wrap.querySelectorAll('li.active').forEach(item => item.classList.remove('active', 'active-current'));
+        link.setAttribute('aria-current', 'location');
+        let item = link.closest('li');
+        item?.classList.add('active-current');
+        while (item && wrap.contains(item)) {
+          item.classList.add('active');
+          item = item.parentElement.closest('li');
         }
-      }
-      return sections.indexOf(entry.target);
-    }
-
-    function createIntersectionObserver(marginTop) {
-      marginTop = Math.floor(marginTop + 10000);
-      let intersectionObserver = new IntersectionObserver((entries, observe) => {
-        let scrollHeight = document.documentElement.scrollHeight + 100;
-        if (scrollHeight > marginTop) {
-          observe.disconnect();
-          createIntersectionObserver(scrollHeight);
-          return;
+        if (desktop.matches && wrap.scrollHeight > wrap.clientHeight) {
+          const rect = link.getBoundingClientRect(), box = wrap.getBoundingClientRect();
+          if (rect.top < box.top || rect.bottom > box.bottom) {
+            wrap.scrollTop += rect.top - box.top - (wrap.clientHeight - rect.height) / 2;
+          }
         }
-        let index = findIndex(entries);
-        activateNavByIndex(navItems[index]);
-      }, {
-        rootMargin: marginTop + 'px 0px -100% 0px',
-        threshold : 0
-      });
-      sections.forEach(element => {
-        element && intersectionObserver.observe(element);
-      });
-    }
-    createIntersectionObserver(document.documentElement.scrollHeight);
+      }, { rootMargin: margin });
+      headings.forEach(heading => observer.observe(heading));
+    };
+    observe();
+    window.addEventListener('resize', observe);
+    if ('ResizeObserver' in window) new ResizeObserver(observe).observe(document.body);
   },
 
   hasMobileUA: function() {
@@ -335,53 +350,6 @@ NexT.utils = {
     let supportsPdfMimeType = typeof navigator.mimeTypes['application/pdf'] !== 'undefined';
     let isIOS = /iphone|ipad|ipod/i.test(ua.toLowerCase());
     return isFirefoxWithPDFJS || (supportsPdfMimeType && !isIOS);
-  },
-
-  /**
-   * Init Sidebar & TOC inner dimensions on all pages and for all schemes.
-   * Need for Sidebar/TOC inner scrolling if content taller then viewport.
-   */
-  initSidebarDimension: function() {
-    var sidebarNav = document.querySelector('.sidebar-nav');
-    if (!sidebarNav) return;
-    var sidebarNavHeight = sidebarNav.style.display !== 'none' ? sidebarNav.offsetHeight : 0;
-    var sidebarOffset = CONFIG.sidebar.offset || 12;
-    var sidebarb2tHeight = CONFIG.back2top.enable && CONFIG.back2top.sidebar ? document.querySelector('.back-to-top').offsetHeight : 0;
-    var sidebarSchemePadding = (CONFIG.sidebar.padding * 2) + sidebarNavHeight + sidebarb2tHeight;
-    // Margin of sidebar b2t: -4px -10px -18px, brings a different of 22px.
-    if (CONFIG.scheme === 'Pisces' || CONFIG.scheme === 'Gemini') sidebarSchemePadding += (sidebarOffset * 2) - 22;
-    // Initialize Sidebar & TOC Height.
-    var sidebarWrapperHeight = document.body.offsetHeight - sidebarSchemePadding + 'px';
-    document.querySelector('.site-overview-wrap').style.maxHeight = sidebarWrapperHeight;
-    document.querySelector('.post-toc-wrap').style.maxHeight = sidebarWrapperHeight;
-  },
-
-  updateSidebarPosition: function() {
-    var sidebarNav = document.querySelector('.sidebar-nav');
-    if (!sidebarNav) return;
-    var hasTOC = document.querySelector('.post-toc');
-    if (hasTOC) {
-      sidebarNav.style.display = '';
-      sidebarNav.classList.add('motion-element');
-      var tocLink = document.querySelector('.sidebar-nav-toc');
-      if (tocLink) tocLink.click();
-    } else {
-      sidebarNav.style.display = 'none';
-      sidebarNav.classList.remove('motion-element');
-      var overviewLink = document.querySelector('.sidebar-nav-overview');
-      if (overviewLink) overviewLink.click();
-    }
-    NexT.utils.initSidebarDimension();
-    if (!this.isDesktop() || CONFIG.scheme === 'Pisces' || CONFIG.scheme === 'Gemini') return;
-    // Expand sidebar on post detail page by default, when post has a toc.
-    var display = CONFIG.page.sidebar;
-    if (typeof display !== 'boolean') {
-      // There's no definition sidebar in the page front-matter.
-      display = CONFIG.sidebar.display === 'always' || (CONFIG.sidebar.display === 'post' && hasTOC);
-    }
-    if (display) {
-      window.dispatchEvent(new Event('sidebar:show'));
-    }
   },
 
   getScript: function(url, callback, condition) {

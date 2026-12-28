@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
-<meta name="theme-color" content="#1e2128">
+  <link rel="preload" href="/fonts/book.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11151d">
 <meta name="generator" content="Hexo 5.4.0">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/branding/aike-echo-logo-180.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/branding/aike-echo-logo-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/branding/aike-echo-logo-16.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#1e2128">
+  <link rel="mask-icon" href="/images/logo.svg" color="#11151d">
 
 
 <link rel="manifest" href="/manifest.json">
@@ -16,23 +17,19 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Aike · Echo">
 <meta name="application-name" content="Aike · Echo">
-<meta name="msapplication-TileColor" content="#1e2128">
+<meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026091001">
+<link rel="stylesheet" href="/css/main.css?v=2026122802">
 
 
-<link rel="preload" as="image" href="/images/Z.A.T.O_02_ca04.jpg" fetchpriority="high">
 
 
-<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
 
 <script id="hexo-configurations">
     var NexT = window.NexT || {};
     var CONFIG = {"hostname":"aikkeko.github.io","root":"/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"always","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":true,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.json"};
   </script>
-
-<script src="/js/mobile-background.js" defer></script>
 
 
 <script>
@@ -43,12 +40,15 @@ if ('serviceWorker' in navigator) {
       /^192\.168\./.test(hostname) ||
       /^172\.(1[6-9]|2\d|3[01])\./.test(hostname) ||
       /\.local$/i.test(hostname);
-    var isLocalPreview = ['localhost', '127.0.0.1', '0.0.0.0', '::1'].indexOf(hostname) !== -1 || isPrivateNetwork;
+    var isLocalPreview = ['localhost', '127.0.0.1', '0.0.0.0', '::1', '[::1]'].indexOf(hostname) !== -1 || isPrivateNetwork;
 
     if (isLocalPreview) {
       navigator.serviceWorker.getRegistrations()
         .then(function(registrations) {
-          return Promise.all(registrations.map(function(registration) {
+          return Promise.all(registrations.filter(function(registration) {
+            var worker = registration.active || registration.waiting || registration.installing;
+            return worker && new URL(worker.scriptURL).pathname === '/sw.js';
+          }).map(function(registration) {
             return registration.unregister();
           }));
         })
@@ -90,18 +90,20 @@ if ('serviceWorker' in navigator) {
 <meta property="og:site_name" content="Aike · Echo">
 <meta property="og:description" content="那个时候，有人曾到我心中来过。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/a9/27/a927d8b37cb12c6ea9c3acd80139da93.jpeg">
+<meta property="og:image" content="https://aikkeko.github.io/images/covers/7f3af811dcc9c850a56c192dad5597a6.webp">
 <meta property="article:published_time" content="2020-05-15T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-09-08T14:33:13.261Z">
 <meta property="article:author" content="AikeKo">
 <meta property="article:tag" content="卡拉马佐夫兄弟">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/a9/27/a927d8b37cb12c6ea9c3acd80139da93.jpeg">
+<meta name="twitter:image" content="https://aikkeko.github.io/images/covers/7f3af811dcc9c850a56c192dad5597a6.webp">
 
 <link rel="canonical" href="https://aikkeko.github.io/2020-05-16-%E7%A5%88%E7%A5%B7%E7%9A%84%E6%84%8F%E4%B9%89.html">
 
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","name":"祈祷的意义 | 《卡拉马佐夫兄弟》杂谈","url":"https://aikkeko.github.io/2020-05-16-%E7%A5%88%E7%A5%B7%E7%9A%84%E6%84%8F%E4%B9%89.html","inLanguage":"zh-CN","image":"https://aikkeko.github.io/images/covers/7f3af811dcc9c850a56c192dad5597a6.webp","author":{"@type":"Person","name":"AikeKo"},"headline":"祈祷的意义 | 《卡拉马佐夫兄弟》杂谈","datePublished":"2020-05-15T16:00:00.000Z","dateModified":"2026-09-08T14:33:13.261Z","mainEntityOfPage":"https://aikkeko.github.io/2020-05-16-%E7%A5%88%E7%A5%B7%E7%9A%84%E6%84%8F%E4%B9%89.html","isPartOf":{"@type":"Blog","name":"Aike · Echo","url":"https://aikkeko.github.io"}}</script>
 
-  <script src="/js/long-text-loader.js" defer></script>
+
+
 
 
 <script id="page-configurations">
@@ -114,9 +116,6 @@ if ('serviceWorker' in navigator) {
   };
 </script>
 
-        <link rel="preconnect" href="https://giscus.app" crossorigin>
-        <link rel="dns-prefetch" href="//giscus.app">
-    
 
   <title>祈祷的意义 | 《卡拉马佐夫兄弟》杂谈 | Aike · Echo</title>
   
@@ -128,24 +127,13 @@ if ('serviceWorker' in navigator) {
 
   <noscript>
   <style>
-  .use-motion .brand,
-  .use-motion .menu-item,
-  .sidebar-inner,
-  .use-motion .post-block,
-  .use-motion .pagination,
-  .use-motion .comments,
-  .use-motion .post-header,
-  .use-motion .post-body,
-  .use-motion .collection-header { opacity: initial; }
-
-  .use-motion .site-title,
-  .use-motion .site-subtitle {
-    opacity: initial;
-    top: initial;
-  }
-
-  .use-motion .logo-line-before i { left: initial; }
-  .use-motion .logo-line-after i { right: initial; }
+    .header { position: static; }
+    .header-inner { display: block; }
+    .header .site-nav { display: block; position: static; }
+    .header .menu { display: flex; flex-wrap: wrap; }
+    .header .site-nav-right, .header .site-nav-toggle, .header .menu-item-search,
+    .book-mark-link, .reading-progress-bar, .media-toolbar { display: none; }
+    .media-card-description:not(.is-expanded) { display: block; }
   </style>
 </noscript>
 
@@ -153,79 +141,71 @@ if ('serviceWorker' in navigator) {
 </head>
 
 <body class="post-detail" itemscope itemtype="http://schema.org/WebPage">
+  <a class="skip-link" href="#main">跳至正文</a>
   <div class="container">
-    <div class="zato-background-quotes" aria-hidden="true">
-      <span class="zato-quote zato-quote-left">ALL STORIES ARE LOST PROPERTY</span>
-      <span class="zato-quote zato-quote-right">THE LAST ARCHIVE REMAINS OPEN</span>
-      <span class="zato-quote zato-quote-top">PLEASE RETURN BORROWED DREAMS</span>
-      <span class="zato-quote zato-quote-mid">MEMORY IS AN INDEX WITHOUT A MAP</span>
-      <span class="zato-quote zato-quote-bottom">NO REFUNDS AFTER THE END OF THE WORLD</span>
-      <span class="zato-quote zato-quote-code">WATER &amp; BISCUIT / AISLE 30</span>
-    </div>
-    <div class="headband"></div>
-
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <button type="button" class="toggle" aria-expanded="false" aria-label="切换导航栏">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
-    </button>
-  </div>
+  <a href="/" class="brand" rel="start" aria-label="Aike · Echo">
+      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt="">
+    <span class="site-title">Aike · Echo</span>
+  </a>
+    <div class="site-nav-right">
+      <button type="button" class="toggle popup-trigger" aria-haspopup="dialog" aria-label="搜索">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+  <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg>
 
-  <div class="site-meta custom-logo">
-      <a href="/" class="site-logo-link" rel="start" aria-label="Aike · Echo">
-        <img class="custom-logo-image" src="/images/branding/aike-echo-logo-180.png" alt="">
-      </a>
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <span class="site-title">Aike · Echo</span>
-      <span class="logo-line-after"><i></i></span>
-    </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-        <i class="fa fa-search fa-fw fa-lg"></i>
+      </button>
     </div>
+  <div class="site-nav-toggle">
+    <button type="button" class="toggle" aria-controls="navigation" aria-expanded="false" aria-label="切换导航栏">
+      <span class="toggle-line"></span><span class="toggle-line"></span>
+    </button>
   </div>
 </div>
 
 
 
 
-<nav class="site-nav">
+<nav class="site-nav" id="navigation" aria-label="主导航">
   <ul id="menu" class="main-menu menu">
         <li class="menu-item menu-item-home">
 
-    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
-
-  </li>
-        <li class="menu-item menu-item-about">
-
-    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
-
-  </li>
-        <li class="menu-item menu-item-tags">
-
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a>
+    <a href="/" rel="section">首页</a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+    <a href="/archives/" rel="section">归档</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section">分类</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section">标签</a>
 
   </li>
         <li class="menu-item menu-item-media">
 
-    <a href="/media/" rel="section"><i class="fa fa-headphones fa-fw"></i>声像</a>
+    <a href="/media/" rel="section">声像</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section">关于</a>
 
   </li>
       <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
-        </a>
+        <button class="popup-trigger" type="button" aria-haspopup="dialog">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+  <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg>
+搜索
+        </button>
       </li>
   </ul>
 </nav>
@@ -234,55 +214,21 @@ if ('serviceWorker' in navigator) {
     </header>
 
     
-  <div class="back-to-top">
-    <i class="fa fa-arrow-up"></i>
-    <span>0%</span>
+  <div class="back-to-top" role="button" tabindex="-1" aria-label="返回顶部">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-8 8 8M12 3v18"/></svg>
+    
   </div>
   <div class="reading-progress-bar"></div>
-  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+  <a role="button" tabindex="0" aria-label="保存阅读位置" title="保存阅读位置" class="book-mark-link book-mark-link-fixed"><svg aria-hidden="true" width="17" height="20" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h14v18l-7-5-7 5z"/></svg></a>
 
 
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
       <div class="main-inner">
         <div class="content-wrap">
           
 
           <div class="content post posts-expand">
             
-
-  
-
-  
-  <div class="post-banner" style="background-image: url('https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/a9/27/a927d8b37cb12c6ea9c3acd80139da93.jpeg'), url('/images/Z.A.T.O_02_ca04.jpg');">
-    <div class="post-banner-mask"></div>
-    <div class="post-banner-content">
-      <div class="post-banner-text">
-        <h1 class="post-banner-title" itemprop="name headline">祈祷的意义 | 《卡拉马佐夫兄弟》杂谈</h1>
-        
-        <div class="post-banner-meta">
-          <span class="post-banner-author">
-            <i class="fa fa-user"></i> AikeKo
-          </span>
-          
-          <span class="post-banner-date">
-            <i class="fa fa-calendar"></i> May 16, 2020
-          </span>
-          <span class="post-banner-category">
-            <i class="fa fa-folder"></i>
-              书籍
-          </span>
-          <span class="post-banner-words">
-            <i class="fa fa-file-word"></i> 8.6k 字
-          </span>
-          <span class="post-banner-reading-time">
-            <i class="fa fa-clock"></i> 28 分钟阅读
-          </span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  
     
   
   
@@ -298,39 +244,25 @@ if ('serviceWorker' in navigator) {
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Aike · Echo">
     </span>
+    <header class="post-banner">
+      <h1 class="post-banner-title" itemprop="headline"><span class="headline-main">祈祷的意义</span><span class="headline-note">《卡拉马佐夫兄弟》杂谈</span>
+</h1>
+      <div class="dateline"><span>AikeKo</span>
+  <time datetime="2020-05-16T00:00:00+08:00" itemprop="datePublished">2020.05.16</time>
+    <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a><span>8.6k 字</span>
+  <span>28 分钟阅读</span>
+    <span id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次浏览</span>
+</div>
 
-    
-      <div class="post-hero">
-          <img class="post-hero-image" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/a9/27/a927d8b37cb12c6ea9c3acd80139da93.jpeg" alt="祈祷的意义 | 《卡拉马佐夫兄弟》杂谈" itemprop="image">
-      </div>
-      <header class="post-header with-hero banner-hidden">
         
-        <meta itemprop="headline" content="祈祷的意义 | 《卡拉马佐夫兄弟》杂谈">
+        <img class="article-cover" itemprop="image" src="/images/covers/7f3af811dcc9c850a56c192dad5597a6.webp" alt="" fetchpriority="high">
+    </header>
 
-        <div class="post-meta banner-meta-only">
-
-          
-            <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv" style="display: none;">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-eye"></i>
-              </span>
-              <span class="post-meta-item-text">阅读次数：</span>
-              <span id="busuanzi_value_page_pv"></span>
-            </span>
-
-          
-            <div class="post-description">那个时候，有人曾到我心中来过。</div>
-
-        </div>
-      </header>
-
-    
-    
-    
     <div class="post-body" itemprop="articleBody">
 
       
-        <section class="long-text-chunk" data-chunk-index="0" aria-label="阅读分段 1"><h2 id="0"><a href="#0" class="headerlink" title="0."></a><strong>0.</strong></h2><p><strong>《卡拉马佐夫兄弟》是我最喜爱的小说，从第一次读完到现在，在数不清多少遍反复翻阅与体味中，我对本书的爱与理解也一步步地加深，而这次有机会再从头至尾完整地读一遍，对我来说意义十分重大——现在这本书对我来说已经不是“我们该如何理解”的问题，而是“它与我们有什么关系”的问题。在这个人生的一个阶段结束的日子，在下一段时光的风口浪尖，我或许需要再好好地思考一下这个问题了。</strong></p>
+
+      <section class="long-text-chunk" data-chunk-index="0" aria-label="阅读分段 1"><h2 id="0"><a href="#0" class="headerlink" title="0."></a><strong>0.</strong></h2><p><strong>《卡拉马佐夫兄弟》是我最喜爱的小说，从第一次读完到现在，在数不清多少遍反复翻阅与体味中，我对本书的爱与理解也一步步地加深，而这次有机会再从头至尾完整地读一遍，对我来说意义十分重大——现在这本书对我来说已经不是“我们该如何理解”的问题，而是“它与我们有什么关系”的问题。在这个人生的一个阶段结束的日子，在下一段时光的风口浪尖，我或许需要再好好地思考一下这个问题了。</strong></p>
 <p><strong>毕竟距离这本书的写成已有百余年，俄罗斯那片土地距离我们始终还是太遥远，农奴制以及流放制度的历史早已远去，基督教信仰的余音也无法波及到我们所在之处……但《卡拉马佐夫兄弟》的流传的故事却依旧能打动今日的我们，甚至能让如此平庸、世俗的我流下眼泪，谁又能说它与今天的我们没有联系呢？</strong></p>
 <p><strong>“在那一时刻，有人曾到我心中来过。”——在阅读本书的时候，我也真切地有过这样的感受。</strong></p>
 <p><strong>以阿辽沙的这句话为起点，我想试着写下点什么。</strong></p>
@@ -366,7 +298,7 @@ if ('serviceWorker' in navigator) {
 
       <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/%E5%8D%A1%E6%8B%89%E9%A9%AC%E4%BD%90%E5%A4%AB%E5%85%84%E5%BC%9F/" rel="tag"># 卡拉马佐夫兄弟</a>
+              <a href="/tags/%E5%8D%A1%E6%8B%89%E9%A9%AC%E4%BD%90%E5%A4%AB%E5%85%84%E5%BC%9F/" rel="tag">#卡拉马佐夫兄弟</a>
           </div>
 
         
@@ -375,34 +307,26 @@ if ('serviceWorker' in navigator) {
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2020-04-10-%E9%9D%92%E6%98%A5%E3%80%81%E6%AD%BB%E4%BA%A1%EF%BC%8C%E4%BB%A5%E5%8F%8A%E6%97%B6%E9%97%B4%E7%9A%84%E9%87%8D%E9%87%8F.html" rel="prev" title="青春、死亡，以及时间的重量 |《Cross Game》、安达充，还有我的ACG">
-      <i class="fa fa-chevron-left"></i> 青春、死亡，以及时间的重量 |《Cross Game》、安达充，还有我的ACG
+    <a href="/2020-04-10-%E9%9D%92%E6%98%A5%E3%80%81%E6%AD%BB%E4%BA%A1%EF%BC%8C%E4%BB%A5%E5%8F%8A%E6%97%B6%E9%97%B4%E7%9A%84%E9%87%8D%E9%87%8F.html" rel="prev">
+      青春、死亡，以及时间的重量 |《Cross Game》、安达充，还有我的ACG
     </a></div>
       <div class="post-nav-item">
-    <a href="/2020-06-22-%E4%BB%85%E6%9C%89%E6%84%9F%E8%A7%89%E7%9A%84%E4%B8%96%E7%95%8C.html" rel="next" title="仅有感觉的世界 | 《喧哗与骚动》一个休谟式的解读">
-      仅有感觉的世界 | 《喧哗与骚动》一个休谟式的解读 <i class="fa fa-chevron-right"></i>
+    <a href="/2020-06-22-%E4%BB%85%E6%9C%89%E6%84%9F%E8%A7%89%E7%9A%84%E4%B8%96%E7%95%8C.html" rel="next">
+      仅有感觉的世界 | 《喧哗与骚动》一个休谟式的解读
     </a></div>
     </div>
       </footer>
-    
   </article>
   
   
   
 
 
-
           </div>
           
     
   <section class="comments giscus-comments" aria-labelledby="echo-comments-title">
-    <header class="giscus-comments-header">
-      <div>
-        <span class="giscus-comments-kicker">ECHO TERMINAL</span>
-        <h2 id="echo-comments-title">留下回声</h2>
-        <p>使用 GitHub 登录后留言或回复。讨论将与这份文章档案保持关联。</p>
-      </div>
-    </header>
+    <h2 id="echo-comments-title">讨论</h2>
       <div class="giscus-comments-body">
         <div class="giscus-comments-loading" aria-hidden="true">
           <span></span>
@@ -426,14 +350,6 @@ if ('serviceWorker' in navigator) {
             const mount = host && host.querySelector('.giscus');
             if (!host || !mount) return;
 
-            const bindFrame = frame => {
-              if (!frame || frame.dataset.echoBound) return;
-              frame.dataset.echoBound = 'true';
-              const reveal = () => host.classList.add('is-giscus-ready');
-              frame.addEventListener('load', reveal, { once: true });
-              if (frame.contentWindow) window.setTimeout(reveal, 8000);
-            };
-
             const loadGiscus = () => {
               if (mount.dataset.giscusLoaded === 'true') return;
               mount.dataset.giscusLoaded = 'true';
@@ -455,17 +371,43 @@ if ('serviceWorker' in navigator) {
               script.dataset.lang = mount.dataset.giscusLanguage;
               script.dataset.loading = mount.dataset.giscusLoading;
 
-              new MutationObserver((records, observer) => {
+              const loading = host.querySelector('.giscus-comments-loading');
+              let notice;
+              const observer = new MutationObserver(() => {
                 const frame = mount.querySelector('.giscus-frame');
                 if (!frame) return;
-                bindFrame(frame);
                 observer.disconnect();
-              }).observe(mount, { childList: true });
+                frame.addEventListener('load', () => {
+                  clearTimeout(timeout);
+                  if (notice) notice.remove();
+                  host.classList.add('is-giscus-ready');
+                }, { once: true });
+              });
+              observer.observe(mount, { childList: true });
+
+              // A blocked client script never creates an iframe. Keep the
+              // direct Discussions link usable even when the request stalls.
+              const unavailable = () => {
+                clearTimeout(timeout);
+                if (notice || host.classList.contains('is-giscus-ready')) return;
+                loading.remove();
+                notice = document.createElement('p');
+                notice.setAttribute('role', 'status');
+                notice.textContent = '评论加载较慢，可在 GitHub 中查看。';
+                host.insertBefore(notice, mount);
+              };
+              const timeout = setTimeout(unavailable, 12000);
+              script.addEventListener('error', () => {
+                observer.disconnect();
+                unavailable();
+              }, { once: true });
 
               mount.appendChild(script);
             };
 
-            if ('IntersectionObserver' in window) {
+            if (mount.dataset.giscusLoading === 'eager') {
+              loadGiscus();
+            } else if ('IntersectionObserver' in window) {
               const observer = new IntersectionObserver(entries => {
                 if (!entries.some(entry => entry.isIntersecting)) return;
                 observer.disconnect();
@@ -509,74 +451,14 @@ if ('serviceWorker' in navigator) {
         </div>
           
   
-  <div class="toggle sidebar-toggle">
-    <span class="toggle-line toggle-line-first"></span>
-    <span class="toggle-line toggle-line-middle"></span>
-    <span class="toggle-line toggle-line-last"></span>
-  </div>
-
-  <aside class="sidebar">
-    <div class="sidebar-inner">
-
-      <ul class="sidebar-nav motion-element">
-        <li class="sidebar-nav-toc">
-          文章目录
-        </li>
-        <li class="sidebar-nav-overview">
-          站点概览
-        </li>
-      </ul>
-
-      <!--noindex-->
-      <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#0"><span class="nav-text">0.</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1"><span class="nav-text">1.</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2"><span class="nav-text">2.</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3"><span class="nav-text">3.</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4"><span class="nav-text">4.</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5"><span class="nav-text">5.</span></a></li></ol></div>
-      </div>
-      <!--/noindex-->
-
-      <div class="site-overview-wrap sidebar-panel">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="AikeKo"
-      src="/images/avatar.gif">
-  <p class="site-author-name" itemprop="name">AikeKo</p>
-  <div class="site-description" itemprop="description">你找到祈祷的意义了吗？</div>
-</div>
-<div class="site-state-wrap motion-element">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-          <a href="/archives/">
-        
-          <span class="site-state-item-count">20</span>
-          <span class="site-state-item-name">日志</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-tags">
-            <a href="/tags/">
-          
-        <span class="site-state-item-count">19</span>
-        <span class="site-state-item-name">标签</span></a>
-      </div>
-      <div class="site-state-item site-state-media">
-          <a href="/media/">
-        
-          <span class="site-state-item-count">9</span>
-          <span class="site-state-item-name">声像</span>
-        </a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author motion-element">
-      <span class="links-of-author-item">
-        <a href="https://github.com/aikkeko" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;aikkeko" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i></a>
-      </span>
-  </div>
-
-
-
-      </div>
-
-    </div>
-  </aside>
-  <div id="sidebar-dimmer"></div>
+      <aside class="sidebar" aria-label="文章目录">
+        <div class="sidebar-inner">
+          <details class="post-toc-wrap">
+            <summary>目录</summary>
+            <nav class="post-toc" aria-label="章节"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#0"><span class="nav-text">0.</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1"><span class="nav-text">1.</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2"><span class="nav-text">2.</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3"><span class="nav-text">3.</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4"><span class="nav-text">4.</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5"><span class="nav-text">5.</span></a></li></ol></nav>
+          </details>
+        </div>
+      </aside>
 
 
       </div>
@@ -587,38 +469,30 @@ if ('serviceWorker' in navigator) {
         
 
         
-
-<p class="footer-signoff">THE SIGNAL RESTS. THE ECHO REMAINS.</p>
-<div class="copyright">
+<div class="footer-row">
   
-  &copy; 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">AikeKo</span>
+  <span>&copy; 2026 AikeKo</span>
+  <nav aria-label="页脚">
+    <a href="/resources/">资源</a>
+      <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
+    <a href="/atom.xml">RSS 订阅</a>
+  </nav>
 </div>
-  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  <div class="powered-by">
+    <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> · <a href="https://theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT</a>
   </div>
-
-
-
 
         
 <div class="busuanzi-count">
   <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
     <span class="post-meta-item" id="busuanzi_container_site_uv" style="display: none;">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-user"></i>
-      </span>
+      访客
       <span class="site-uv" title="总访客量">
         <span id="busuanzi_value_site_uv"></span>
       </span>
     </span>
     <span class="post-meta-item" id="busuanzi_container_site_pv" style="display: none;">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-eye"></i>
-      </span>
+      浏览
       <span class="site-pv" title="总访问量">
         <span id="busuanzi_value_site_pv"></span>
       </span>
@@ -637,46 +511,28 @@ if ('serviceWorker' in navigator) {
   </div>
 
   
-  <div class="search-pop-overlay">
+  <dialog class="search-pop-overlay" aria-label="搜索文章">
     <div class="popup search-popup">
         <div class="search-header">
-  <span class="search-icon">
-    <i class="fa fa-search"></i>
-  </span>
-  <div class="search-input-container">
-    <input autocomplete="off" autocapitalize="off"
-           placeholder="搜索..." spellcheck="false"
-           type="search" class="search-input">
-  </div>
-  <span class="popup-btn-close">
-    <i class="fa fa-times-circle"></i>
-  </span>
+  <button type="button" class="search-icon" aria-label="搜索"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+  <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg>
+</button>
+  <input autocomplete="off" autocapitalize="off" autofocus maxlength="120"
+         aria-label="搜索标题或正文" placeholder="搜索标题或正文" spellcheck="false"
+         type="search" class="search-input">
+  <button type="button" aria-label="关闭搜索" class="popup-btn-close">×</button>
 </div>
-<div id="search-result">
-  <div id="no-result">
-    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
-  </div>
-</div>
+<div id="search-result" aria-live="polite"></div>
 
     </div>
-  </div>
+  </dialog>
 
 
   
 
 
-  <script src="/lib/anime.min.js"></script>
-
-<script src="/js/utils.js"></script>
-
-
-<script src="/js/schemes/pisces.js"></script>
-
-
-<script src="/js/next-boot.js"></script>
-
-<script src="/js/bookmark.js"></script>
-
+<script src="/js/utils.js?v=2026122802"></script><script src="/js/next-boot.js?v=2026122802"></script><script src="/js/bookmark.js?v=2026122802"></script>
 
 
 
@@ -685,9 +541,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  
-<script src="/js/local-search.js"></script>
-
+  <script src="/js/local-search.js?v=2026122802"></script>
 
 
 

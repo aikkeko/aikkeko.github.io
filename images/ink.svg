@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="191" height="103">
+  <filter id="ink" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".59 .47" numOctaves="2" stitchTiles="stitch" seed="47"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  8 0 0 0 -1.7"/>
+  </filter>
+  <path fill="#fff" filter="url(#ink)" d="M0 0h191v103H0z"/>
+</svg>

@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
-<meta name="theme-color" content="#1e2128">
+  <link rel="preload" href="/fonts/book.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11151d">
 <meta name="generator" content="Hexo 5.4.0">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/branding/aike-echo-logo-180.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/branding/aike-echo-logo-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/branding/aike-echo-logo-16.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#1e2128">
+  <link rel="mask-icon" href="/images/logo.svg" color="#11151d">
 
 
 <link rel="manifest" href="/manifest.json">
@@ -16,23 +17,19 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Aike · Echo">
 <meta name="application-name" content="Aike · Echo">
-<meta name="msapplication-TileColor" content="#1e2128">
+<meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026091001">
+<link rel="stylesheet" href="/css/main.css?v=2026122802">
 
 
-<link rel="preload" as="image" href="/images/Z.A.T.O_02_ca04.jpg" fetchpriority="high">
 
 
-<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
 
 <script id="hexo-configurations">
     var NexT = window.NexT || {};
     var CONFIG = {"hostname":"aikkeko.github.io","root":"/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"always","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":true,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.json"};
   </script>
-
-<script src="/js/mobile-background.js" defer></script>
 
 
 <script>
@@ -43,12 +40,15 @@ if ('serviceWorker' in navigator) {
       /^192\.168\./.test(hostname) ||
       /^172\.(1[6-9]|2\d|3[01])\./.test(hostname) ||
       /\.local$/i.test(hostname);
-    var isLocalPreview = ['localhost', '127.0.0.1', '0.0.0.0', '::1'].indexOf(hostname) !== -1 || isPrivateNetwork;
+    var isLocalPreview = ['localhost', '127.0.0.1', '0.0.0.0', '::1', '[::1]'].indexOf(hostname) !== -1 || isPrivateNetwork;
 
     if (isLocalPreview) {
       navigator.serviceWorker.getRegistrations()
         .then(function(registrations) {
-          return Promise.all(registrations.map(function(registration) {
+          return Promise.all(registrations.filter(function(registration) {
+            var worker = registration.active || registration.waiting || registration.installing;
+            return worker && new URL(worker.scriptURL).pathname === '/sw.js';
+          }).map(function(registration) {
             return registration.unregister();
           }));
         })
@@ -90,18 +90,20 @@ if ('serviceWorker' in navigator) {
 <meta property="og:site_name" content="Aike · Echo">
 <meta property="og:description" content="真嗣站在空无一人的街道，K.站在通往城堡的木桥；他们都迷路了，而且大概永远无法抵达。当《EVA》与卡夫卡在此相遇，两个没有中心的世界或许能为“不属于这里”的人打开一扇窗。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/aa/10/aa10c153fdf0c97f56804ec4194e16a1.jpeg">
+<meta property="og:image" content="https://aikkeko.github.io/images/covers/5237449eae89484783012bb06c8fb00f.webp">
 <meta property="article:published_time" content="2019-08-03T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-09-08T14:33:13.249Z">
 <meta property="article:author" content="AikeKo">
 <meta property="article:tag" content="EVA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/aa/10/aa10c153fdf0c97f56804ec4194e16a1.jpeg">
+<meta name="twitter:image" content="https://aikkeko.github.io/images/covers/5237449eae89484783012bb06c8fb00f.webp">
 
 <link rel="canonical" href="https://aikkeko.github.io/2019-08-04-%E6%B2%A1%E8%83%BD%E2%80%9C%E7%9C%9F%E5%BF%83%E4%B8%BA%E4%BD%A0%E2%80%9D%E7%9A%84%E6%88%91%E4%BB%AC.html">
 
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","name":"没能“真心为你”的我们 | 关于《EVA》× 卡夫卡的随笔","url":"https://aikkeko.github.io/2019-08-04-%E6%B2%A1%E8%83%BD%E2%80%9C%E7%9C%9F%E5%BF%83%E4%B8%BA%E4%BD%A0%E2%80%9D%E7%9A%84%E6%88%91%E4%BB%AC.html","inLanguage":"zh-CN","image":"https://aikkeko.github.io/images/covers/5237449eae89484783012bb06c8fb00f.webp","author":{"@type":"Person","name":"AikeKo"},"headline":"没能“真心为你”的我们 | 关于《EVA》× 卡夫卡的随笔","datePublished":"2019-08-03T16:00:00.000Z","dateModified":"2026-09-08T14:33:13.249Z","mainEntityOfPage":"https://aikkeko.github.io/2019-08-04-%E6%B2%A1%E8%83%BD%E2%80%9C%E7%9C%9F%E5%BF%83%E4%B8%BA%E4%BD%A0%E2%80%9D%E7%9A%84%E6%88%91%E4%BB%AC.html","isPartOf":{"@type":"Blog","name":"Aike · Echo","url":"https://aikkeko.github.io"}}</script>
 
-  <script src="/js/long-text-loader.js" defer></script>
+
+
 
 
 <script id="page-configurations">
@@ -114,9 +116,6 @@ if ('serviceWorker' in navigator) {
   };
 </script>
 
-        <link rel="preconnect" href="https://giscus.app" crossorigin>
-        <link rel="dns-prefetch" href="//giscus.app">
-    
 
   <title>没能“真心为你”的我们 | 关于《EVA》× 卡夫卡的随笔 | Aike · Echo</title>
   
@@ -128,24 +127,13 @@ if ('serviceWorker' in navigator) {
 
   <noscript>
   <style>
-  .use-motion .brand,
-  .use-motion .menu-item,
-  .sidebar-inner,
-  .use-motion .post-block,
-  .use-motion .pagination,
-  .use-motion .comments,
-  .use-motion .post-header,
-  .use-motion .post-body,
-  .use-motion .collection-header { opacity: initial; }
-
-  .use-motion .site-title,
-  .use-motion .site-subtitle {
-    opacity: initial;
-    top: initial;
-  }
-
-  .use-motion .logo-line-before i { left: initial; }
-  .use-motion .logo-line-after i { right: initial; }
+    .header { position: static; }
+    .header-inner { display: block; }
+    .header .site-nav { display: block; position: static; }
+    .header .menu { display: flex; flex-wrap: wrap; }
+    .header .site-nav-right, .header .site-nav-toggle, .header .menu-item-search,
+    .book-mark-link, .reading-progress-bar, .media-toolbar { display: none; }
+    .media-card-description:not(.is-expanded) { display: block; }
   </style>
 </noscript>
 
@@ -153,79 +141,71 @@ if ('serviceWorker' in navigator) {
 </head>
 
 <body class="post-detail" itemscope itemtype="http://schema.org/WebPage">
+  <a class="skip-link" href="#main">跳至正文</a>
   <div class="container">
-    <div class="zato-background-quotes" aria-hidden="true">
-      <span class="zato-quote zato-quote-left">ALL STORIES ARE LOST PROPERTY</span>
-      <span class="zato-quote zato-quote-right">THE LAST ARCHIVE REMAINS OPEN</span>
-      <span class="zato-quote zato-quote-top">PLEASE RETURN BORROWED DREAMS</span>
-      <span class="zato-quote zato-quote-mid">MEMORY IS AN INDEX WITHOUT A MAP</span>
-      <span class="zato-quote zato-quote-bottom">NO REFUNDS AFTER THE END OF THE WORLD</span>
-      <span class="zato-quote zato-quote-code">WATER &amp; BISCUIT / AISLE 30</span>
-    </div>
-    <div class="headband"></div>
-
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <button type="button" class="toggle" aria-expanded="false" aria-label="切换导航栏">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
-    </button>
-  </div>
+  <a href="/" class="brand" rel="start" aria-label="Aike · Echo">
+      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt="">
+    <span class="site-title">Aike · Echo</span>
+  </a>
+    <div class="site-nav-right">
+      <button type="button" class="toggle popup-trigger" aria-haspopup="dialog" aria-label="搜索">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+  <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg>
 
-  <div class="site-meta custom-logo">
-      <a href="/" class="site-logo-link" rel="start" aria-label="Aike · Echo">
-        <img class="custom-logo-image" src="/images/branding/aike-echo-logo-180.png" alt="">
-      </a>
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <span class="site-title">Aike · Echo</span>
-      <span class="logo-line-after"><i></i></span>
-    </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-        <i class="fa fa-search fa-fw fa-lg"></i>
+      </button>
     </div>
+  <div class="site-nav-toggle">
+    <button type="button" class="toggle" aria-controls="navigation" aria-expanded="false" aria-label="切换导航栏">
+      <span class="toggle-line"></span><span class="toggle-line"></span>
+    </button>
   </div>
 </div>
 
 
 
 
-<nav class="site-nav">
+<nav class="site-nav" id="navigation" aria-label="主导航">
   <ul id="menu" class="main-menu menu">
         <li class="menu-item menu-item-home">
 
-    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
-
-  </li>
-        <li class="menu-item menu-item-about">
-
-    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
-
-  </li>
-        <li class="menu-item menu-item-tags">
-
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a>
+    <a href="/" rel="section">首页</a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+    <a href="/archives/" rel="section">归档</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section">分类</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section">标签</a>
 
   </li>
         <li class="menu-item menu-item-media">
 
-    <a href="/media/" rel="section"><i class="fa fa-headphones fa-fw"></i>声像</a>
+    <a href="/media/" rel="section">声像</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section">关于</a>
 
   </li>
       <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
-        </a>
+        <button class="popup-trigger" type="button" aria-haspopup="dialog">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+  <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg>
+搜索
+        </button>
       </li>
   </ul>
 </nav>
@@ -234,55 +214,21 @@ if ('serviceWorker' in navigator) {
     </header>
 
     
-  <div class="back-to-top">
-    <i class="fa fa-arrow-up"></i>
-    <span>0%</span>
+  <div class="back-to-top" role="button" tabindex="-1" aria-label="返回顶部">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-8 8 8M12 3v18"/></svg>
+    
   </div>
   <div class="reading-progress-bar"></div>
-  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+  <a role="button" tabindex="0" aria-label="保存阅读位置" title="保存阅读位置" class="book-mark-link book-mark-link-fixed"><svg aria-hidden="true" width="17" height="20" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h14v18l-7-5-7 5z"/></svg></a>
 
 
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
       <div class="main-inner">
         <div class="content-wrap">
           
 
           <div class="content post posts-expand">
             
-
-  
-
-  
-  <div class="post-banner" style="background-image: url('https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/aa/10/aa10c153fdf0c97f56804ec4194e16a1.jpeg'), url('/images/Z.A.T.O_02_ca04.jpg');">
-    <div class="post-banner-mask"></div>
-    <div class="post-banner-content">
-      <div class="post-banner-text">
-        <h1 class="post-banner-title" itemprop="name headline">没能“真心为你”的我们 | 关于《EVA》× 卡夫卡的随笔</h1>
-        
-        <div class="post-banner-meta">
-          <span class="post-banner-author">
-            <i class="fa fa-user"></i> AikeKo
-          </span>
-          
-          <span class="post-banner-date">
-            <i class="fa fa-calendar"></i> Aug 04, 2019
-          </span>
-          <span class="post-banner-category">
-            <i class="fa fa-folder"></i>
-              动画
-          </span>
-          <span class="post-banner-words">
-            <i class="fa fa-file-word"></i> 12.9k 字
-          </span>
-          <span class="post-banner-reading-time">
-            <i class="fa fa-clock"></i> 43 分钟阅读
-          </span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  
     
   
   
@@ -298,46 +244,32 @@ if ('serviceWorker' in navigator) {
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Aike · Echo">
     </span>
+    <header class="post-banner with-portrait">
+      <h1 class="post-banner-title" itemprop="headline"><span class="headline-main">没能“真心为你”的我们</span><span class="headline-note">关于《EVA》× 卡夫卡的随笔</span>
+</h1>
+      <div class="dateline"><span>AikeKo</span>
+  <time datetime="2019-08-04T00:00:00+08:00" itemprop="datePublished">2019.08.04</time>
+    <a href="/categories/%E5%8A%A8%E7%94%BB/">动画</a><span>12.9k 字</span>
+  <span>43 分钟阅读</span>
+    <span id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次浏览</span>
+</div>
 
-    
-      <div class="post-hero">
-          <img class="post-hero-image" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/aa/10/aa10c153fdf0c97f56804ec4194e16a1.jpeg" alt="没能“真心为你”的我们 | 关于《EVA》× 卡夫卡的随笔" itemprop="image">
-      </div>
-      <header class="post-header with-hero banner-hidden">
         
-        <meta itemprop="headline" content="没能“真心为你”的我们 | 关于《EVA》× 卡夫卡的随笔">
+        <img class="article-cover" itemprop="image" src="/images/covers/1907da5b0156674e148d7143d461cfd7.webp" alt="" fetchpriority="high">
+    </header>
 
-        <div class="post-meta banner-meta-only">
-
-          
-            <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv" style="display: none;">
-              <span class="post-meta-item-icon">
-                <i class="fa fa-eye"></i>
-              </span>
-              <span class="post-meta-item-text">阅读次数：</span>
-              <span id="busuanzi_value_page_pv"></span>
-            </span>
-
-          
-            <div class="post-description">真嗣站在空无一人的街道，K.站在通往城堡的木桥；他们都迷路了，而且大概永远无法抵达。当《EVA》与卡夫卡在此相遇，两个没有中心的世界或许能为“不属于这里”的人打开一扇窗。</div>
-
-        </div>
-      </header>
-
-    
-    
-    
     <div class="post-body" itemprop="articleBody">
 
       
-        <section class="long-text-chunk" data-chunk-index="0" aria-label="阅读分段 1"><blockquote>
+
+      <section class="long-text-chunk" data-chunk-index="0" aria-label="阅读分段 1"><blockquote>
 <p>不成熟的，幼稚的爱是：“我爱你，因为我需要你”，而成熟的爱是：“我需要你，因为我爱你。”</p>
 </blockquote>
 </section><section class="long-text-chunk" data-chunk-index="1" aria-label="阅读分段 2"><h2 id="【序】-失败者们的启程-Angel-Attack"><a href="#【序】-失败者们的启程-Angel-Attack" class="headerlink" title="【序】 失败者们的启程: Angel Attack"></a>【序】 失败者们的启程: Angel Attack</h2><p>真嗣到达时，天空依然明亮。城市被刺眼的阳光照耀着，但也没有丝毫指示让他能稍微确认自己早已迷失的方向。远处传来使徒来袭引发的巨大声响，真嗣久久伫立在无人的街道上，举目凝视着眼前似乎是空荡荡的一片……</p>
 <p>而K.到达时，已经入夜了。村子被厚厚的积雪覆盖着，同样也没有丝毫光亮让人能略微猜出那巨大城堡的方位。浓雾和黑暗包围着世界，K.久久伫立在从大路通往村子的木桥上，举目凝视着眼前似乎是空荡荡的一片……</p>
 <p>在两个完全不同却又如此相似的场场所，几个小时的共同呼气，几个小时的共同心跳，几个小时中他们不断地感受到自己在迷失，或者在异乡世界而比之前任何世界都要遥远，在一个连空气都没有任何故乡空气因素的异乡世界，在哪里人会被奇异性所窒息，不能做任何事，在荒诞的诱惑中，只能继续地迷失。</p>
 <p>于是乎，<strong>失败的天使们</strong>的冒险，就在这样一种微妙的而相互脱离的互文中，在没有氛围的星光的照耀下，无可奈何地开始了。</p>
-<p><img src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/4c/2c/4c2cb1c8269d12cdb532bb072e5d7078.png" loading="lazy" decoding="async"></p>
+<p><img width="640" height="480" srcset="/images/covers/5bd2fd44506d61f465c980cf79af027a.webp 1x" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/4c/2c/4c2cb1c8269d12cdb532bb072e5d7078.png" loading="lazy" decoding="async"></p>
 </section><section class="long-text-chunk" data-chunk-index="2" aria-label="阅读分段 3"><h2 id="【一】-不属于这个世界的存在-Hedgehog’s-Dilemma"><a href="#【一】-不属于这个世界的存在-Hedgehog’s-Dilemma" class="headerlink" title="【一】 不属于这个世界的存在: Hedgehog’s Dilemma"></a>【一】 不属于这个世界的存在: Hedgehog’s Dilemma</h2><p>《EVA》的基调与卡夫卡作品的基调都可以用一个词来概括：失败——无论是真嗣还是K.，某种意义上来说，都是彻底的失败者。</p>
 <p>在这个感情不合时宜、措置失宜、过分夸张、不可理解、或者奇怪地不存在的世界，主角们在近距离面对自己准寻之物时心情阴暗、压抑、沮丧；只是在远方，当他们与“城堡”隔着距离时，“城堡”才体现出那种自由的风度，唤起他追寻的渴望。</p>
 <p>真嗣所渴望的“城堡”是什么？他选择了驾驶初号机，可能是出于保护重要的人，可能是为了拯救这个扭曲的世界；或者仅仅只是为了被爱，亦或者是试图迈向人与人之间的心灵相通的伟大彼岸……但其实，谁也无法说清最后那个濒临崩溃的少年乘上初号机内心究竟出现了怎样的幻影，就如同我们无法言说K.所凝视的城堡的寓言本质一般。</p>
@@ -353,13 +285,13 @@ if ('serviceWorker' in navigator) {
 </section><section class="long-text-chunk" data-chunk-index="4" aria-label="阅读分段 5"><h2 id="【二】-无法跨越的红海-He-was-aware-that-he-was-still-a-child"><a href="#【二】-无法跨越的红海-He-was-aware-that-he-was-still-a-child" class="headerlink" title="【二】 无法跨越的红海: He was aware that he was still a child."></a>【二】 无法跨越的红海: He was aware that he was still a child.</h2><p><strong>“我还一直被困在埃及，我还没有跨越红海。”</strong>——卡夫卡曾经如此说道。在他短暂的一生中，一直被某样东西所困住、所支配，这也是一个关于弗朗兹·卡夫卡的永恒母题——他的父亲赫尔曼·卡夫卡。</p>
 <p>同样，如果我们要谈碇真嗣这个人物，也肯定绕不开那个永远俯视他的父亲：碇源堂。</p>
 <p>在上一小节中我有意绕开了“父亲”对于他们的存在，也绕开了“宗教”这个对EVA来说十分重要的构成成分；所以在本小节中就来主要聊聊这两个对于真嗣/卡夫卡来说相似度意外的高的主题。不过在此之前，让我们先从最表面地方面来对比一下真嗣和卡夫卡的外貌吧，本雅明是这样描述卡夫卡年幼时候的这张照片的：</p>
-<p><img src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/0b/5d/0b5d35d038d9e174ae7109f346f051d6.png" loading="lazy" decoding="async"></p>
+<p><img width="555" height="388" srcset="/images/covers/9e9a118e183b2dcc785d9c3a1903fb48.webp 1x" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/0b/5d/0b5d35d038d9e174ae7109f346f051d6.png" loading="lazy" decoding="async"></p>
 <p><em>“我见过一张卡夫卡童年时期的照片，在这个‘可怜短暂的童年’里一张罕见的感人的肖像。或许，它是在十九世纪一张照相馆里拍的，画面上有垂帘和棕榈树，挂毯和画架，这位男孩被放在一个相似暖房的背景之中，传一套紧身的、带有许多边饰的、几乎令人发窘的儿童套装。棕榈叶在背景中隐约可见。而且，仿佛是为了使这种饰有挂毯和热带风景更加干热和湿热，那位模特儿左手拿一顶超大号的、宽边的西班牙帽。那双</em><em><strong>无限悲哀的眼睛</strong></em><em>支配着事先为这双眼睛准备好的风景，而一只大耳的轮廓看上去似乎在倾听各种声音。”</em></p>
 <p>不合时宜的背景，无限悲哀的双眼，妄图倾听各种声音的耳朵，这似乎与真嗣初登场时情景完全重合了。我知道这可能只是某种巧合，但这两位不幸的天使拥有着同样受压抑的童年似乎是那么的理所当然：真嗣和卡夫卡对他们的父亲都充满着恐惧，在提到父亲时，他们形象总是特别可怜，没有热情，语言中也充满着懦弱和踌躇，失去了真正的火花。他有时候虽然崇拜着父亲，但我们很难从他们的言行中看出他们真的爱着自己父亲。</p>
 <p>卡夫卡写给父亲的信中有这样一幕让我印象深刻：他讲述自己又一次半夜出于某种孩子气的目的不停地找父亲要水喝，而父亲终于忍耐不了而将他从床上拽起来，抱到阳台上关紧门，而让他独自穿着衬衣在那呆了一阵子。于是乎，虽然既没有使用暴力，又没有诉之言语，但一个于心中渐渐膨胀的终极创伤形成了——以至于很多年以后，他还是会经常惊恐地想象这个场面：<strong>“那个巨大的人，我的父亲，审判我的法庭，会几乎毫无理由地向我走来，在夜里把我抱到阳台上去，而我在他眼里就是这么无足轻重。”</strong></p>
 <p>正因为这种童年时期的遭遇，对他性格的忧郁、悲观，对他今后创作中出现的绝望、孤独、苦闷的阴霾无疑有很大影响。我们能从卡夫卡的许多中看到父亲这一庞大的黑色阴影的存在，而其中最著名的例子便是《判决》这部十分有卡夫卡个人风格的短篇小说（PS：本文后面还将提及卡夫卡的另一部长篇小说《审判》，一般也翻译为《诉讼》，两者名字相似要注意区别），包含着痛苦、死亡、宗教原罪的问题，下面直接引用百科中关于本作的剧情简介：*年轻的商人格奥尔格·本德曼想通过写信的方式，将自己将要订婚的消息告诉远在俄国的朋友。然而，当他带着写好的信来到父亲的房间，并征求父亲的意见的时候，发生了让他意想不到的事情，他的父亲不相信他有这样的朋友，并与儿子发生争吵。格奥尔格在颇感尴尬的之后将话题转向关心父亲的身体上，同时，他帮父亲脱掉了身上的外衣，将他抱到床上，并帮他盖好了被子。谁知此时，他的父亲大怒，道出事情的真相，原来父亲对俄罗斯的朋友了如指掌，并且父亲就是他在这里的代表。在儿子即将崩溃的时候，他的父亲判决儿子投河淹死。儿子——格奥尔格无法忍受精神上的压力，立刻飞奔到河边投河而亡。 *在这里的故事介绍大概能传递的信息连原作的十分之一都不到，如果没看过的话可以去读读原作体味那字里行间近乎要溢出的压迫感。这部小说作为卡夫卡的典范，从一开始的现实主义，到后面剧情急转直下似乎跳跃到超现实主义，父亲的压迫从刚开始的若隐若现直到最后的将儿子彻底压垮，我想在这部小说里可能汇集了他对父亲的全部呐喊。</p>
 <p>弗洛姆在《爱的艺术》中说：“父亲虽然不代表自然世界，却代表着人类生存的另一个极端：即代表思想的世界，人所创造的法律、秩序和纪律等事物的世界。”毫无疑问，卡夫卡的父亲成功扮演了这样的角色（这个法律的适用者仅限于卡夫卡一人），而碇源堂也出色地完成了自己作为父亲的所代表的含义。</p>
-<p><img src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/a0/41/a0419483d1376112e72db8478db2bdea.png" loading="lazy" decoding="async"></p>
+<p><img width="640" height="480" srcset="/images/covers/877e8d34e5297281adca23509fad4d71.webp 1x" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/a0/41/a0419483d1376112e72db8478db2bdea.png" loading="lazy" decoding="async"></p>
 <p>与卡夫卡和他父亲一样，真嗣身材又瘦、又弱、又细，而碇源堂又壮、又高、又宽，两者之间形成强烈而鲜明的对比。在《EVA》中我们可以很明显注意到碇源堂近乎始终以俯视的角度望向真嗣，高高在上的绝对权威从故事的开始就已树立，无论是在搭乘初号机战斗，或是被切换到傀儡系统等情节，真嗣一次也没能真正逃离过父亲的掌控。但是，父亲一方面象征着权威、力量、尊严，另一方面又显得高深莫测令人恐惧，只要碇源堂的存在，碇真嗣永远只是一个孩子：当真嗣开始做一件碇源堂不喜欢的事时，就会被各种失败直接或间接地威胁，由于对父亲的敬畏是如此之甚，懦弱与服从成了无法遏制的事。他失去了做自己的事的自信，动摇不定，困惑不已，原以为自己能够已经成为独当一面的男子汉，却总是被拿出能够证明自己无价值的材料——碇源堂的存在，无可挽回地构成了真嗣悲剧灵魂的重要一部分。</p>
 <p>父亲们对儿子们的压迫是一方面，但另一方面引起这种崩坏的的原因在于父亲们对待其他的人并不是如此：<em>“你也有一种特别美的、但很罕见的微笑方式，这是一种静静的、满意的、赞许的微笑，它能使它的接受者深感幸福。我不记得童年时这种微笑是否赐予过我，但很可能有过这种事，因为你为什么要拒绝给我这种微笑呢，我那时在你眼里是无故的，并且是你莫大的希望之所在。再说从长远来看这种亲切的印象只能造成这样的后果：我的负罪意识扩大了，世界在我眼前变得更不可理解了。”</em>通过阅读卡夫卡写给父亲的信中的这段话，我们能联想到什么？我们在《EVA》中首先看到碇源堂露出罕见亲切微笑的场景，他面对的对象是绫波丽，两人有说有笑的画面给真嗣留下无比深刻的印象（我知道这里在精神分析里有专门的术语名词解释，毕竟绫波丽某种意义上就是真嗣的母亲嘛，但因为本人才疏学浅就不展开了嗷233）。如果父亲至始至终对所有人都是那副不屑一顾的模样，我想无论是真嗣或卡夫卡或许会产生一种“父亲本身就是如此，这也是没办法的事”的侥幸想法；可事实便是如此残酷，父亲唯独再也不给自己展露笑容，而二者也无法在缺乏父亲关怀的情况下求助于母爱，因为卡夫卡的母亲也基本是完全受父亲控制的，而真嗣的母亲甚至已经“离世”。</p></section><section class="long-text-chunk" data-chunk-index="5" aria-label="阅读分段 6">
 <p>在这，我想就碇源堂和赫尔曼·卡夫卡两人扮演的角色作一番相似的诠释，这也涉及到《EVA》中的另一个主题“宗教”。我们还是从碇真嗣本人出发，“真嗣”这个名字拥有“神之子”的含义，而他的父亲“源堂”也有着“道”（上帝）的含义，这是本作中最为明显的宗教隐喻之一：相对于犹太民族来说，上帝未尝不是过分强大？卡夫卡也曾表达过父亲的话语对他来说就是神的旨意，我们可以发现这两人其实是共用了一个父亲的神话，即父亲的原型实际上是上帝原型。上帝至高无上，时刻威胁着人，限制着人，人又无法离开他，在两位主角心中它既可敬又可畏，不能逃避也无法企及，令人不可理解又不能理解人，所以他作为犹太族的希望并不会直接赠与，而是一切都要靠他们自己努力奋斗——很多时候两位父亲真的就是这么对待他们可怜的儿子的，可能要说上帝真的爱着世人的话，这也是一种居高临下怜悯的爱，而很难将其归于亲情。事实上，碇源渡在剧情中本身的目的之一就是成为神，这也从侧面提高了这种隐喻的可信度，但随着剧情的推进接近尾声，似乎碇源堂也改变了，似乎他也为自己对真嗣的态度感到抱歉，赫尔曼·卡夫卡似乎也从儿子的那封生前未寄出的信中明白了些什么：于是上帝从一个专制的部落首领形象变成了一个“慈爱”的父亲，一个受他自己立下原则约束的父亲，这一切就像是宗教中上帝的发展历史，只不过它的转变来的如此突然，令人猝不及防就已经被宣告“上帝已死”。</p>
@@ -368,7 +300,7 @@ if ('serviceWorker' in navigator) {
 </section><section class="long-text-chunk" data-chunk-index="6" aria-label="阅读分段 7"><h2 id="【三】-EVA学-卡夫卡学-WEAVING-A-STORY"><a href="#【三】-EVA学-卡夫卡学-WEAVING-A-STORY" class="headerlink" title="【三】 EVA学/卡夫卡学: WEAVING A STORY"></a>【三】 EVA学/卡夫卡学: WEAVING A STORY</h2><p>一切关于EVA的，并不一定是EVA学——那么如何给EVA学下定义？参照昆德拉给卡夫卡学下定义的方法，这里我们使用一种同义反复：“<strong>EVA学是为了把EVA加以EVA学的论说，用EVA学代替EVA这部作品本身。”</strong></p>
 <p>EVA学将EVA从美学的领域逐出，对某些更加本源性的东西熟视无睹。这似乎不再作为一种批评，不再研究作品的价值，反而成为一种美丽而“合理”的诠释，所以我们想到了宗教化的隐喻（关于红海，审判，上帝），想到了精神分析式的隐喻（意识流，口欲期，母亲与父亲），想到了存在主义的隐喻（存在先于本质，不再被爱的我们）等等。在观赏EVA的的途中，我们的眼睛悲惨到只看到了隐喻，而无其他（<strong>就像我上两节所做的那般</strong>）。我们在其中不再寻找一个巨型想象改变的真实世界；它在被破译宗教的启示，解开哲学的隐语。</p>
 <p>其实倘若我们只是自发地这样去做，那也无可厚非，但最具诗意的盛会是：痞子嘴角挂着某种嘲弄般的笑容，告诉我们他完全是乱编的，自己其实完全不懂什么世界树、什么意识流或者精神分析，而他做出TV版25、26话那样疯癫至极的画面与演出，也纯粹是因为“没钱”这个再现实不过的理由——这样干脆无比的宣言表面上狠狠地打了那些妄图解密EVA的粉丝的脸，也似乎彻底粉碎了EVA学的存在价值……<strong>可那又怎么样呢？</strong>现在的我们还是喜欢逐句分析里面角色的台词，喜欢为现实中金色阳光下穿越街道的明日香（宫村优子）的镜头赋予崇高的寓意……这寓意是什么呢？充满预感和预示，日本处于深渊边缘，随时可能坠落下去，所以呼吁日本的青年们回到现实，不要逃避真正的世界了？亦或者仅仅是某种梦与现实的混合，其表面如此相互矛盾，将来将会变成一种绝对的、超现实的现实？毫无关系的事物出于某种奇迹般的偶然交织在一起，物体愈是相异，它们之接触的光芒愈有魔力，如同超现实主义者们颇为喜爱的那句话：一把雨伞和一架缝纫机在手术台上的相遇——而在这里，梦境与现实的相遇，“二次元”与“三次元”，宛若此案与彼岸，想象的密度，意外相逢的密度，令人眩晕企却陶醉的密度。</p>
-<p><img src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/5e/e0/5ee0844efabf20cdd31acf592bcb873c.png" loading="lazy" decoding="async"></p>
+<p><img width="720" height="408" srcset="/images/covers/b0888fb0e0662ea214c9e12c9ea21bc2.webp 1x" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/5e/e0/5ee0844efabf20cdd31acf592bcb873c.png" loading="lazy" decoding="async"></p>
 <p>好吧，其实我也不知道有什么寓意，我只是随便回忆了一些脑海中经常看到的相关评论，我想这大概和痞子本人的意愿其实并没有什么特别的联系，但我也必须坦率地承认自己喜欢看到这样的话语。在我六七年前首次观看《EVA》的时候，就觉得这是一部神圣到不可侵犯的作品，我为所有对它的解读而感到痴迷，那是能够回避所有诋毁抵达充满无穷可能性顶端的，宛若奇迹的价值。但现在不同，我知道这只是中二时期的幻想，《EVA》并不完美；相反因为EVA（学）的存在，而引发了许多可笑无比的问题，就像“某些马克思主义者”竟如此评价《城堡》：土地测量员=革命的象征，因为他着手对土地进行新的分配——我们依旧能看到很多类似的评论，这着实令人感到啼笑皆非不是吗？在动画领域的痞子获得了和在文学界中卡夫卡同样的地位后，我们这些继承者们贪婪地寻求着权威的解读道路，甚至能引用一句罗兰·巴特的“作者已死”就可以装作毫不在意地忽视掉痞子那嘲弄的笑容，这反而形成一种美妙的反讽：毕竟在某些人心中，<strong>“庵野秀明曾为我们而生，而受苦”</strong>——而我却觉得这样超越善恶的盲目落再显得无比滑稽的同时二又不经意间透露出一丝可爱，嗯……可爱，因为尽管可笑，我们最终显然选择了爱，所以我喜欢这些出于爱而写下时而理性又时而富有激情的文字，喜欢这些勇敢地将自己的想法坦诚相待的人们；并不是每篇EVA学的文章都是如此，但我出于极端的自私希望能够如此，至少希望我的这些文字能有这种感觉：我想我们在将我们内心真挚的感受小心翼翼地写下时，一定如同真嗣那般有些羞涩，却又希望得到他人的理解……对吧，各位（捂脸）？</p>
 <p>所以现在的我们如此热衷于EVA学，以无数变调谱写着相同的思辨，以至于就连这篇文字也都化为了成千上万EVA学文章中的毫不起眼的渺小尘埃。为此，我必须承认这是一种个人幻想的过失：幻想理解他人，幻想他人能够理解自己，但是我们之间相互理解什么呢？我们真的能够让彼此的爱仅仅通过这样脆弱到一碰就碎的文字而相通吗？或许悲观点，实际上我们所能做的一切其实是呈上一份有关自己的报告，剩下的——全部都是谎言，都是欺骗性的，<strong>仿佛我们真的能够相互理解的……美丽的错觉。</strong></p>
 <p>真嗣在病床上睁开双眼，映入眼帘的是陌生的天花板；在这一刻，这个少年的整个世界动摇了，不是由于一番理性、逻辑的思考，而是由于简单地与他人相对照，和对陌生世界时间的注视——写下报告的我们，又何尝不是如此呢？</p>
@@ -378,7 +310,7 @@ if ('serviceWorker' in navigator) {
 </section><section class="long-text-chunk" data-chunk-index="8" aria-label="阅读分段 9"><h2 id="【四】-在没有中心的世界打开一扇窗-Do-you-love-me"><a href="#【四】-在没有中心的世界打开一扇窗-Do-you-love-me" class="headerlink" title="【四】 在没有中心的世界打开一扇窗: Do you love me ?"></a>【四】 在没有中心的世界打开一扇窗: Do you love me ?</h2><p>既然已经跑题了，那就不妨让我们再跑远一点吧，就当是我一人的自言自语碎碎念罢了。</p>
 <p>似乎现在任何对于《EVA》这部作品的解读也都失去了意义，那么我究竟还要言说些什么呢？我想，我只能说些仅仅关于我自己的东西，为我自身的世界寻求一个合理的解释，这也是我关于本作一直思考的问题：为什么我会喜欢《EVA》呢？就只针对这一点，来谈谈我个人最喜爱的的部分吧，或许这也是我写下这篇文章的最本源的动机也说不定。</p>
 <p>在外部世界不断扩张的同时，人类自我却与世界之间产生了一道沟壑。这道沟壑意味着我们不再属于这个与这个世界本该是一体的东西，在世界中感到陌生，对一切都产生疏离感。而在现实中其实很多人并没有真的漂泊，所以我们经常见到以“漂泊”作为引子的创作：主人公在故事的开始来到一个新的、陌生的场所（这个地方可以是《失踪者》中的美国、《城堡》中的村落、也可以是《EVA》中的TOKYO-3），而后通过这个场所的破碎而映照出一个中心离散的、经验破碎的世界——这个虚构的破碎世界甚至比现实世界更加显得无以复加的混乱，个人的特性毫无位置，人在其中只是外在于人类力量的一个工具；但在另一方面，创作者们妄想着能在作品中把握一个整体的世界，追求某种深度模式和对个体/人类的拯救。于是，某种悖论因此而诞生了，我们得以看到卡夫卡、或者说痞子是如何处理这个悖论的，如何在并没有改变这个世界的本质的前提下，以诗人般的奇想改造和重塑了这个世界——一扇<strong>窗户</strong>，通往另一个世界的窗户，仅仅是那么一瞬间的开放。</p>
-<p><img src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/d4/3f/d43fe8401e70b080ece419f6341f3b43.png" loading="lazy" decoding="async"></p>
+<p><img width="848" height="480" srcset="/images/covers/75f3a5e3ea306e0640dcefe6802e251b.webp 1x" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/d4/3f/d43fe8401e70b080ece419f6341f3b43.png" loading="lazy" decoding="async"></p>
 <p>在《EVA》中，真嗣几度近乎被强加给他的境况所吞没，他没有任何地方可以逃避，没有任何一丝时间可以去思考其他的事。但是，即使是看似没有任何出路的情况下，也还有一些窗口，它们突然地自己敞开了，在很短的时间内，以至于他无法从这些窗口逃走；但他至少在一瞬间梦想的闪耀中，看到了不属于这个世界的风景，听到外面世界的诗歌吟唱，它们不顾一切地存在着，好像一个永远在那的可能性，并给他的走投无路者生活带来一束银光。</p>
 <p>这些短暂的开放，就像在《审判》中的K.（此K.非彼K.……真的吗？）在被压垮到近乎难以呼吸的境况中的目光所及之处——水泵前，穿着紧身睡衣的娇弱少女的目光，她的水罐里装满了水——比如说是，那些我在第一节提到的仿佛可以打破心之壁的东西：微笑、或者亲吻，或者仅仅是某些人轻声呢喃的话语，温柔的抚摸。简洁、纯净的陈词滥调，却让人打心里感到真嗣是多么渴望得到他人的理解，他是多么努力地向这个世界“呼唤”着。在前一刻，这个世界还在由于使徒的来袭而支离破碎；其后的下一瞬间，这些美丽的东西也随着现实的再度降临而化为幻想；仅仅是这一刻，只是那稍不留神就会从指间滑走的时光中，窗户被打开了，短暂而珍贵的景色渗入，而后消失，什么也没有留下。</p>
 <p>K.即使在自由被极度剥夺的情况下，仍然能够看着一个柔弱少女那个慢慢盛满水的水槽。这些窗户瞬间敞向远离这个世界的景色，什么样的景色？用昆德拉的确切的比喻：卡夫卡小说中打开的窗户朝向托尔斯泰的世界，朝着这样的世界——<strong>那里的人们即使在最残酷的时刻，仍然保持着决定的自由，它把这个幸福的不可估量性给了生活，这个不可估量性就是世界诗的源泉。</strong></p>
@@ -388,10 +320,10 @@ if ('serviceWorker' in navigator) {
 <p>而我喜爱《EVA》的原因其实也很简单明了：这种美存在于其中，无处不在，而且彻彻底底地打动了我。</p>
 <p>就让我拿出两个我最爱的场景进行对比吧——</p>
 <p>在《战争与和平》安德烈公爵在奥斯特里茨战争中受了重伤，正在醒来的时候望向了天空：</p>
-<p><img src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/52/de/52def2536aee616abea6b8831fde3684.png" loading="lazy" decoding="async"></p>
+<p><img width="1116" height="739" srcset="/images/covers/c5622c444daa239741e3af09d82650f0.webp 1x" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/52/de/52def2536aee616abea6b8831fde3684.png" loading="lazy" decoding="async"></p>
 <p><em>“怎么回事？我摔倒了吗？我的两腿没有力量，”他想到这里，随即仰面倒在地上。他睁开眼睛，希望看一看那些法国士兵与炮手们的搏斗结果如何，看一看大炮是被缴获，还是悲保留下来。但是，他什么也没看到。他面对的只有天空，其他什么的什么也看不见——天高云淡，并不晴朗，但是非常恬静，灰色的云团缓慢飘过天机。“多么安静、平和、神圣，与我刚才退却时完全不同，”安德烈公爵心想，“那些云团在无边无际的恬静天空中悄悄漂移，这与刚刚的情景不大一样！我们那时一直冲，一边呐喊，一边设计，炮手和满脸恐惧与愤怒的法国士兵展开争夺。我以前怎么从来没有注意到如此恬静的天空呢？现在我终于看到了这么美丽的天空，真让人高兴。对，这一切都是虚荣所致，除了这无边无际的天空，其他一切都是虚假的，除了天空，什么都没有。但是，即便它并不存在，除了这份宁静和平和歪，其他什么都不存在。谢天谢地！……”</em></p></section><section class="long-text-chunk" data-chunk-index="9" aria-label="阅读分段 10">
 <p>安德烈久久的躺在那里，觉得自己感到时间流淌过他的身体，带走了痛苦和污秽，还有他的自我。他忘却了他自我，失去了他的自我，摆脱了他的自我。一个统一透明的世界杯建立了，抛弃并且摧一切阻碍它构筑这个世界的东西，超越了存在的普通界限，却又隐约透露出私人化的伤痛，暗含着某种孤独和逃避。</p>
-<p><img src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/75/26/75265c6488c2bf2d494c13dcc1c4d39c.jpeg" loading="lazy" decoding="async"></p>
+<p><img width="600" height="339" srcset="/images/covers/ec23291231ec65c30e2e0cf4c8feb1e2.webp 1x" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/75/26/75265c6488c2bf2d494c13dcc1c4d39c.jpeg" loading="lazy" decoding="async"></p>
 <p>这在战场上永恒而深邃的天空下仰望天空的场景，也让我想到《Air/真心为你》的最后一幕中真嗣与明日香在红海的死寂沙滩上仰望着那满天繁星的暧昧画面，甚至连镜头构图都有那么一丝相似。在这个场景之前的大混乱、肆意妄为的意识流就犹如炮火纷飞的战场，而后忽然终结的混乱、臆想与梦境，除了那承载了太多、太多美的“抚摸”，其他也什么都不存在了。在这我已经不想去分析这个“抚摸”具体有什么寓意，也许它并不能最终拯救什么，也许它的价值接近于零——但我知道，少女向着伤害她的少年温柔地伸出手，而不是无言地躲藏在一个没有泪水的世界角落，仅仅只要有这个无比悲伤的幸福场景就足够了。</p>
 <blockquote>
 <p>“想象有一只手正伸向果子、玫瑰或不时地冒着火星的圆木：它那快要触及到果子、正在摘取玫瑰或煽动火苗的姿势与果子的成熟、花朵的美丽和火苗的颤动是紧密相关，但是，如果在这一种趋近的运动中手伸得足够远，如果从果子、花朵和圆木那里有另一只手伸了出来，且与你的手相碰，在这个时刻，你的手就凝固在成熟的果子与花朵的开与合之中，凝固在发出火光的手的爆裂中——此时此刻，那所发生的就是爱。”</p>
@@ -402,7 +334,7 @@ if ('serviceWorker' in navigator) {
 <p>……</p>
 <p>……</p>
 <p>……</p>
-<p><img src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/aa/ed/aaed7854a982530214532c5bda3c2fc7.jpeg" loading="lazy" decoding="async"></p>
+<p><img width="848" height="958" srcset="/images/covers/d3aa89d0c06ae35a6e902bc60f8100e6.webp 1x" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/aa/ed/aaed7854a982530214532c5bda3c2fc7.jpeg" loading="lazy" decoding="async"></p>
 <p>——“我拒绝。”</p>
 <p>——“唯独是你，我绝对不要！”</p>
 <p><strong>哦哦……这样啊，对不起，谢谢……</strong></p>
@@ -418,7 +350,7 @@ if ('serviceWorker' in navigator) {
 <p><strong>By AikeKo</strong></p>
 <p><strong>2019.7.6</strong></p>
 <p><strong>“One More Final:  I need you.”</strong></p>
-<p><img src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/1a/20/1a20353de76254805fdb3c755b5b4e71.png" loading="lazy" decoding="async"></p>
+<p><img width="1268" height="707" srcset="/images/covers/0588274d873d970d4ad04c8cf63cc471.webp 1x" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/1a/20/1a20353de76254805fdb3c755b5b4e71.png" loading="lazy" decoding="async"></p>
 </section>
     </div>
 
@@ -428,7 +360,7 @@ if ('serviceWorker' in navigator) {
 
       <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/EVA/" rel="tag"># EVA</a>
+              <a href="/tags/EVA/" rel="tag">#EVA</a>
           </div>
 
         
@@ -437,34 +369,26 @@ if ('serviceWorker' in navigator) {
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2019-03-27-%E5%A6%82%E6%9E%9C%E8%BF%98%E6%9C%89%E6%98%8E%E5%A4%A9%E2%80%A6%E2%80%A6.html" rel="prev" title="如果还有明天…… | 关于《Narcissu》的一切">
-      <i class="fa fa-chevron-left"></i> 如果还有明天…… | 关于《Narcissu》的一切
+    <a href="/2019-03-27-%E5%A6%82%E6%9E%9C%E8%BF%98%E6%9C%89%E6%98%8E%E5%A4%A9%E2%80%A6%E2%80%A6.html" rel="prev">
+      如果还有明天…… | 关于《Narcissu》的一切
     </a></div>
       <div class="post-nav-item">
-    <a href="/2019-08-21-%E6%AD%A3%E5%9B%A0%E6%98%AF%E8%B0%8E%E8%A8%80%EF%BC%8C%E4%B8%80%E5%88%87%E6%89%8D%E6%9B%B4%E5%8A%A0%E6%B8%A9%E6%9F%94.html" rel="next" title="正因是谎言，一切才更加温柔 | 三秋缒《君の话》扫雷+简评">
-      正因是谎言，一切才更加温柔 | 三秋缒《君の话》扫雷+简评 <i class="fa fa-chevron-right"></i>
+    <a href="/2019-08-21-%E6%AD%A3%E5%9B%A0%E6%98%AF%E8%B0%8E%E8%A8%80%EF%BC%8C%E4%B8%80%E5%88%87%E6%89%8D%E6%9B%B4%E5%8A%A0%E6%B8%A9%E6%9F%94.html" rel="next">
+      正因是谎言，一切才更加温柔 | 三秋缒《君の话》扫雷+简评
     </a></div>
     </div>
       </footer>
-    
   </article>
   
   
   
 
 
-
           </div>
           
     
   <section class="comments giscus-comments" aria-labelledby="echo-comments-title">
-    <header class="giscus-comments-header">
-      <div>
-        <span class="giscus-comments-kicker">ECHO TERMINAL</span>
-        <h2 id="echo-comments-title">留下回声</h2>
-        <p>使用 GitHub 登录后留言或回复。讨论将与这份文章档案保持关联。</p>
-      </div>
-    </header>
+    <h2 id="echo-comments-title">讨论</h2>
       <div class="giscus-comments-body">
         <div class="giscus-comments-loading" aria-hidden="true">
           <span></span>
@@ -488,14 +412,6 @@ if ('serviceWorker' in navigator) {
             const mount = host && host.querySelector('.giscus');
             if (!host || !mount) return;
 
-            const bindFrame = frame => {
-              if (!frame || frame.dataset.echoBound) return;
-              frame.dataset.echoBound = 'true';
-              const reveal = () => host.classList.add('is-giscus-ready');
-              frame.addEventListener('load', reveal, { once: true });
-              if (frame.contentWindow) window.setTimeout(reveal, 8000);
-            };
-
             const loadGiscus = () => {
               if (mount.dataset.giscusLoaded === 'true') return;
               mount.dataset.giscusLoaded = 'true';
@@ -517,17 +433,43 @@ if ('serviceWorker' in navigator) {
               script.dataset.lang = mount.dataset.giscusLanguage;
               script.dataset.loading = mount.dataset.giscusLoading;
 
-              new MutationObserver((records, observer) => {
+              const loading = host.querySelector('.giscus-comments-loading');
+              let notice;
+              const observer = new MutationObserver(() => {
                 const frame = mount.querySelector('.giscus-frame');
                 if (!frame) return;
-                bindFrame(frame);
                 observer.disconnect();
-              }).observe(mount, { childList: true });
+                frame.addEventListener('load', () => {
+                  clearTimeout(timeout);
+                  if (notice) notice.remove();
+                  host.classList.add('is-giscus-ready');
+                }, { once: true });
+              });
+              observer.observe(mount, { childList: true });
+
+              // A blocked client script never creates an iframe. Keep the
+              // direct Discussions link usable even when the request stalls.
+              const unavailable = () => {
+                clearTimeout(timeout);
+                if (notice || host.classList.contains('is-giscus-ready')) return;
+                loading.remove();
+                notice = document.createElement('p');
+                notice.setAttribute('role', 'status');
+                notice.textContent = '评论加载较慢，可在 GitHub 中查看。';
+                host.insertBefore(notice, mount);
+              };
+              const timeout = setTimeout(unavailable, 12000);
+              script.addEventListener('error', () => {
+                observer.disconnect();
+                unavailable();
+              }, { once: true });
 
               mount.appendChild(script);
             };
 
-            if ('IntersectionObserver' in window) {
+            if (mount.dataset.giscusLoading === 'eager') {
+              loadGiscus();
+            } else if ('IntersectionObserver' in window) {
               const observer = new IntersectionObserver(entries => {
                 if (!entries.some(entry => entry.isIntersecting)) return;
                 observer.disconnect();
@@ -571,74 +513,14 @@ if ('serviceWorker' in navigator) {
         </div>
           
   
-  <div class="toggle sidebar-toggle">
-    <span class="toggle-line toggle-line-first"></span>
-    <span class="toggle-line toggle-line-middle"></span>
-    <span class="toggle-line toggle-line-last"></span>
-  </div>
-
-  <aside class="sidebar">
-    <div class="sidebar-inner">
-
-      <ul class="sidebar-nav motion-element">
-        <li class="sidebar-nav-toc">
-          文章目录
-        </li>
-        <li class="sidebar-nav-overview">
-          站点概览
-        </li>
-      </ul>
-
-      <!--noindex-->
-      <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%80%90%E5%BA%8F%E3%80%91-%E5%A4%B1%E8%B4%A5%E8%80%85%E4%BB%AC%E7%9A%84%E5%90%AF%E7%A8%8B-Angel-Attack"><span class="nav-text">【序】 失败者们的启程: Angel Attack</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%80%90%E4%B8%80%E3%80%91-%E4%B8%8D%E5%B1%9E%E4%BA%8E%E8%BF%99%E4%B8%AA%E4%B8%96%E7%95%8C%E7%9A%84%E5%AD%98%E5%9C%A8-Hedgehog%E2%80%99s-Dilemma"><span class="nav-text">【一】 不属于这个世界的存在: Hedgehog’s Dilemma</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%80%90%E4%BA%8C%E3%80%91-%E6%97%A0%E6%B3%95%E8%B7%A8%E8%B6%8A%E7%9A%84%E7%BA%A2%E6%B5%B7-He-was-aware-that-he-was-still-a-child"><span class="nav-text">【二】 无法跨越的红海: He was aware that he was still a child.</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%80%90%E4%B8%89%E3%80%91-EVA%E5%AD%A6-%E5%8D%A1%E5%A4%AB%E5%8D%A1%E5%AD%A6-WEAVING-A-STORY"><span class="nav-text">【三】 EVA学&#x2F;卡夫卡学: WEAVING A STORY</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%80%90%E5%9B%9B%E3%80%91-%E5%9C%A8%E6%B2%A1%E6%9C%89%E4%B8%AD%E5%BF%83%E7%9A%84%E4%B8%96%E7%95%8C%E6%89%93%E5%BC%80%E4%B8%80%E6%89%87%E7%AA%97-Do-you-love-me"><span class="nav-text">【四】 在没有中心的世界打开一扇窗: Do you love me ?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%80%90%E5%B0%BE%E5%A3%B0%E3%80%91-%E6%9C%80%E5%90%8E%E7%9A%84%E5%AE%A1%E5%88%A4-Take-care-of-yourself"><span class="nav-text">【尾声】 最后的审判: Take care of yourself.</span></a></li></ol></div>
-      </div>
-      <!--/noindex-->
-
-      <div class="site-overview-wrap sidebar-panel">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="AikeKo"
-      src="/images/avatar.gif">
-  <p class="site-author-name" itemprop="name">AikeKo</p>
-  <div class="site-description" itemprop="description">你找到祈祷的意义了吗？</div>
-</div>
-<div class="site-state-wrap motion-element">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-          <a href="/archives/">
-        
-          <span class="site-state-item-count">20</span>
-          <span class="site-state-item-name">日志</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-tags">
-            <a href="/tags/">
-          
-        <span class="site-state-item-count">19</span>
-        <span class="site-state-item-name">标签</span></a>
-      </div>
-      <div class="site-state-item site-state-media">
-          <a href="/media/">
-        
-          <span class="site-state-item-count">9</span>
-          <span class="site-state-item-name">声像</span>
-        </a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author motion-element">
-      <span class="links-of-author-item">
-        <a href="https://github.com/aikkeko" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;aikkeko" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i></a>
-      </span>
-  </div>
-
-
-
-      </div>
-
-    </div>
-  </aside>
-  <div id="sidebar-dimmer"></div>
+      <aside class="sidebar" aria-label="文章目录">
+        <div class="sidebar-inner">
+          <details class="post-toc-wrap">
+            <summary>目录</summary>
+            <nav class="post-toc" aria-label="章节"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%80%90%E5%BA%8F%E3%80%91-%E5%A4%B1%E8%B4%A5%E8%80%85%E4%BB%AC%E7%9A%84%E5%90%AF%E7%A8%8B-Angel-Attack"><span class="nav-text">【序】 失败者们的启程: Angel Attack</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%80%90%E4%B8%80%E3%80%91-%E4%B8%8D%E5%B1%9E%E4%BA%8E%E8%BF%99%E4%B8%AA%E4%B8%96%E7%95%8C%E7%9A%84%E5%AD%98%E5%9C%A8-Hedgehog%E2%80%99s-Dilemma"><span class="nav-text">【一】 不属于这个世界的存在: Hedgehog’s Dilemma</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%80%90%E4%BA%8C%E3%80%91-%E6%97%A0%E6%B3%95%E8%B7%A8%E8%B6%8A%E7%9A%84%E7%BA%A2%E6%B5%B7-He-was-aware-that-he-was-still-a-child"><span class="nav-text">【二】 无法跨越的红海: He was aware that he was still a child.</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%80%90%E4%B8%89%E3%80%91-EVA%E5%AD%A6-%E5%8D%A1%E5%A4%AB%E5%8D%A1%E5%AD%A6-WEAVING-A-STORY"><span class="nav-text">【三】 EVA学&#x2F;卡夫卡学: WEAVING A STORY</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%80%90%E5%9B%9B%E3%80%91-%E5%9C%A8%E6%B2%A1%E6%9C%89%E4%B8%AD%E5%BF%83%E7%9A%84%E4%B8%96%E7%95%8C%E6%89%93%E5%BC%80%E4%B8%80%E6%89%87%E7%AA%97-Do-you-love-me"><span class="nav-text">【四】 在没有中心的世界打开一扇窗: Do you love me ?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E3%80%90%E5%B0%BE%E5%A3%B0%E3%80%91-%E6%9C%80%E5%90%8E%E7%9A%84%E5%AE%A1%E5%88%A4-Take-care-of-yourself"><span class="nav-text">【尾声】 最后的审判: Take care of yourself.</span></a></li></ol></nav>
+          </details>
+        </div>
+      </aside>
 
 
       </div>
@@ -649,38 +531,30 @@ if ('serviceWorker' in navigator) {
         
 
         
-
-<p class="footer-signoff">THE SIGNAL RESTS. THE ECHO REMAINS.</p>
-<div class="copyright">
+<div class="footer-row">
   
-  &copy; 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">AikeKo</span>
+  <span>&copy; 2026 AikeKo</span>
+  <nav aria-label="页脚">
+    <a href="/resources/">资源</a>
+      <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
+    <a href="/atom.xml">RSS 订阅</a>
+  </nav>
 </div>
-  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  <div class="powered-by">
+    <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> · <a href="https://theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT</a>
   </div>
-
-
-
 
         
 <div class="busuanzi-count">
   <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
     <span class="post-meta-item" id="busuanzi_container_site_uv" style="display: none;">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-user"></i>
-      </span>
+      访客
       <span class="site-uv" title="总访客量">
         <span id="busuanzi_value_site_uv"></span>
       </span>
     </span>
     <span class="post-meta-item" id="busuanzi_container_site_pv" style="display: none;">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-eye"></i>
-      </span>
+      浏览
       <span class="site-pv" title="总访问量">
         <span id="busuanzi_value_site_pv"></span>
       </span>
@@ -699,46 +573,28 @@ if ('serviceWorker' in navigator) {
   </div>
 
   
-  <div class="search-pop-overlay">
+  <dialog class="search-pop-overlay" aria-label="搜索文章">
     <div class="popup search-popup">
         <div class="search-header">
-  <span class="search-icon">
-    <i class="fa fa-search"></i>
-  </span>
-  <div class="search-input-container">
-    <input autocomplete="off" autocapitalize="off"
-           placeholder="搜索..." spellcheck="false"
-           type="search" class="search-input">
-  </div>
-  <span class="popup-btn-close">
-    <i class="fa fa-times-circle"></i>
-  </span>
+  <button type="button" class="search-icon" aria-label="搜索"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+  <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg>
+</button>
+  <input autocomplete="off" autocapitalize="off" autofocus maxlength="120"
+         aria-label="搜索标题或正文" placeholder="搜索标题或正文" spellcheck="false"
+         type="search" class="search-input">
+  <button type="button" aria-label="关闭搜索" class="popup-btn-close">×</button>
 </div>
-<div id="search-result">
-  <div id="no-result">
-    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
-  </div>
-</div>
+<div id="search-result" aria-live="polite"></div>
 
     </div>
-  </div>
+  </dialog>
 
 
   
 
 
-  <script src="/lib/anime.min.js"></script>
-
-<script src="/js/utils.js"></script>
-
-
-<script src="/js/schemes/pisces.js"></script>
-
-
-<script src="/js/next-boot.js"></script>
-
-<script src="/js/bookmark.js"></script>
-
+<script src="/js/utils.js?v=2026122802"></script><script src="/js/next-boot.js?v=2026122802"></script><script src="/js/bookmark.js?v=2026122802"></script>
 
 
 
@@ -747,9 +603,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  
-<script src="/js/local-search.js"></script>
-
+  <script src="/js/local-search.js?v=2026122802"></script>
 
 
 

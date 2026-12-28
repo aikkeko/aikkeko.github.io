@@ -2,13 +2,13 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
-<meta name="theme-color" content="#1e2128">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11151d">
 <meta name="generator" content="Hexo 5.4.0">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/branding/aike-echo-logo-180.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/branding/aike-echo-logo-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/branding/aike-echo-logo-16.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#1e2128">
+  <link rel="mask-icon" href="/images/logo.svg" color="#11151d">
 
 
 <link rel="manifest" href="/manifest.json">
@@ -16,23 +16,19 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Aike · Echo">
 <meta name="application-name" content="Aike · Echo">
-<meta name="msapplication-TileColor" content="#1e2128">
+<meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026091001">
+<link rel="stylesheet" href="/css/main.css?v=2026122802">
 
 
-<link rel="preload" as="image" href="/images/Z.A.T.O_02_ca04.jpg" fetchpriority="high">
 
 
-<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
 
 <script id="hexo-configurations">
     var NexT = window.NexT || {};
     var CONFIG = {"hostname":"aikkeko.github.io","root":"/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"always","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":true,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.json"};
   </script>
-
-<script src="/js/mobile-background.js" defer></script>
 
 
 <script>
@@ -43,12 +39,15 @@ if ('serviceWorker' in navigator) {
       /^192\.168\./.test(hostname) ||
       /^172\.(1[6-9]|2\d|3[01])\./.test(hostname) ||
       /\.local$/i.test(hostname);
-    var isLocalPreview = ['localhost', '127.0.0.1', '0.0.0.0', '::1'].indexOf(hostname) !== -1 || isPrivateNetwork;
+    var isLocalPreview = ['localhost', '127.0.0.1', '0.0.0.0', '::1', '[::1]'].indexOf(hostname) !== -1 || isPrivateNetwork;
 
     if (isLocalPreview) {
       navigator.serviceWorker.getRegistrations()
         .then(function(registrations) {
-          return Promise.all(registrations.map(function(registration) {
+          return Promise.all(registrations.filter(function(registration) {
+            var worker = registration.active || registration.waiting || registration.installing;
+            return worker && new URL(worker.scriptURL).pathname === '/sw.js';
+          }).map(function(registration) {
             return registration.unregister();
           }));
         })
@@ -100,6 +99,7 @@ if ('serviceWorker' in navigator) {
 
 
 
+
 <script id="page-configurations">
   // https://hexo.io/docs/variables.html
   CONFIG.page = {
@@ -110,9 +110,8 @@ if ('serviceWorker' in navigator) {
   };
 </script>
 
-    
 
-  <title>Aike · Echo</title>
+  <title>Aike · Echo · 第 3 页</title>
   
 
 
@@ -122,24 +121,13 @@ if ('serviceWorker' in navigator) {
 
   <noscript>
   <style>
-  .use-motion .brand,
-  .use-motion .menu-item,
-  .sidebar-inner,
-  .use-motion .post-block,
-  .use-motion .pagination,
-  .use-motion .comments,
-  .use-motion .post-header,
-  .use-motion .post-body,
-  .use-motion .collection-header { opacity: initial; }
-
-  .use-motion .site-title,
-  .use-motion .site-subtitle {
-    opacity: initial;
-    top: initial;
-  }
-
-  .use-motion .logo-line-before i { left: initial; }
-  .use-motion .logo-line-after i { right: initial; }
+    .header { position: static; }
+    .header-inner { display: block; }
+    .header .site-nav { display: block; position: static; }
+    .header .menu { display: flex; flex-wrap: wrap; }
+    .header .site-nav-right, .header .site-nav-toggle, .header .menu-item-search,
+    .book-mark-link, .reading-progress-bar, .media-toolbar { display: none; }
+    .media-card-description:not(.is-expanded) { display: block; }
   </style>
 </noscript>
 
@@ -147,79 +135,71 @@ if ('serviceWorker' in navigator) {
 </head>
 
 <body class=" home-page" itemscope itemtype="http://schema.org/WebPage">
+  <a class="skip-link" href="#main">跳至正文</a>
   <div class="container">
-    <div class="zato-background-quotes" aria-hidden="true">
-      <span class="zato-quote zato-quote-left">ALL STORIES ARE LOST PROPERTY</span>
-      <span class="zato-quote zato-quote-right">THE LAST ARCHIVE REMAINS OPEN</span>
-      <span class="zato-quote zato-quote-top">PLEASE RETURN BORROWED DREAMS</span>
-      <span class="zato-quote zato-quote-mid">MEMORY IS AN INDEX WITHOUT A MAP</span>
-      <span class="zato-quote zato-quote-bottom">NO REFUNDS AFTER THE END OF THE WORLD</span>
-      <span class="zato-quote zato-quote-code">WATER &amp; BISCUIT / AISLE 30</span>
-    </div>
-    <div class="headband"></div>
-
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <button type="button" class="toggle" aria-expanded="false" aria-label="切换导航栏">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
-    </button>
-  </div>
+  <a href="/" class="brand" rel="start" aria-label="Aike · Echo">
+      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt="">
+    <span class="site-title">Aike · Echo</span>
+  </a>
+    <div class="site-nav-right">
+      <button type="button" class="toggle popup-trigger" aria-haspopup="dialog" aria-label="搜索">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+  <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg>
 
-  <div class="site-meta custom-logo">
-      <a href="/" class="site-logo-link" rel="start" aria-label="Aike · Echo">
-        <img class="custom-logo-image" src="/images/branding/aike-echo-logo-180.png" alt="">
-      </a>
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <span class="site-title">Aike · Echo</span>
-      <span class="logo-line-after"><i></i></span>
-    </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-        <i class="fa fa-search fa-fw fa-lg"></i>
+      </button>
     </div>
+  <div class="site-nav-toggle">
+    <button type="button" class="toggle" aria-controls="navigation" aria-expanded="false" aria-label="切换导航栏">
+      <span class="toggle-line"></span><span class="toggle-line"></span>
+    </button>
   </div>
 </div>
 
 
 
 
-<nav class="site-nav">
+<nav class="site-nav" id="navigation" aria-label="主导航">
   <ul id="menu" class="main-menu menu">
         <li class="menu-item menu-item-home">
 
-    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
-
-  </li>
-        <li class="menu-item menu-item-about">
-
-    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
-
-  </li>
-        <li class="menu-item menu-item-tags">
-
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a>
+    <a href="/" rel="section">首页</a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+    <a href="/archives/" rel="section">归档</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section">分类</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section">标签</a>
 
   </li>
         <li class="menu-item menu-item-media">
 
-    <a href="/media/" rel="section"><i class="fa fa-headphones fa-fw"></i>声像</a>
+    <a href="/media/" rel="section">声像</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section">关于</a>
 
   </li>
       <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
-        </a>
+        <button class="popup-trigger" type="button" aria-haspopup="dialog">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+  <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg>
+搜索
+        </button>
       </li>
   </ul>
 </nav>
@@ -228,15 +208,14 @@ if ('serviceWorker' in navigator) {
     </header>
 
     
-  <div class="back-to-top">
-    <i class="fa fa-arrow-up"></i>
-    <span>0%</span>
+  <div class="back-to-top" role="button" tabindex="-1" aria-label="返回顶部">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-8 8 8M12 3v18"/></svg>
+    
   </div>
   <div class="reading-progress-bar"></div>
-  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
 
 
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
       <div class="main-inner">
         <div class="content-wrap">
           
@@ -244,347 +223,146 @@ if ('serviceWorker' in navigator) {
           <div class="content index">
             
 
+<section id="posts-section" class="posts-section">
+  <header class="section-heading">
+    <h1>文章 · 第 3 页</h1>
+    <a href="/archives/">全部归档 <span aria-hidden="true">↗</span></a>
+  </header>
+    
+<article class="post-card" itemscope itemtype="https://schema.org/Article">
+    <a class="post-card-image portrait" href="/2019-08-21-%E6%AD%A3%E5%9B%A0%E6%98%AF%E8%B0%8E%E8%A8%80%EF%BC%8C%E4%B8%80%E5%88%87%E6%89%8D%E6%9B%B4%E5%8A%A0%E6%B8%A9%E6%9F%94.html" tabindex="-1" aria-hidden="true">
+      <img class="post-card-cover" src="/images/covers/eca2805198c35f68c79b01393151e0b3.webp" alt="" itemprop="image" loading="lazy" decoding="async">
+    </a>
+  <div class="post-card-content">
+    <div class="dateline">
+  <time datetime="2019-08-21T00:00:00+08:00" itemprop="datePublished">2019.08.21</time>
+    <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a>
+  <span>30 分钟阅读</span>
+</div>
 
-<div id="posts-section" class="posts-section">
-  <div class="posts-container">
-    
-    <article class="post-card" itemscope itemtype="http://schema.org/Article">
-      <div class="post-card-image">
-        <a href="/2019-08-21-%E6%AD%A3%E5%9B%A0%E6%98%AF%E8%B0%8E%E8%A8%80%EF%BC%8C%E4%B8%80%E5%88%87%E6%89%8D%E6%9B%B4%E5%8A%A0%E6%B8%A9%E6%9F%94.html">
-          <img class="post-card-cover" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/1b/46/1b46274f9dbfc49ed04c595a476bc38d.jpeg" alt="正因是谎言，一切才更加温柔 | 三秋缒《君の话》扫雷+简评" itemprop="image" loading="lazy" onload="this.closest('.post-card-image').classList.add('is-loaded')" onerror="this.closest('.post-card-image').classList.add('is-loaded'); this.remove()">
-        </a>
-      </div>
-      
-      <div class="post-card-content">
-        <div class="post-card-heading">
-          <h2 class="post-card-title" itemprop="name headline">
-            <a href="/2019-08-21-%E6%AD%A3%E5%9B%A0%E6%98%AF%E8%B0%8E%E8%A8%80%EF%BC%8C%E4%B8%80%E5%88%87%E6%89%8D%E6%9B%B4%E5%8A%A0%E6%B8%A9%E6%9F%94.html" itemprop="url">正因是谎言，一切才更加温柔 | 三秋缒《君の话》扫雷+简评</a>
-          </h2>
-          <span class="post-card-index" aria-hidden="true"></span>
-        </div>
-        
-        
-        <div class="post-card-excerpt" itemprop="description">“你知道你为什么而悲伤吗？它并不是在几年前才逝去的，人们无法确切地说出它是何时出现、何时离开的，但它存在过，存在着，存在于你的心里。它是一再寻觅的一个更好的时刻、一个更美的世界。”——狄奥提玛致许佩里翁
+    <h2 class="post-card-title" itemprop="headline">
+      <a href="/2019-08-21-%E6%AD%A3%E5%9B%A0%E6%98%AF%E8%B0%8E%E8%A8%80%EF%BC%8C%E4%B8%80%E5%88%87%E6%89%8D%E6%9B%B4%E5%8A%A0%E6%B8%A9%E6%9F%94.html" itemprop="url" aria-label="正因是谎言，一切才更加温柔 | 三秋缒《君の话》扫雷+简评"><span class="headline-main">正因是谎言，一切才更加温柔</span><span class="headline-note">三秋缒《君の话》扫雷+简评</span>
+</a>
+    </h2>
+    <p class="post-card-excerpt" itemprop="description">“你知道你为什么而悲伤吗？它并不是在几年前才逝去的，人们无法确切地说出它是何时出现、何时离开的，但它存在过，存在着，存在于你的心里。它是一再寻觅的一个更好的时刻、一个更美的世界。”——狄奥提玛致许佩里翁
 
-【一】三秋缒的极限……？关于三秋缒，有这样一个梗大家肯定都听过：“两部作品路转粉，三部作品粉转黑”（可能和网传的略有出入），大概意思就是他的作品叙事套路、营造的氛围基本非常相似，初看一本可能会被他的故事给惊艳到，但随着阅读册数的增加，那些弥散相同气息的感动的重复再上映似乎也显得不那么震撼人心，给人留下的印象也终究是像“青春”、“苦涩”、“幸福”之类的简...</div>
-        
-        <div class="post-card-meta">
-          <span class="post-meta-item post-card-date">
-            <i class="far fa-calendar"></i>
-            <time datetime="2019-08-21T00:00:00+08:00" itemprop="dateCreated datePublished">
-              Aug 21, 2019
-            </time>
-          </span>
-          <span class="post-meta-item post-card-category">
-            <i class="far fa-folder"></i>
-              <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a>
-          </span>
-          <span class="post-meta-item post-card-tags">
-            <i class="far fa-tags"></i>
-              <a href="/tags/%E4%BD%A0%E7%9A%84%E6%95%85%E4%BA%8B/">#你的故事</a>
-          </span>
-          
-          <span class="post-meta-item post-card-words">
-            <i class="far fa-file-word"></i> 9.1k 字
-          </span>
-          
-          <span class="post-meta-item post-card-reading-time">
-            <i class="far fa-clock"></i> 30 分钟阅读
-          </span>
-        </div>
-      </div>
-    </article>
+【一】三秋缒的极限……？关于三秋缒，有这样一个梗大家肯定都听过：“两部作品路转粉，三部作品粉转黑”（可能和网传的略有出入），大概意思就是他的作品叙事套路、营造的氛围基本非常相似，初看一本可能会被他的故事给惊艳到，但随着阅读册数的增加，...</p>
+  </div>
+</article>
+
     
-    <article class="post-card" itemscope itemtype="http://schema.org/Article">
-      <div class="post-card-image">
-        <a href="/2019-08-04-%E6%B2%A1%E8%83%BD%E2%80%9C%E7%9C%9F%E5%BF%83%E4%B8%BA%E4%BD%A0%E2%80%9D%E7%9A%84%E6%88%91%E4%BB%AC.html">
-          <img class="post-card-cover" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/aa/10/aa10c153fdf0c97f56804ec4194e16a1.jpeg" alt="没能“真心为你”的我们 | 关于《EVA》× 卡夫卡的随笔" itemprop="image" loading="lazy" onload="this.closest('.post-card-image').classList.add('is-loaded')" onerror="this.closest('.post-card-image').classList.add('is-loaded'); this.remove()">
-        </a>
-      </div>
-      
-      <div class="post-card-content">
-        <div class="post-card-heading">
-          <h2 class="post-card-title" itemprop="name headline">
-            <a href="/2019-08-04-%E6%B2%A1%E8%83%BD%E2%80%9C%E7%9C%9F%E5%BF%83%E4%B8%BA%E4%BD%A0%E2%80%9D%E7%9A%84%E6%88%91%E4%BB%AC.html" itemprop="url">没能“真心为你”的我们 | 关于《EVA》× 卡夫卡的随笔</a>
-          </h2>
-          <span class="post-card-index" aria-hidden="true"></span>
-        </div>
-        
-        
-        <div class="post-card-excerpt" itemprop="description">真嗣站在空无一人的街道，K.站在通往城堡的木桥；他们都迷路了，而且大概永远无法抵达。当《EVA》与卡夫卡在此相遇，两个没有中心的世界或许能为“不属于这里”的人打开一扇窗。</div>
-        
-        <div class="post-card-meta">
-          <span class="post-meta-item post-card-date">
-            <i class="far fa-calendar"></i>
-            <time datetime="2019-08-04T00:00:00+08:00" itemprop="dateCreated datePublished">
-              Aug 04, 2019
-            </time>
-          </span>
-          <span class="post-meta-item post-card-category">
-            <i class="far fa-folder"></i>
-              <a href="/categories/%E5%8A%A8%E7%94%BB/">动画</a>
-          </span>
-          <span class="post-meta-item post-card-tags">
-            <i class="far fa-tags"></i>
-              <a href="/tags/EVA/">#EVA</a>
-          </span>
-          
-          <span class="post-meta-item post-card-words">
-            <i class="far fa-file-word"></i> 12.9k 字
-          </span>
-          
-          <span class="post-meta-item post-card-reading-time">
-            <i class="far fa-clock"></i> 43 分钟阅读
-          </span>
-        </div>
-      </div>
-    </article>
+<article class="post-card" itemscope itemtype="https://schema.org/Article">
+    <a class="post-card-image portrait" href="/2019-08-04-%E6%B2%A1%E8%83%BD%E2%80%9C%E7%9C%9F%E5%BF%83%E4%B8%BA%E4%BD%A0%E2%80%9D%E7%9A%84%E6%88%91%E4%BB%AC.html" tabindex="-1" aria-hidden="true">
+      <img class="post-card-cover" src="/images/covers/1907da5b0156674e148d7143d461cfd7.webp" alt="" itemprop="image" loading="lazy" decoding="async">
+    </a>
+  <div class="post-card-content">
+    <div class="dateline">
+  <time datetime="2019-08-04T00:00:00+08:00" itemprop="datePublished">2019.08.04</time>
+    <a href="/categories/%E5%8A%A8%E7%94%BB/">动画</a>
+  <span>43 分钟阅读</span>
+</div>
+
+    <h2 class="post-card-title" itemprop="headline">
+      <a href="/2019-08-04-%E6%B2%A1%E8%83%BD%E2%80%9C%E7%9C%9F%E5%BF%83%E4%B8%BA%E4%BD%A0%E2%80%9D%E7%9A%84%E6%88%91%E4%BB%AC.html" itemprop="url" aria-label="没能“真心为你”的我们 | 关于《EVA》× 卡夫卡的随笔"><span class="headline-main">没能“真心为你”的我们</span><span class="headline-note">关于《EVA》× 卡夫卡的随笔</span>
+</a>
+    </h2>
+    <p class="post-card-excerpt" itemprop="description">真嗣站在空无一人的街道，K.站在通往城堡的木桥；他们都迷路了，而且大概永远无法抵达。当《EVA》与卡夫卡在此相遇，两个没有中心的世界或许能为“不属于这里”的人打开一扇窗。</p>
+  </div>
+</article>
+
     
-    <article class="post-card" itemscope itemtype="http://schema.org/Article">
-      <div class="post-card-image">
-        <a href="/2019-03-27-%E5%A6%82%E6%9E%9C%E8%BF%98%E6%9C%89%E6%98%8E%E5%A4%A9%E2%80%A6%E2%80%A6.html">
-          <img class="post-card-cover" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/51/74/51743690ee01602a23ca0ead230506e6.jpeg" alt="如果还有明天…… | 关于《Narcissu》的一切" itemprop="image" loading="lazy" onload="this.closest('.post-card-image').classList.add('is-loaded')" onerror="this.closest('.post-card-image').classList.add('is-loaded'); this.remove()">
-        </a>
-      </div>
-      
-      <div class="post-card-content">
-        <div class="post-card-heading">
-          <h2 class="post-card-title" itemprop="name headline">
-            <a href="/2019-03-27-%E5%A6%82%E6%9E%9C%E8%BF%98%E6%9C%89%E6%98%8E%E5%A4%A9%E2%80%A6%E2%80%A6.html" itemprop="url">如果还有明天…… | 关于《Narcissu》的一切</a>
-          </h2>
-          <span class="post-card-index" aria-hidden="true"></span>
-        </div>
-        
-        
-        <div class="post-card-excerpt" itemprop="description">她没有等到奇迹，也没有被谁拯救，只是在冬天沿着七号公路一直向南。濑津美、地图、一号线与海边盛开的水仙，最终拼成一曲献给那段没有明天的旅程的挽歌。</div>
-        
-        <div class="post-card-meta">
-          <span class="post-meta-item post-card-date">
-            <i class="far fa-calendar"></i>
-            <time datetime="2019-03-27T00:00:00+08:00" itemprop="dateCreated datePublished">
-              Mar 27, 2019
-            </time>
-          </span>
-          <span class="post-meta-item post-card-category">
-            <i class="far fa-folder"></i>
-              <a href="/categories/%E6%B8%B8%E6%88%8F/">游戏</a>
-          </span>
-          <span class="post-meta-item post-card-tags">
-            <i class="far fa-tags"></i>
-              <a href="/tags/Narcissu/">#Narcissu</a>
-          </span>
-          
-          <span class="post-meta-item post-card-words">
-            <i class="far fa-file-word"></i> 11.2k 字
-          </span>
-          
-          <span class="post-meta-item post-card-reading-time">
-            <i class="far fa-clock"></i> 37 分钟阅读
-          </span>
-        </div>
-      </div>
-    </article>
+<article class="post-card" itemscope itemtype="https://schema.org/Article">
+    <a class="post-card-image" href="/2019-03-27-%E5%A6%82%E6%9E%9C%E8%BF%98%E6%9C%89%E6%98%8E%E5%A4%A9%E2%80%A6%E2%80%A6.html" tabindex="-1" aria-hidden="true">
+      <img class="post-card-cover" src="/images/covers/e733b0c8aa0bda307ba5932fdb6fcc78.webp" alt="" itemprop="image" loading="lazy" decoding="async">
+    </a>
+  <div class="post-card-content">
+    <div class="dateline">
+  <time datetime="2019-03-27T00:00:00+08:00" itemprop="datePublished">2019.03.27</time>
+    <a href="/categories/%E6%B8%B8%E6%88%8F/">游戏</a>
+  <span>37 分钟阅读</span>
+</div>
+
+    <h2 class="post-card-title" itemprop="headline">
+      <a href="/2019-03-27-%E5%A6%82%E6%9E%9C%E8%BF%98%E6%9C%89%E6%98%8E%E5%A4%A9%E2%80%A6%E2%80%A6.html" itemprop="url" aria-label="如果还有明天…… | 关于《Narcissu》的一切"><span class="headline-main">如果还有明天……</span><span class="headline-note">关于《Narcissu》的一切</span>
+</a>
+    </h2>
+    <p class="post-card-excerpt" itemprop="description">她没有等到奇迹，也没有被谁拯救，只是在冬天沿着七号公路一直向南。濑津美、地图、一号线与海边盛开的水仙，最终拼成一曲献给那段没有明天的旅程的挽歌。</p>
+  </div>
+</article>
+
     
-    <article class="post-card" itemscope itemtype="http://schema.org/Article">
-      <div class="post-card-image">
-        <a href="/2019-02-23-%E6%9C%9D%E5%90%91%E6%9C%80%E5%90%8E%E7%9A%84%E8%88%9E%E5%8F%B0.html">
-          <img class="post-card-cover" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/b2/f4/b2f4ed56fcce4a316e00311497420d3b.jpeg" alt="朝向那最后的舞台—— |《我的青春恋爱物语果然有问题》第十三卷吐槽" itemprop="image" loading="lazy" onload="this.closest('.post-card-image').classList.add('is-loaded')" onerror="this.closest('.post-card-image').classList.add('is-loaded'); this.remove()">
-        </a>
-      </div>
-      
-      <div class="post-card-content">
-        <div class="post-card-heading">
-          <h2 class="post-card-title" itemprop="name headline">
-            <a href="/2019-02-23-%E6%9C%9D%E5%90%91%E6%9C%80%E5%90%8E%E7%9A%84%E8%88%9E%E5%8F%B0.html" itemprop="url">朝向那最后的舞台—— |《我的青春恋爱物语果然有问题》第十三卷吐槽</a>
-          </h2>
-          <span class="post-card-index" aria-hidden="true"></span>
-        </div>
-        
-        
-        <div class="post-card-excerpt" itemprop="description">“渡航，我和我的猫还有你妈都很想你，骗你的啦，其实我没有猫……”——Aikeko，2017.12.6
+<article class="post-card" itemscope itemtype="https://schema.org/Article">
+    <a class="post-card-image" href="/2019-02-23-%E6%9C%9D%E5%90%91%E6%9C%80%E5%90%8E%E7%9A%84%E8%88%9E%E5%8F%B0.html" tabindex="-1" aria-hidden="true">
+      <img class="post-card-cover" src="/images/covers/15c00f4aa83762e51fecf42cc5be52a0.webp" alt="" itemprop="image" loading="lazy" decoding="async">
+    </a>
+  <div class="post-card-content">
+    <div class="dateline">
+  <time datetime="2019-02-23T00:00:00+08:00" itemprop="datePublished">2019.02.23</time>
+    <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a>
+  <span>18 分钟阅读</span>
+</div>
+
+    <h2 class="post-card-title" itemprop="headline">
+      <a href="/2019-02-23-%E6%9C%9D%E5%90%91%E6%9C%80%E5%90%8E%E7%9A%84%E8%88%9E%E5%8F%B0.html" itemprop="url" aria-label="朝向那最后的舞台—— |《我的青春恋爱物语果然有问题》第十三卷吐槽"><span class="headline-main">朝向那最后的舞台——</span><span class="headline-note">《我的青春恋爱物语果然有问题》第十三卷吐槽</span>
+</a>
+    </h2>
+    <p class="post-card-excerpt" itemprop="description">“渡航，我和我的猫还有你妈都很想你，骗你的啦，其实我没有猫……”——Aikeko，2017.12.6
 
 注意：本文含有《我的青春恋爱物语果然有问题》第十三卷以及系列作品的剧透，请谨慎观看。
 最近趁着新年假期的末尾恶补了一些计划内要看的轻小说，其中就包括最近汉化完的这本《春物13》，先感谢汉化无私的奉献嗷，爷在这给各位大佬磕头了砰砰砰……
-然后刚看完嘛，心情有点小复杂，一方面感慨一卷又TM这样过去了然后在傻吊网友群日常diss渡航，但另一方面又有点遗憾与不舍，毕竟这么长的系列作品马上也要迎来完结（应该是我看过的卷数最多的系列），春物也算是陪我度过几乎整个大...</div>
-        
-        <div class="post-card-meta">
-          <span class="post-meta-item post-card-date">
-            <i class="far fa-calendar"></i>
-            <time datetime="2019-02-23T00:00:00+08:00" itemprop="dateCreated datePublished">
-              Feb 23, 2019
-            </time>
-          </span>
-          <span class="post-meta-item post-card-category">
-            <i class="far fa-folder"></i>
-              <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a>
-          </span>
-          <span class="post-meta-item post-card-tags">
-            <i class="far fa-tags"></i>
-              <a href="/tags/%E6%88%91%E7%9A%84%E9%9D%92%E6%98%A5%E6%81%8B%E7%88%B1%E7%89%A9%E8%AF%AD%E6%9E%9C%E7%84%B6%E6%9C%89%E9%97%AE%E9%A2%98/">#我的青春恋爱物语果然有问题</a>
-          </span>
-          
-          <span class="post-meta-item post-card-words">
-            <i class="far fa-file-word"></i> 5.4k 字
-          </span>
-          
-          <span class="post-meta-item post-card-reading-time">
-            <i class="far fa-clock"></i> 18 分钟阅读
-          </span>
-        </div>
-      </div>
-    </article>
-    
-    <article class="post-card" itemscope itemtype="http://schema.org/Article">
-      <div class="post-card-image">
-        <a href="/2019-01-29-%E6%B2%A1%E6%9C%89%E6%83%A9%E7%BD%9A%EF%BC%8C%E4%B8%96%E7%95%8C%E4%B9%9F%E6%B2%A1%E6%9C%89%E8%A2%AB%E7%88%B1.html">
-          <img class="post-card-cover" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/c1/22/c1224be315b03288018d9078346acd77.png" alt="没有惩罚，世界也没有被爱 |《CARNIVAL》游戏/后传小说杂谈" itemprop="image" loading="lazy" onload="this.closest('.post-card-image').classList.add('is-loaded')" onerror="this.closest('.post-card-image').classList.add('is-loaded'); this.remove()">
-        </a>
-      </div>
-      
-      <div class="post-card-content">
-        <div class="post-card-heading">
-          <h2 class="post-card-title" itemprop="name headline">
-            <a href="/2019-01-29-%E6%B2%A1%E6%9C%89%E6%83%A9%E7%BD%9A%EF%BC%8C%E4%B8%96%E7%95%8C%E4%B9%9F%E6%B2%A1%E6%9C%89%E8%A2%AB%E7%88%B1.html" itemprop="url">没有惩罚，世界也没有被爱 |《CARNIVAL》游戏/后传小说杂谈</a>
-          </h2>
-          <span class="post-card-index" aria-hidden="true"></span>
-        </div>
-        
-        
-        <div class="post-card-excerpt" itemprop="description">“世界这东西可能残酷且令人恐惧，却又是那样地美丽。想一想，这些东西在我最初便应该知道的。”——《CARNIVAL》后传小说，序章
-
-序言…无论从何种意义上来讲，我非常喜欢作为黄油写手的濑户口廉也，还有作为小说作者的唐边叶介——当然，他们是同一个人这也不是什么秘密了，所以本文之后为了统一就亲切地称呼他为“烂户口”这个极具我国特色的称谓吧233（？）
-关于烂户口本人的介绍也有很多，在此我也不多赘述了。想来写这篇文的契机大概是在知乎上久违地看到全世界最好的Lain__ever大佬冒泡并翻译的一篇《狂欢节》的感想文，不禁我回想起了几年前还在热情满满推黄油的美好时...</div>
-        
-        <div class="post-card-meta">
-          <span class="post-meta-item post-card-date">
-            <i class="far fa-calendar"></i>
-            <time datetime="2019-01-29T00:00:00+08:00" itemprop="dateCreated datePublished">
-              Jan 29, 2019
-            </time>
-          </span>
-          <span class="post-meta-item post-card-category">
-            <i class="far fa-folder"></i>
-              <a href="/categories/%E6%B8%B8%E6%88%8F/">游戏</a>
-          </span>
-          <span class="post-meta-item post-card-tags">
-            <i class="far fa-tags"></i>
-              <a href="/tags/CARNIVAL/">#CARNIVAL</a>
-          </span>
-          
-          <span class="post-meta-item post-card-words">
-            <i class="far fa-file-word"></i> 12k 字
-          </span>
-          
-          <span class="post-meta-item post-card-reading-time">
-            <i class="far fa-clock"></i> 40 分钟阅读
-          </span>
-        </div>
-      </div>
-    </article>
-    
-    <article class="post-card" itemscope itemtype="http://schema.org/Article">
-      <div class="post-card-image">
-        <a href="/2018-12-18-%E5%9C%A8%E6%B2%A1%E6%9C%89%E7%A5%9E%E7%9A%84%E4%B8%96%E7%95%8C%E4%B8%AD%E8%BF%BD%E5%AF%BB.html">
-          <img class="post-card-cover" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/29/95/2995dd3aeede075970d19ffce082c092.jpeg" alt="在没有神的世界中追寻 | 《神的记事本①》单卷评析" itemprop="image" loading="lazy" onload="this.closest('.post-card-image').classList.add('is-loaded')" onerror="this.closest('.post-card-image').classList.add('is-loaded'); this.remove()">
-        </a>
-      </div>
-      
-      <div class="post-card-content">
-        <div class="post-card-heading">
-          <h2 class="post-card-title" itemprop="name headline">
-            <a href="/2018-12-18-%E5%9C%A8%E6%B2%A1%E6%9C%89%E7%A5%9E%E7%9A%84%E4%B8%96%E7%95%8C%E4%B8%AD%E8%BF%BD%E5%AF%BB.html" itemprop="url">在没有神的世界中追寻 | 《神的记事本①》单卷评析</a>
-          </h2>
-          <span class="post-card-index" aria-hidden="true"></span>
-        </div>
-        
-        
-        <div class="post-card-excerpt" itemprop="description">这是在没有神的世界里，孤独的人们笨拙地尝试相互拯救的故事。</div>
-        
-        <div class="post-card-meta">
-          <span class="post-meta-item post-card-date">
-            <i class="far fa-calendar"></i>
-            <time datetime="2018-12-18T00:00:00+08:00" itemprop="dateCreated datePublished">
-              Dec 18, 2018
-            </time>
-          </span>
-          <span class="post-meta-item post-card-category">
-            <i class="far fa-folder"></i>
-              <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a>
-          </span>
-          <span class="post-meta-item post-card-tags">
-            <i class="far fa-tags"></i>
-              <a href="/tags/%E7%A5%9E%E7%9A%84%E8%AE%B0%E4%BA%8B%E6%9C%AC/">#神的记事本</a>
-          </span>
-          
-          <span class="post-meta-item post-card-words">
-            <i class="far fa-file-word"></i> 10.6k 字
-          </span>
-          
-          <span class="post-meta-item post-card-reading-time">
-            <i class="far fa-clock"></i> 35 分钟阅读
-          </span>
-        </div>
-      </div>
-    </article>
+然后刚看完嘛，心情有点小复杂，一方面感慨一卷又TM这样过去了然后在傻吊网友群日常diss渡航，但另一...</p>
   </div>
+</article>
 
-  
-  <nav class="pagination">
-    <a class="extend prev" rel="prev" href="/page/2/"><i class="fa fa-angle-left" aria-label="上一页"></i></a><a class="page-number" href="/">1</a><a class="page-number" href="/page/2/">2</a><span class="page-number current">3</span><a class="page-number" href="/page/4/">4</a><a class="extend next" rel="next" href="/page/4/"><i class="fa fa-angle-right" aria-label="下一页"></i></a>
-  </nav>
-
+    
+<article class="post-card" itemscope itemtype="https://schema.org/Article">
+    <a class="post-card-image" href="/2019-01-29-%E6%B2%A1%E6%9C%89%E6%83%A9%E7%BD%9A%EF%BC%8C%E4%B8%96%E7%95%8C%E4%B9%9F%E6%B2%A1%E6%9C%89%E8%A2%AB%E7%88%B1.html" tabindex="-1" aria-hidden="true">
+      <img class="post-card-cover" src="/images/covers/76d5c0dc9b13edefe83b018c7995a9b0.webp" alt="" itemprop="image" loading="lazy" decoding="async">
+    </a>
+  <div class="post-card-content">
+    <div class="dateline">
+  <time datetime="2019-01-29T00:00:00+08:00" itemprop="datePublished">2019.01.29</time>
+    <a href="/categories/%E6%B8%B8%E6%88%8F/">游戏</a>
+  <span>40 分钟阅读</span>
 </div>
 
-<script>
-  // A short, deliberate descent from the cover to the archive list.
-  (function() {
-    var trigger = document.querySelector('.scroll-down[href="#posts-section"]');
-    var target = document.getElementById('posts-section');
-    if (!trigger || !target) return;
+    <h2 class="post-card-title" itemprop="headline">
+      <a href="/2019-01-29-%E6%B2%A1%E6%9C%89%E6%83%A9%E7%BD%9A%EF%BC%8C%E4%B8%96%E7%95%8C%E4%B9%9F%E6%B2%A1%E6%9C%89%E8%A2%AB%E7%88%B1.html" itemprop="url" aria-label="没有惩罚，世界也没有被爱 |《CARNIVAL》游戏/后传小说杂谈"><span class="headline-main">没有惩罚，世界也没有被爱</span><span class="headline-note">《CARNIVAL》游戏/后传小说杂谈</span>
+</a>
+    </h2>
+    <p class="post-card-excerpt" itemprop="description">“世界这东西可能残酷且令人恐惧，却又是那样地美丽。想一想，这些东西在我最初便应该知道的。”——《CARNIVAL》后传小说，序章
 
-    trigger.addEventListener('click', function(event) {
-      event.preventDefault();
+序言…无论从何种意义上来讲，我非常喜欢作为黄油写手的濑户口廉也，还有作为小说作者的唐边叶介——当然，他们是同一个人这也不是什么秘密了，所以本文之后为了统一就亲切地称呼他为“烂户口”这个极具我国特色的称谓吧233（？）
+关于烂户口本人的介绍也有很多，在此我也不多赘述了。想来写这篇文的契机大概是在知乎上久违地看...</p>
+  </div>
+</article>
 
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        target.scrollIntoView();
-        return;
-      }
+    
+<article class="post-card" itemscope itemtype="https://schema.org/Article">
+    <a class="post-card-image" href="/2018-12-18-%E5%9C%A8%E6%B2%A1%E6%9C%89%E7%A5%9E%E7%9A%84%E4%B8%96%E7%95%8C%E4%B8%AD%E8%BF%BD%E5%AF%BB.html" tabindex="-1" aria-hidden="true">
+      <img class="post-card-cover" src="/images/covers/85320f4e8292a0585253dcacc6929760.webp" alt="" itemprop="image" loading="lazy" decoding="async">
+    </a>
+  <div class="post-card-content">
+    <div class="dateline">
+  <time datetime="2018-12-18T00:00:00+08:00" itemprop="datePublished">2018.12.18</time>
+    <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a>
+  <span>35 分钟阅读</span>
+</div>
 
-      var startY = window.scrollY || window.pageYOffset;
-      var targetY = target.getBoundingClientRect().top + startY;
-      var distance = targetY - startY;
-      var duration = 480;
-      var startedAt = performance.now();
+    <h2 class="post-card-title" itemprop="headline">
+      <a href="/2018-12-18-%E5%9C%A8%E6%B2%A1%E6%9C%89%E7%A5%9E%E7%9A%84%E4%B8%96%E7%95%8C%E4%B8%AD%E8%BF%BD%E5%AF%BB.html" itemprop="url" aria-label="在没有神的世界中追寻 | 《神的记事本①》单卷评析"><span class="headline-main">在没有神的世界中追寻</span><span class="headline-note">《神的记事本①》单卷评析</span>
+</a>
+    </h2>
+    <p class="post-card-excerpt" itemprop="description">这是在没有神的世界里，孤独的人们笨拙地尝试相互拯救的故事。</p>
+  </div>
+</article>
 
-      function easeInOutCubic(progress) {
-        return progress < 0.5
-          ? 4 * progress * progress * progress
-          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-      }
+  
+  <nav class="pagination" aria-label="分页">
+    <a class="extend prev" rel="prev" href="/page/2/">上一页</a><a class="page-number" href="/">1</a><a class="page-number" href="/page/2/">2</a><span class="page-number current" aria-current="page">3</span><a class="page-number" href="/page/4/">4</a><a class="extend next" rel="next" href="/page/4/">下一页</a>
+  </nav>
 
-      function step(now) {
-        var progress = Math.min((now - startedAt) / duration, 1);
-        window.scrollTo(0, startY + distance * easeInOutCubic(progress));
-        if (progress < 1) {
-          requestAnimationFrame(step);
-        } else {
-          history.replaceState(null, '', '#posts-section');
-        }
-      }
-
-      requestAnimationFrame(step);
-    });
-  })();
-
-  // Pagination is a continuation of the archive list, not a replay of the cover.
-  document.querySelectorAll('#posts-section .pagination a').forEach(function(link) {
-    var target = new URL(link.href, window.location.href);
-    target.hash = 'posts-section';
-    link.href = target.href;
-  });
-
-</script>
-
+</section>
 
           </div>
           
@@ -620,38 +398,30 @@ if ('serviceWorker' in navigator) {
         
 
         
-
-<p class="footer-signoff">THE SIGNAL RESTS. THE ECHO REMAINS.</p>
-<div class="copyright">
+<div class="footer-row">
   
-  &copy; 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">AikeKo</span>
+  <span>&copy; 2026 AikeKo</span>
+  <nav aria-label="页脚">
+    <a href="/resources/">资源</a>
+      <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
+    <a href="/atom.xml">RSS 订阅</a>
+  </nav>
 </div>
-  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  <div class="powered-by">
+    <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> · <a href="https://theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT</a>
   </div>
-
-
-
 
         
 <div class="busuanzi-count">
   <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
     <span class="post-meta-item" id="busuanzi_container_site_uv" style="display: none;">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-user"></i>
-      </span>
+      访客
       <span class="site-uv" title="总访客量">
         <span id="busuanzi_value_site_uv"></span>
       </span>
     </span>
     <span class="post-meta-item" id="busuanzi_container_site_pv" style="display: none;">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-eye"></i>
-      </span>
+      浏览
       <span class="site-pv" title="总访问量">
         <span id="busuanzi_value_site_pv"></span>
       </span>
@@ -670,46 +440,28 @@ if ('serviceWorker' in navigator) {
   </div>
 
   
-  <div class="search-pop-overlay">
+  <dialog class="search-pop-overlay" aria-label="搜索文章">
     <div class="popup search-popup">
         <div class="search-header">
-  <span class="search-icon">
-    <i class="fa fa-search"></i>
-  </span>
-  <div class="search-input-container">
-    <input autocomplete="off" autocapitalize="off"
-           placeholder="搜索..." spellcheck="false"
-           type="search" class="search-input">
-  </div>
-  <span class="popup-btn-close">
-    <i class="fa fa-times-circle"></i>
-  </span>
+  <button type="button" class="search-icon" aria-label="搜索"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+  <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg>
+</button>
+  <input autocomplete="off" autocapitalize="off" autofocus maxlength="120"
+         aria-label="搜索标题或正文" placeholder="搜索标题或正文" spellcheck="false"
+         type="search" class="search-input">
+  <button type="button" aria-label="关闭搜索" class="popup-btn-close">×</button>
 </div>
-<div id="search-result">
-  <div id="no-result">
-    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
-  </div>
-</div>
+<div id="search-result" aria-live="polite"></div>
 
     </div>
-  </div>
+  </dialog>
 
 
   
 
 
-  <script src="/lib/anime.min.js"></script>
-
-<script src="/js/utils.js"></script>
-
-
-<script src="/js/schemes/pisces.js"></script>
-
-
-<script src="/js/next-boot.js"></script>
-
-<script src="/js/bookmark.js"></script>
-
+<script src="/js/utils.js?v=2026122802"></script><script src="/js/next-boot.js?v=2026122802"></script>
 
 
 
@@ -718,9 +470,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  
-<script src="/js/local-search.js"></script>
-
+  <script src="/js/local-search.js?v=2026122802"></script>
 
 
 
