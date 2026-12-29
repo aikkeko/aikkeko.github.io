@@ -257,18 +257,29 @@ NexT.utils = {
   },
 
   registerSidebarTOC: function() {
+    this.tocController?.abort();
     const wrap = document.querySelector('.post-toc-wrap');
     if (!wrap) return;
+    const controller = this.tocController = new AbortController();
+    const { signal } = controller;
+    let observer, resizeObserver, active;
+    document.addEventListener('aike:before-navigate', () => controller.abort(), { signal });
+    signal.addEventListener('abort', () => {
+      observer?.disconnect();
+      resizeObserver?.disconnect();
+      active?.removeAttribute('aria-current');
+      wrap.querySelectorAll('li.active').forEach(item => item.classList.remove('active', 'active-current'));
+    }, { once: true });
     const desktop = window.matchMedia('(min-width: 992px)');
     if (wrap.matches('details')) {
       wrap.open = desktop.matches;
-      desktop.addEventListener('change', event => { wrap.open = event.matches; });
+      desktop.addEventListener('change', event => { wrap.open = event.matches; }, { signal });
       // Collapse before native fragment navigation computes the target scroll
       // offset. This preserves the URL, history and scroll-margin-top.
       wrap.addEventListener('click', event => {
         if (!desktop.matches && !event.defaultPrevented && !event.ctrlKey && !event.metaKey &&
             !event.shiftKey && !event.altKey && event.target.closest('a[href^="#"]')) wrap.open = false;
-      });
+      }, { signal });
     }
 
     if (!('IntersectionObserver' in window)) return;
@@ -281,10 +292,9 @@ NexT.utils = {
     }
     const headings = [...links.keys()];
     if (!headings.length) return;
-    let active;
-    let observer;
     let margin;
     const observe = () => {
+      if (signal.aborted) return;
       // Observe all headings above the reading line. The set of passed
       // headings handles both large jumps and reverse scrolling.
       const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
@@ -296,7 +306,8 @@ NexT.utils = {
       margin = nextMargin;
       observer?.disconnect();
       const passed = new Set();
-      observer = new IntersectionObserver(entries => {
+      observer = new IntersectionObserver((entries, current) => {
+        if (signal.aborted || current !== observer) return;
         entries.forEach(entry => entry.isIntersecting ? passed.add(entry.target) : passed.delete(entry.target));
         let index = headings.length - 1;
         while (index > 0 && !passed.has(headings[index])) index--;
@@ -322,8 +333,11 @@ NexT.utils = {
       headings.forEach(heading => observer.observe(heading));
     };
     observe();
-    window.addEventListener('resize', observe);
-    if ('ResizeObserver' in window) new ResizeObserver(observe).observe(document.body);
+    window.addEventListener('resize', observe, { signal });
+    if ('ResizeObserver' in window) {
+      resizeObserver = new ResizeObserver(observe);
+      resizeObserver.observe(document.body);
+    }
   },
 
   hasMobileUA: function() {

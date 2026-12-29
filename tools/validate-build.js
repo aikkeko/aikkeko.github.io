@@ -32,6 +32,16 @@ function validate(root = path.resolve(__dirname, '..'), publicRoot = path.join(r
   for (const name of fs.readdirSync(path.join(publicRoot, 'js')).filter(name => name.endsWith('.js'))) {
     new vm.Script(fs.readFileSync(path.join(publicRoot, 'js', name), 'utf8'), { filename: name });
   }
+  if (fs.existsSync(path.join(publicRoot, 'js/reading-audio.js'))) {
+    const file = outputFile(publicRoot, 'audio/reading.json');
+    const { base64 } = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!base64 || Buffer.from(base64, 'base64').toString('base64') !== base64) {
+      throw new Error('Invalid reading music package');
+    }
+    if (fs.existsSync(path.join(publicRoot, 'audio/ambi9.mp3'))) {
+      throw new Error('Remove the old direct music URL before publishing');
+    }
+  }
   const worker = fs.readFileSync(path.join(publicRoot, 'sw.js'), 'utf8');
   new vm.Script(worker, { filename: 'sw.js' });
   const offline = cheerio.load(fs.readFileSync(path.join(publicRoot, 'offline.html'), 'utf8'));

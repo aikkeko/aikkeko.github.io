@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const JSZip = require('jszip');
+const yaml = require('js-yaml');
 const { listPosts } = require('./lib/content-store');
 const { launchBrowser } = require('./lib/browser-test');
 
@@ -27,15 +28,24 @@ async function decodeImage(src, maxWidth) {
   const width = image.naturalWidth;
   const height = image.naturalHeight;
   if (!maxWidth) return { width, height };
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.min(width, maxWidth);
-  canvas.height = Math.max(1, Math.round(height * canvas.width / width));
-  const context = canvas.getContext('2d');
-  context.imageSmoothingQuality = 'high';
-  context.drawImage(image, 0, 0, canvas.width, canvas.height);
-  const data = canvas.toDataURL('image/webp', 0.84);
-  if (!data.startsWith('data:image/webp;base64,')) throw new Error('WebP encoding unavailable');
-  return { width, height, webp: data.split(',')[1] };
+  function resize(limit) {
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.min(width, limit);
+    canvas.height = Math.max(1, Math.round(height * canvas.width / width));
+    const context = canvas.getContext('2d');
+    context.imageSmoothingQuality = 'high';
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const data = canvas.toDataURL('image/webp', 0.84);
+    if (!data.startsWith('data:image/webp;base64,')) throw new Error('WebP encoding unavailable');
+    return data.split(',')[1];
+  }
+  if (maxWidth === 'cards' || maxWidth === 'body' || maxWidth === 'media') {
+    // Keep the original aspect ratio. Allow for object-fit and the small hover zoom.
+    const widths = maxWidth === 'media' ? [368, 528] : maxWidth === 'body' ? [416, 768] :
+      height > width ? [176, 320] : [width / height > 1.8 ? 448 : 400, 768];
+    return widths.filter(limit => limit < width * .85).map(resize);
+  }
+  return { width, height, webp: resize(maxWidth) };
 }
 
 function imageKey(url) {
@@ -52,6 +62,7 @@ async function prepare() {
   const images = {};
   const sources = {};
   const thumbnails = {};
+  const variants = {};
   const files = new Map();
   const coverUrls = new Set();
   const bodyUrls = new Set();
@@ -118,6 +129,9 @@ async function prepare() {
         thumbnails[url] = previousThumb;
         continue;
       }
+      // A small, detailed original can exceed the byte threshold even when
+      // it already fits the 640px fallback. Don't re-encode at the same size.
+      if (original.toString('ascii', 12, 16) === 'VP8X' && original.readUIntLE(24, 3) + 1 <= 640) continue;
       browser ??= await launchBrowser();
       const src = 'data:image/webp;base64,' + original.toString('base64');
       const result = await browser.evaluate('(' + decodeImage + ')(' + JSON.stringify(src) + ',640)');
@@ -127,12 +141,47 @@ async function prepare() {
       thumbnails[url] = thumbHash;
       files.set(thumbHash + '.webp', thumb);
     }
+    // Retain programme artwork only for exact URLs still in the archive.
+    const archive = path.join(root, 'source/_data/archive.yml');
+    const media = fs.existsSync(archive) ? yaml.load(fs.readFileSync(archive, 'utf8'))?.media?.items : null;
+    const programmeHashes = new Set();
+    for (const { cover } of media || []) {
+      if (!cover || covers[cover]) continue;
+      const hash = reusable(previous.thumbnails?.[cover]);
+      if (hash) {
+        thumbnails[cover] = hash;
+        programmeHashes.add(hash);
+      }
+    }
+    // Key each set by the verified full image, so changing the source never
+    // reuses a stale variant even if the editor keeps the same cover URL.
+    const cardHashes = new Set(Object.values(covers));
+    for (const hash of new Set([...cardHashes, ...Object.values(sources), ...programmeHashes])) {
+      const cached = previous.variants?.[hash];
+      if (Array.isArray(cached) && cached.every(reusable)) {
+        variants[hash] = cached;
+        continue;
+      }
+      const original = files.get(hash + '.webp') || fs.readFileSync(path.join(directory, hash + '.webp'));
+      const src = 'data:image/webp;base64,' + original.toString('base64');
+      browser ??= await launchBrowser();
+      const mode = cardHashes.has(hash) ? 'cards' : programmeHashes.has(hash) ? 'media' : 'body';
+      const outputs = await browser.evaluate('(' + decodeImage + ')(' + JSON.stringify(src) + ',"' + mode + '")');
+      variants[hash] = [];
+      for (const data of outputs) {
+        const bytes = Buffer.from(data, 'base64');
+        if (bytes.length >= original.length * .9) continue;
+        const key = outputHash(bytes);
+        files.set(key + '.webp', bytes);
+        variants[hash].push(key);
+      }
+    }
   } finally {
     await browser?.close();
   }
-  const hashes = new Set([...Object.values(covers), ...Object.values(sources), ...Object.values(thumbnails)]);
-  if (!hashes.size) throw new Error('没有匹配的 Word 图片，保留现有资源');
-  files.set('_manifest.json', Buffer.from(JSON.stringify({ covers, images, sources, thumbnails }, null, 2) + '\n'));
+  const hashes = new Set([...Object.values(covers), ...Object.values(sources), ...Object.values(thumbnails), ...Object.values(variants).flat()]);
+  if (!Object.keys(covers).length && !Object.keys(sources).length) throw new Error('没有匹配的 Word 图片，保留现有资源');
+  files.set('_manifest.json', Buffer.from(JSON.stringify({ covers, images, sources, thumbnails, variants }, null, 2) + '\n'));
   fs.mkdirSync(directory, { recursive: true });
   let updated = 0;
   for (const [name, bytes] of files) {

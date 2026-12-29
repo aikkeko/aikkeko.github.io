@@ -37,16 +37,19 @@ async function checkHome(browser, result, mobile) {
     const excerpts = [...document.querySelectorAll('.post-card-excerpt')];
     const clipped = excerpts.length && excerpts.every(el => {
       const style = getComputedStyle(el);
-      return el.getBoundingClientRect().height <= 3 * parseFloat(style.lineHeight) + 2;
+      return el.getBoundingClientRect().height <= 2 * parseFloat(style.lineHeight) + 2;
     });
     jump?.click();
     return { art: Boolean(art?.naturalWidth && art.offsetWidth), title: Boolean(title?.offsetHeight), clipped };
   })()`);
-  if (!hero.art || !hero.title || !hero.clipped) result.failures.push('Missing cover/title or excerpt exceeds three lines');
+  if (!hero.art || !hero.title || !hero.clipped) result.failures.push('Missing cover/title or excerpt exceeds two lines');
   await delay(250);
   const jumped = await browser.evaluate(`location.hash === '#posts-section' && scrollY > 0 &&
     document.querySelector('#posts-section').getBoundingClientRect().top < innerHeight`);
   if (!jumped) result.failures.push('Cover link did not reach the article list');
+  const silent = await browser.evaluate(`!document.querySelector('audio[src], .music-toggle[aria-pressed="true"]') &&
+    !performance.getEntriesByType('resource').some(e => e.name.includes('/audio/'))`);
+  if (!silent) result.failures.push('Reading unexpectedly requested audio');
   await browser.screenshot(path.join(OUT, `${result.width}-home-posts.png`));
 
   result.headerScroll = await browser.evaluate(`(async () => {
@@ -146,10 +149,17 @@ async function checkMedia(browser, result) {
     return empty && counter.hidden && [...document.querySelectorAll('[data-media-card]')].every(card => !card.hidden);
   })()`);
   if (!searchResults) result.failures.push('Filtered count/reset mismatch');
-  const coverFits = await browser.evaluate(`(() => [...document.querySelectorAll('.media-player-launch > img')].every(image => {
-    const cover = image.parentElement.getBoundingClientRect(), rect = image.getBoundingClientRect();
-    return rect.top >= cover.top - 1 && rect.bottom <= cover.bottom + 1;
-  }))()`);
+  const coverFits = await browser.evaluate(`(() => {
+    const cards = [...document.querySelectorAll('.media-card-cover')];
+    return cards.length > 0 && cards.every(card => {
+      const plate = card.querySelector('.media-fallback');
+      const image = card.querySelector('.media-cover-image') || plate;
+      if (!image || !plate?.querySelector('.media-mark-title')?.textContent.trim()) return false;
+      const cover = card.getBoundingClientRect(), rect = image.getBoundingClientRect();
+      return rect.height > 0 && rect.top >= cover.top - 1 && rect.bottom <= cover.bottom + 1 &&
+        rect.left >= cover.left - 1 && rect.right <= cover.right + 1;
+    });
+  })()`);
   if (!coverFits) result.failures.push('Media thumbnail exceeds its frame');
   const toggleTest = await browser.evaluate(`(() => {
     const button = document.querySelector('.media-description-toggle:not([hidden])');
@@ -191,8 +201,9 @@ async function checkMedia(browser, result) {
             return { viewport: innerWidth, document: document.documentElement.scrollWidth, boxes, fonts };
           })()`));
           if (name === 'home' || name === 'post') {
-            const required = ['Aike Block', 'Aike Type', 'Aike Sign'];
-            if (name === 'post') required.push('Aike Book');
+            const required = ['Aike Sign', name === 'post' ? 'Aike Book' : 'Aike Deck'];
+            const redundant = name === 'post' ? 'Aike Deck' : 'Aike Book';
+            if (result.fonts.includes(redundant)) result.failures.push('Unexpected extra font: ' + redundant);
             for (const font of required) if (!result.fonts.includes(font)) result.failures.push('Missing local font: ' + font);
           }
           if (result.viewport !== width) result.failures.push('Viewport emulation mismatch');
@@ -202,18 +213,29 @@ async function checkMedia(browser, result) {
               const style = getComputedStyle(el), rect = el.getBoundingClientRect();
               return { size: parseFloat(style.fontSize), leading: parseFloat(style.lineHeight), height: rect.height, width: rect.width }; };
             return { brand: read('.brand'), prose: read('.reading-surface .post-body p'),
-              header: read('.header'), menu: read('.site-nav-toggle button'), search: read('.site-nav-right .toggle') };
+              header: read('.header'), music: read('.music-toggle'), menu: read('.site-nav-toggle button'), search: read('.site-nav-right .toggle') };
           })()`);
           const contract = result.readingContract, mobile = width < 769;
           if (!contract.brand || !contract.header || !contract.brand.width) result.failures.push('Header or site name is missing');
           if (contract.prose && (contract.prose.size < (mobile ? 17 : 18) || contract.prose.leading < 1.6 * contract.prose.size)) result.failures.push('Body text is too small or tightly spaced');
           if (mobile && contract.header?.height > 74) result.failures.push('Mobile header is oversized');
-          if (mobile) for (const key of ['menu', 'search']) {
+          if (mobile) for (const key of ['menu', 'search', 'music']) {
             if (!contract[key] || contract[key].width < 44 || contract[key].height < 44) result.failures.push('Small navigation touch target: ' + key);
           }
           for (const box of result.boxes) if (box.left < -1 || box.right > width + 1) result.failures.push(`Overflow: ${box.selector}`);
           await browser.screenshot(path.join(OUT, `${width}-${name}.png`));
           if (name === 'home') await checkHome(browser, result, mobile);
+          if (name === 'home' || name === 'page2') {
+            const fits = await browser.evaluate(`(() => {
+              const pager = document.querySelector('.pagination');
+              if (!pager) return true;
+              const items = [...pager.querySelectorAll('a, [aria-current]')];
+              return items.every(item => item.offsetWidth >= 44 && item.offsetHeight >= 44 &&
+                item.getBoundingClientRect().right <= pager.getBoundingClientRect().right + 1) &&
+                (items.length > 6 || new Set(items.map(item => item.offsetTop)).size === 1);
+            })()`);
+            if (!fits) result.failures.push('Pagination is clipped or wrapped');
+          }
           if (name === 'post') await checkChapters(browser, result);
           if (name === 'media') await checkMedia(browser, result);
         } catch (error) {

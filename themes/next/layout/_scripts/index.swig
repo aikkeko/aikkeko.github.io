@@ -11,10 +11,15 @@
 {%- endif %}
 
 {{- next_js('next-boot.js') }}
-{%- if is_post() and theme.bookmark.enable %}
+{%- if theme.bookmark.enable %}
   {{- next_js('bookmark.js') }}
 {%- endif %}
+<script defer src="{{ url_for('/js/reading-audio.js') }}?v={{ theme.asset_version }}"></script>
+<script defer src="{{ url_for('/js/title-menu.js') }}?v={{ theme.asset_version }}"></script>
+<script defer src="{{ url_for('/js/page-features.js') }}?v={{ theme.asset_version }}"></script>
 {%- if theme.pjax %}
   {% include 'pjax.swig' %}
+{%- else %}
+  <script defer src="{{ url_for('/js/reading-navigation.js') }}?v={{ theme.asset_version }}"></script>
 {%- endif %}
 {% include 'three.swig' %}

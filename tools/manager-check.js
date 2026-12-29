@@ -30,6 +30,8 @@ async function main() {
     const base=`http://127.0.0.1:${port}`;
     for(let i=0;i<60;i++){try{await fetch(base+'/api/health');break;}catch{await delay(100);}}
     browser=await launchBrowser();
+    // Keep editor checks offline even if a document refers to the live blog.
+    await browser.call('Network.setBlockedURLs', { urls: ['https://*', 'http://localhost:4002/*'] });
     await browser.viewport(1440,960);await browser.navigate(base+'/');
     async function until(expression) { for(let i=0;i<100;i++){if(await browser.evaluate(expression))return;await delay(100);}throw new Error('Timed out: '+expression); }
     await until('!!document.querySelector("#body")');
@@ -58,7 +60,13 @@ async function main() {
     await browser.evaluate('document.querySelector("#body").value += "\\n\\n## 浏览器测试章节\\n\\n测试正文"; document.querySelector("#body").dispatchEvent(new Event("input",{bubbles:true}));');
     await delay(850);
     assert.equal(await browser.evaluate('Object.keys(localStorage).filter(key=>key.startsWith("aike-echo-editor-draft-v2/")).length'),1);
+    // A sandboxed iframe can have a separate network target from its parent.
+    // Exercise Markdown rendering without relying on an author's remote images.
     await browser.evaluate(`(() => {
+      const body = document.querySelector('#body');
+      window.editedBody = body.value;
+      body.value = '## 浏览器测试章节\\n\\n测试正文';
+      body.dispatchEvent(new Event('input', { bubbles: true }));
       const frame = document.querySelector('#preview');
       frame.addEventListener('load', () => {
         if (frame.srcdoc.includes('浏览器测试章节')) frame.dataset.testLoaded = 'yes';
@@ -69,7 +77,14 @@ async function main() {
     assert.equal(await browser.evaluate('document.querySelector("#preview").getAttribute("sandbox")'),'');
     // A sandboxed frame need not have a separate DevTools target.
     await until('document.querySelector("#preview").dataset.testLoaded === "yes"');
+    assert.ok(await browser.evaluate('document.querySelector("#preview").srcdoc.includes("<h2")'));
     await browser.screenshot(path.join(artifacts,'editing.png'));
+    await browser.evaluate(`(() => {
+      document.querySelector('[data-view="edit"]').click();
+      const body = document.querySelector('#body');
+      body.value = window.editedBody;
+      body.dispatchEvent(new Event('input', { bubbles: true }));
+    })()`);
     await browser.evaluate('document.querySelector("#save").click()');
     await until('document.querySelector("#status").textContent.startsWith("已保存到项目")');
     const edited=await(await fetch(base+'/api/workspace')).json();

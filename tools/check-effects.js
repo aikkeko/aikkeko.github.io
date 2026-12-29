@@ -73,6 +73,58 @@ async function checkSkip(browser, action) {
   console.log('PASS skip', action);
 }
 
+async function checkReading(browser, mode) {
+  const { evaluate, call } = browser;
+  const result = await evaluate(`(async () => {
+    const section = document.querySelector('#posts-section');
+    const link = document.querySelector('.title-menu .scroll-down');
+    const delta = () => section.getBoundingClientRect().top - document.querySelector('.header').getBoundingClientRect().bottom;
+    const distance = delta();
+    const lengths = [history.length];
+    link.click();
+    lengths.push(history.length);
+    const first = delta();
+    const frames = new Set();
+    const start = performance.now();
+    while (performance.now() - start < 1600 && Math.abs(delta()) > 1) {
+      await new Promise(requestAnimationFrame);
+      if (delta() > 1 && delta() < distance - 1) frames.add(scrollY);
+    }
+    await frame();
+    return { distance, first, end: delta(), lengths, hash: location.hash, steps: frames.size,
+      focused: section.querySelector('h2') === document.activeElement };
+  })()`);
+  assert.equal(result.hash, '#posts-section');
+  assert.ok(result.distance > 200 && result.focused && Math.abs(result.end) < 1, JSON.stringify(result));
+  if (mode === 'reduce') {
+    assert.ok(Math.abs(result.first) < 1 && !result.steps, 'Reduced motion should skip the transition');
+  } else {
+    assert.ok(result.first === result.distance && result.steps > 2, 'Start must scroll progressively: ' + JSON.stringify(result));
+    assert.equal(result.lengths[1], result.lengths[0] + 1);
+    const again = await evaluate(`(async () => {
+      scrollTo({ top: 0, behavior: 'instant' });
+      const deadline = performance.now() + 1200;
+      document.querySelector('.scroll-down').click();
+      while (scrollY < 50 && performance.now() < deadline) await frame();
+      return { y: scrollY, length: history.length };
+    })()`);
+    assert.equal(again.length, result.lengths[1], 'Repeat clicks must not add history entries');
+    assert.ok(again.y >= 50 && again.y < result.distance - 1, 'Second click skipped the transition');
+    if (mode === 'touch') {
+      await call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 200, y: 160 }] });
+      await call('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+    } else {
+      await call('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 520, y: 220, deltaX: 0, deltaY: -60 });
+    }
+    await evaluate('new Promise(resolve => setTimeout(resolve, 750))');
+    assert.ok(await evaluate('scrollY') < result.distance - 1, 'User input must interrupt the scroll');
+    await evaluate('history.back()');
+    for (let i = 0; i < 50 && await evaluate('!!location.hash'); i++) await evaluate('frame()');
+    assert.ok(await evaluate('!location.hash && scrollY === 0'), 'Back should restore the opening view');
+  }
+  console.log('PASS start reading', mode, result.steps, 'intermediate positions');
+}
+
 async function checkHover(browser, mode) {
   const { call, evaluate } = browser;
   const move = (x, y) => call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y, pointerType: 'mouse' });
@@ -80,6 +132,7 @@ async function checkHover(browser, mode) {
   const point = await evaluate(`(async () => {
     const link = document.querySelector('.post-card-image:not(.portrait)') || document.querySelector('.post-card-image');
     const cover = link.querySelector('.post-card-cover'), card = link.closest('.post-card');
+    const title = card.querySelector('.headline-main');
     link.scrollIntoView({ block: 'center', behavior: 'instant' });
     await cover.decode();
     await frame();
@@ -91,6 +144,8 @@ async function checkHover(browser, mode) {
       const box = link.getBoundingClientRect(), bounds = card.getBoundingClientRect();
       const matrix = el => new DOMMatrixReadOnly(getComputedStyle(el).transform === 'none' ? '' : getComputedStyle(el).transform);
       return { hovered: link.matches(':hover'), lift: matrix(link).m42, scale: matrix(cover).m11,
+        titleLeft: title.getBoundingClientRect().left, height: bounds.height,
+        cursor: getComputedStyle(title, '::before').opacity === '1' && getComputedStyle(title, '::before').display !== 'none',
         zoomMs: zoom?.effect.getTiming().duration || 0, filter: getComputedStyle(card).backdropFilter,
         inside: box.left >= bounds.left - 1 && box.right <= bounds.right + 1 &&
           box.top >= bounds.top - 1 && box.bottom <= bounds.bottom + 1 &&
@@ -108,6 +163,9 @@ async function checkHover(browser, mode) {
     await move(point.x, point.y);
   }
   const over = await evaluate('cardState()');
+  assert.equal(over.titleLeft, rest.titleLeft, 'The menu cursor must not push the title sideways');
+  assert.equal(over.height, rest.height, 'Hover must not move the next card');
+  assert.equal(over.cursor, mode !== 'touch', 'Unexpected selection marker');
   if (mode === 'touch') {
     await call('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
     // Touch browsers may synthesize a sticky :hover after a tap. Exercise
@@ -127,8 +185,59 @@ async function checkHover(browser, mode) {
   assert.ok(rest.inside && over.inside, 'Image must stay clipped inside its card');
   await move(1, 1);
   const after = await evaluate('cardState()');
+  assert.equal(after.cursor, false, 'Selection marker remained after pointer exit');
   assert.ok(after.lift === rest.lift && after.scale === rest.scale, 'Card did not settle after pointer exit');
+  const category = await evaluate(`(async () => {
+    const link = [...document.querySelectorAll('.post-card .post-category a')].at(-1);
+    link.scrollIntoView({ block: 'center', behavior: 'instant' });
+    await frame();
+    const card = link.closest('.post-card');
+    const title = card.querySelector('.post-card-title a');
+    const date = card.querySelector('time').getBoundingClientRect();
+    const rect = link.getBoundingClientRect();
+    const y = rect.top + rect.height / 2;
+    const x = rect.left + rect.width / 2;
+    const gap = (date.right + rect.left) / 2;
+    return { x, y, gap, categoryHit: document.elementFromPoint(x,y) === link,
+      gapHit: document.elementFromPoint(gap,y)?.closest('a') === title,
+      noSlash: getComputedStyle(link, '::before').content === 'none' };
+  })()`);
+  assert.ok(category.noSlash && category.categoryHit && category.gapHit, 'Category includes its separator: ' + JSON.stringify(category));
+  if (mode !== 'touch') {
+    for (const x of [category.gap, category.x]) {
+      await move(x, category.y);
+      await evaluate('frame()');
+      assert.equal(await evaluate(`getComputedStyle(document.querySelector('.post-card:hover .headline-main'), '::before').opacity`),
+        '1', 'Crossing the category should not clear the menu cursor');
+    }
+  }
   console.log('PASS', mode, { lift: over.lift, scale: over.scale, zoomMs: over.zoomMs, filter: over.filter });
+}
+
+async function checkScenes(browser) {
+  const sequence = await browser.evaluate(String.raw`(async () => {
+    const stage = document.querySelector('.hero-section');
+    const next = stage.querySelector('.scene-switch');
+    const scenes = [stage.dataset.scene];
+    if (performance.getEntriesByType('resource').some(e => /\/(avenue|lamps|sunset|drift)\.webp$/.test(e.name)))
+      throw Error('Optional scene fetched before selection');
+    for (let i = 0; i < 6; i++) {
+      next.click();
+      for (let wait = 0; next.matches('[aria-busy]') && wait < 70; wait++) await frame();
+      const key = stage.dataset.scene;
+      const art = stage.querySelector('.hero-art');
+      if (!art.naturalWidth || localStorage.getItem('aike-cover') !== key) throw Error('Missing scene ' + key);
+      const landscape = !['menu','city'].includes(key);
+      const background = getComputedStyle(document.querySelector('.container'), '::before').backgroundImage;
+      if (landscape ? !background.includes(art.src) : !/\/zato\/yard(?:-960|-phone)?\.webp/.test(background)) throw Error('Wrong backdrop ' + key);
+      const count = next.querySelector('.scene-index').textContent;
+      if (count !== '0' + ((i + 1) % 6 + 1) + '/06') throw Error('Wrong scene number ' + count);
+      scenes.push(key);
+    }
+    return scenes;
+  })()`);
+  assert.deepEqual(sequence, ['menu', 'street', 'city', 'lamps', 'sunset', 'drift', 'menu']);
+  console.log('PASS scenes', sequence.join(' → '));
 }
 
 async function main() {
@@ -148,6 +257,8 @@ async function main() {
     await browser.viewport(1440, 900);
     await open();
     await checkOpening(browser);
+    await checkScenes(browser);
+    await checkReading(browser, 'desktop');
     await checkHover(browser, 'desktop');
     for (const action of ['Escape', 'wheel']) {
       await open('/?skip=' + action);
@@ -163,8 +274,12 @@ async function main() {
     console.log('PASS direct anchor without opening');
     await open('/?motion=reduce', 'reduce');
     assert.equal(await browser.evaluate('veilVisible() || !!window.veilAnimation'), false, 'Opening must respect reduced motion');
+    await checkReading(browser, 'reduce');
     await checkHover(browser, 'reduce');
     await browser.viewport(390, 844);
+    await open('/?motion=touch');
+    await checkScenes(browser);
+    await checkReading(browser, 'touch');
     await open('/page/2/');
     await checkHover(browser, 'touch');
   } finally {

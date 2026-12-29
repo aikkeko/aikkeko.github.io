@@ -12,7 +12,7 @@
 | `npm run manage` | 单独运行内容工作台（127.0.0.1:4173） |
 | `npm run manage:check` | 在隔离内容副本中检查编辑、导入、草稿恢复与窄屏布局 |
 | `npm run images:prepare` | 从已有 Word 原件精确匹配封面和正文图，生成 WebP 与缩略图 |
-| `npm run images:art` | 从本地城市横幅 JPEG 生成手机和电脑宽度的 WebP |
+| `npm run images:art` | 从本地城市横幅、主画面和雪夜原图生成手机和电脑宽度的 WebP |
 | `npm run perf:check` | 本机限速测首页与长文，各测三次，保存原始读数 |
 | `npm run review` | 对已构建的每个 HTML 在手机和桌面宽度截图，生成评分报告 |
 | `npm run build` | 同步版本与内容 → 清理构建 → 校验生成结果 |
@@ -73,9 +73,23 @@
 首页首屏的黑场可用任意键、触摸或滚轮跳过。系统减少动态、锚点直达与历史返回均直接显示内容。
 `npm run effects:check` 用已构建的站点验证黑场、玻璃卡片及桌面悬浮效果。
 
+首页「切换场景」依次显示主画面、雪夜、旧城、雪灯、落日和冰海。选择保存在当前浏览器的 `aike-cover`。
+雪夜、雪灯、落日和冰海同时用作站内毛玻璃背景。图片按选择加载，加载失败时保留原画面，可继续切换。
+归档、分类、标签、关于、资源和声像各有一幅页头风景。裁切位置由样式中的 `--strip-y` 控制。
+旧城沿用 `index_hero_image`，其余静帧取自本机游戏，WebP 文件在 `source/images/zato/`。
+新增宽幅风景时，在 `source/js/title-menu.js` 的 `scenes` 中填写固定键、名称和站内图片路径，并更新 `tools/check-effects.js` 的切换顺序。
+
+文章封面和正文图按实际显示宽度选择缩略图。读者点图可展开大图，左右方向键切图，放大后方向键移动，按 Esc 回到原处。保留作者原设链接，浏览器不支持弹窗时直接打开本地图片。
+
+本地版使用本机游戏的 `ambi9.mp3`，原件保存在本地 `.content-backups/audio/`。站点只读取 `source/audio/reading.json` 的 `base64` 字段，再由 Web Audio 从内存解码。不要在网页中添加 MP3 直链或下载回退。替换音乐后更新站点版本，避免复用旧数据包。
+页面加载后若浏览器允许播放，音乐会在 6 秒内淡入到 8% 音量。浏览器限制自动播放时，点击正文、「开始阅读」或顶栏声波按钮可启动。手动暂停会在本机保存 `aike-music-muted`，再次点击声波按钮才解除。切到后台、离开页面或启动声像播放器时立即暂停。
+同一标签页内的翻页、文章和栏目链接保留顶栏与音乐，只更新正文和页面信息。浏览器前进与后退恢复原位置。外链、刷新、跨版本和无法局部加载的页面使用常规导航。新页面需要的交互应监听 `aike:navigate`，在 `aike:before-navigate` 时清理。
+用 `npm run audio:check` 在内存中模拟播放与暂停。构建后用 `npm run navigation:check` 在真实浏览器中配合模拟音频检查连续翻页。视觉回归默认静音并拦截音频请求。静态部署也会包含上述本地音画文件，公开前需核对素材授权。
+
 默认站名字标由 `themes/next/layout/_partials/header/wordmark.swig` 绘制。
 更换首页标题后自动改用标题字体。站点只加载 `source/fonts/` 内的 WOFF2 子集。
 正文字体采用 `font-display: optional`，慢网首次阅读和字库外字符会使用系统无衬线字体，避免阅读中途换行跳动。日常构建无需 Python 或联网下载字体。
+常用字由多篇文章共享，每篇再按内容加载补充字形。构建会核对 `source/fonts/_reading.json` 中的文章 ID 与内容校验值。新增或改过的文章在重新生成子集前，使用完整的站点正文字库 `book.woff2`。连续阅读多篇时补充包的累计体积可能超过完整站点字库。
 
 如需扩充字形，先构建，再将下列原始文件与许可证放到同一个临时目录，保留表中名称。
 在安装了 fonttools 与 brotli 的 Python 环境中执行 `python tools/subset-fonts.py <临时目录>`，
@@ -83,10 +97,10 @@
 
 | 字体来源 | 原始文件 | 许可文件 | 用途 |
 | --- | --- | --- | --- |
-| [站酷庆科黄油体](https://github.com/google/fonts/tree/main/ofl/zcoolqingkehuangyou) | ZCOOLQingKeHuangYou-Regular.ttf | zcoolqingkehuangyou-OFL.txt | sign，中文标题与菜单 |
-| [Russo One](https://github.com/google/fonts/tree/main/ofl/russoone) | RussoOne-Regular.ttf | russoone-OFL.txt | block，西文标题 |
-| [Special Elite](https://github.com/google/fonts/tree/main/apache/specialelite) | SpecialElite-Regular.ttf | specialelite-LICENSE.txt | type，副标题与日期 |
-| [IBM Plex Sans SC](https://github.com/IBM/plex/tree/master/packages/plex-sans-sc) | IBMPlexSansSC-Regular.ttf | ibm-LICENSE.txt | book，文章与关于页正文 |
+| [站酷庆科黄油体](https://github.com/google/fonts/tree/main/ofl/zcoolqingkehuangyou) | ZCOOLQingKeHuangYou-Regular.ttf | zcoolqingkehuangyou-OFL.txt | sign，中西文标题与菜单 |
+| [Russo One](https://github.com/google/fonts/tree/main/ofl/russoone) | RussoOne-Regular.ttf | russoone-OFL.txt | block，旧版备用，页面不加载 |
+| [Special Elite](https://github.com/google/fonts/tree/main/apache/specialelite) | SpecialElite-Regular.ttf | specialelite-LICENSE.txt | type，仅用于归档年份数字 |
+| [IBM Plex Sans SC](https://github.com/IBM/plex/tree/master/packages/plex-sans-sc) | IBMPlexSansSC-Regular.ttf | ibm-LICENSE.txt | deck 为摘要子集，book 为文章与关于页正文 |
 
 ## 检查范围与边界
 
@@ -106,7 +120,11 @@ Service Worker 只缓存本站的页面、静态文件与图片；页面网络�
 分别为 30 页、80 个静态资源、60 张图片。评论、播放器、API、跨域请求不进入这些缓存。
 ## 评审与迭代
 
-`npm run review` 输出 `artifacts/visual-regression/review/index.html`。报告依赖同目录截图，可从本机直接打开。对同一次重构，先执行 `node tools/review-pages.js --first` 记录初稿，再对改后生成站点执行 `npm run perf:check` 和 `npm run review`。人工评审规则在 `tools/score-pages.js`，换版本后须重看截图再更新评分。报告和测试截图都不会进入发布目录。
+`npm run review` 输出 `artifacts/visual-regression/review/index.html`。报告依赖同目录截图，可从本机直接打开。对同一次重构，先执行 `node tools/review-pages.js --first` 记录初稿，再对改后生成站点执行 `npm run perf:check` 和 `npm run review`。另可执行 `node tools/review-pages.js --narrow` 检查全部页面在 320 和 769 像素时的布局。
+
+评分公式和十项验收规则在 `tools/score-pages.js`。逐页评语与对应版本保存在 `tools/page-review.json`，按完整路径匹配。改版后先复核两种视口的截图，再更新评语与版本。没有评语的页面不会自动获得视觉分。报告和测试截图都不会进入发布目录。
+
+在覆盖旧报告之前将其 `scores.json` 存在同级的 `reports-YYYY.MM.DD-NN/` 下，报告会读取最近一个较早版本的评分，按路径展示同页变化。首轮截图和原始基线仍单独保留。
 
 图片工具只生成派生资源。缺少匹配的原件时继续使用已有映射或原 URL。常规构建无需读取 Word。改版更新目录断点或顶部导航高度时，同时测试锚点跳转、续读和键盘焦点。
 

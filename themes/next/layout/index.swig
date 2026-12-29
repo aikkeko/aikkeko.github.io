@@ -27,22 +27,11 @@
     veil.classList.add('is-opening');
   })();
 </script>
-<section class="hero-section" aria-labelledby="cover-title">
-  <picture>
-    {%- if theme.index_hero_image == '/images/Z.A.T.O_02_ca04.jpg' %}
-      <source media="(max-width: 560px)" type="image/webp" srcset="{{ url_for('/images/city-820.webp') }}">
-      <source media="(max-width: 1440px)" type="image/webp" srcset="{{ url_for('/images/city-1440.webp') }}">
-    {%- endif %}
-    <img class="hero-art" src="{{ url_for(theme.index_hero_image) }}" alt="" fetchpriority="high">
-  </picture>
+<section class="hero-section" aria-labelledby="cover-title" data-scene="menu">
+  <img class="hero-art" src="{{ url_for('/images/zato/menu.webp') }}"
+       srcset="{{ url_for('/images/zato/menu-960.webp') }} 960w, {{ url_for('/images/zato/menu.webp') }} 1280w"
+       sizes="(max-width: 768px) max(100vw, 90svh), 100vw" width="1280" height="720" alt="" fetchpriority="high">
   <div class="hero-content">
-    <svg class="tuner" width="156" height="22" viewBox="0 0 156 22" aria-hidden="true">
-      <defs><pattern id="scale" patternUnits="userSpaceOnUse" width="30" height="22">
-        <path d="M1 3v13M7 9v7M13 9v7M19 9v7M25 9v7" fill="none" stroke="currentColor"/>
-      </pattern></defs>
-      <path fill="url(#scale)" d="M0 0h153v22H0z"/>
-      <path stroke="#ed8653" stroke-width="3" d="M103 0v22"/>
-    </svg>
     {%- set cover_title = site.data.archive.homepage.kicker or '艾声回响' %}
     <h1 class="site-title-main" id="cover-title">
       {%- if cover_title == '艾声回响' %}
@@ -53,22 +42,28 @@
       {%- endif %}
     </h1>
     {%- if subtitle %}<p class="site-subtitle-main">{{ subtitle | escape }}</p>{%- endif %}
-    <a class="scroll-down" href="#posts-section">
-      <svg width="15" height="32" viewBox="0 0 15 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M7.5 1v29M1 23l6.5 7 6.5-7"/></svg>
-      往下读
-    </a>
   </div>
+  <nav class="title-menu" aria-label="阅读菜单">
+    <a class="scroll-down" href="#posts-section"><span>开始阅读</span><small>START</small></a>
+    <a href="{{ url_for('/archives/') }}"><span>文章存档</span><small>ARCHIVE</small></a>
+    <a href="{{ url_for('/media/') }}"><span>声像室</span><small>MEDIA</small></a>
+    <button type="button" class="scene-switch" disabled
+      data-city="{{ url_for(theme.index_hero_image) | escape }}">
+      <span>切换场景</span><small aria-hidden="true"><span class="scene-label">SCENE </span><span class="scene-index"></span></small>
+    </button>
+  </nav>
+  <span class="scene-status" role="status" aria-live="polite"></span>
 </section>
 {%- endif %}
 
 <section id="posts-section" class="posts-section">
   <header class="section-heading">
-    {% if first_page %}<h2>近作</h2>{% else %}<h1>文章 · 第 {{ page.current }} 页</h1>{% endif %}
-    <a href="{{ url_for('/archives/') }}">全部归档 <span aria-hidden="true">↗</span></a>
+    {% if first_page %}<h2 tabindex="-1">近作</h2>{% else %}<h1>文章 · 第 {{ page.current }} 页</h1>{% endif %}
+    <a href="{{ url_for('/archives/') }}">全部归档 <span aria-hidden="true">→</span></a>
   </header>
   {%- for post in page.posts.toArray() %}
-    {{ partial('_partials/post/entry.swig', {post: post}) }}
+    {{ partial('_partials/post/entry.swig', {post: post, slot: (page.current - 1) * config.index_generator.per_page + loop.index}) }}
   {%- endfor %}
-  {% include '_partials/pagination.swig' %}
+  {{ partial('_partials/pagination.swig') }}
 </section>
 {% endblock %}

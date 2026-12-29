@@ -1,7 +1,7 @@
 // Discussion and local search
-.comments { margin-top: 56px; border-top: 1px solid var(--rule); padding-top: 32px; }
+.comments { margin-top: 32px; border-top: 1px solid var(--rule); padding-top: var(--stack); }
 .comments h2 { font-size: 26px; }
-.giscus-comments-body { margin: 26px 0; }
+.giscus-comments-body { margin: var(--stack) 0; }
 .giscus iframe { width: 100%; }
 .giscus-comments-loading { color: var(--muted); }
 .is-giscus-ready .giscus-comments-loading, .giscus-comments-body:has([role="status"]) .giscus-comments-loading { display: none; }
@@ -22,12 +22,14 @@ html:has(.search-pop-overlay[open]) { overflow: hidden; }
 }
 .search-pop-overlay::backdrop { background: #101113cf; }
 .search-popup { margin: auto; max-width: 720px; background: rgba(24, 30, 40, .9); }
-.search-header { display: flex; align-items: center; border-bottom: 1px solid var(--rule); padding: 10px; }
+.search-header { display: flex; align-items: center; border-bottom: 1px solid var(--rule); padding: 8px; }
 .search-header button { font-size: 28px; width: 46px; height: 46px; line-height: 1; }
 .search-input { flex: 1; min-width: 0; padding: 8px; font-size: 18px; }
-#search-result { padding: 20px 28px; max-height: 60vh; overflow: auto; overscroll-behavior: contain; }
+#search-result { padding: var(--stack) var(--section-gap); max-height: 60vh; overflow: auto; overscroll-behavior: contain; }
+#search-result > button { min-height: 44px; }
+#search-result > p, .giscus-comments-body p { margin: 0; }
 .search-result-list { list-style: none; padding: 0; margin: 0; }
-.search-result-list li + li { margin-top: 20px; border-top: 1px solid var(--rule); padding-top: 20px; }
+.search-result-list li + li { margin-top: var(--stack); border-top: 1px solid var(--rule); padding-top: var(--stack); }
 .search-result-title { font: 21px/1.6 var(--font-display); }
-.search-result { margin: 10px 0; font-size: 15px; color: var(--muted); }
+.search-result { margin: 8px 0; font-size: 15px; color: var(--muted); }
 .search-keyword { color: var(--accent); font-weight: 500; }

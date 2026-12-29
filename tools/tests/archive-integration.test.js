@@ -13,8 +13,9 @@ test('offline directory lists newest existing page cache without creating old ca
     const origin = 'https://aikkeko.github.io';
     const article = origin + '/2026-09-10-test.html';
     const list = { items: [], replaceChildren(...items) { this.items = items; } };
+    const hint = {};
     const document = {
-      getElementById: () => list,
+      getElementById: id => id === 'offlineHint' ? hint : list,
       createElement(tag) {
         if (tag !== 'template') return { appendChild(child) { this.child = child; } };
         return {
@@ -42,6 +43,7 @@ test('offline directory lists newest existing page cache without creating old ca
     });
     assert.deepEqual(opened, names.length ? ['blog-v166-pages'] : []);
     assert.equal(list.items.length, names.length ? 1 : 0);
+    assert.equal(hint.textContent, names.length ? '当前页面暂时打不开。你还可以离线阅读下方的 1 篇文章。' : undefined);
     if (names.length) {
       assert.equal(list.items[0].child.href, article);
       assert.equal(list.items[0].child.textContent, '随笔 | 引言 & 结语');

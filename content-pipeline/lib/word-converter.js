@@ -11,7 +11,42 @@
 
 const mammoth = require('mammoth');
 const cheerio = require('cheerio');
+const JSZip = require('jszip');
 const path = require('path');
+
+// Mammoth's Strong/Emphasis mappings otherwise override an explicit Word
+// "off" flag. Leave inherited styles and the original DOCX untouched.
+async function respectDirectFormatting(buffer) {
+  const zip = await JSZip.loadAsync(buffer);
+  const document = zip.file('word/document.xml');
+  if (!document) return buffer;
+  const xml = await document.async('string');
+  const $ = cheerio.load(xml, { xml: { withStartIndices: true, withEndIndices: true } });
+  const styles = new Map([['Strong', 'b'], ['Emphasis', 'i']]);
+  const definitions = zip.file('word/styles.xml');
+  if (definitions) {
+    const s = cheerio.load(await definitions.async('string'), { xml: true });
+    s('w\\:style').each((_, node) => {
+      const id = s(node).attr('w:styleId');
+      const name = s(node).children('w\\:name').attr('w:val');
+      if (id && name === 'Strong') styles.set(id, 'b');
+      if (id && name === 'Emphasis') styles.set(id, 'i');
+    });
+  }
+  const edits = $('w\\:r > w\\:rPr > w\\:rStyle').toArray().filter(node => {
+    const flag = styles.get($(node).attr('w:val'));
+    return flag && /^(0|false|off)$/i.test($(node).siblings('w\\:' + flag).attr('w:val') || '');
+  });
+  if (!edits.length) return buffer;
+  let offset = 0;
+  const parts = [];
+  for (const node of edits) {
+    parts.push(xml.slice(offset, node.startIndex));
+    offset = node.endIndex + 1;
+  }
+  zip.file('word/document.xml', parts.join('') + xml.slice(offset));
+  return zip.generateAsync({ type: 'nodebuffer' });
+}
 
 class WordToMarkdownConverter {
   constructor(options = {}) {
@@ -75,7 +110,7 @@ class WordToMarkdownConverter {
 
     let result;
     try {
-      result = await mammoth.convertToHtml({ buffer }, mammothOptions);
+      result = await mammoth.convertToHtml({ buffer: await respectDirectFormatting(buffer) }, mammothOptions);
       console.log(`  ✓ HTML 转换成功，原始长度: ${result.value.length} 字符`);
     } catch (error) {
       console.error('❌ HTML 转换失败:', error.message);
@@ -457,10 +492,11 @@ class WordToMarkdownConverter {
     markdown = markdown.replace(/<p[^>]*>([\s\S]*?)<\/p>/gi, '$1\n\n');
     markdown = markdown.replace(/<br\s*\/?>/gi, '\n');
 
-    markdown = markdown.replace(/<strong[^>]*>([\s\S]*?)<\/strong>/gi, '**$1**');
-    markdown = markdown.replace(/<b[^>]*>([\s\S]*?)<\/b>/gi, '**$1**');
-    markdown = markdown.replace(/<em[^>]*>([\s\S]*?)<\/em>/gi, '*$1*');
-    markdown = markdown.replace(/<i[^>]*>([\s\S]*?)<\/i>/gi, '*$1*');
+    // Delimiters cannot enclose leading/trailing whitespace in Markdown.
+    markdown = markdown.replace(/<(strong|b|em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, tag, text) => {
+      const mark = /^(strong|b)$/i.test(tag) ? '**' : '*';
+      return text.replace(/^(\s*)(\S[\s\S]*?)(\s*)$/, (_, left, body, right) => left + mark + body + mark + right);
+    });
 
     markdown = markdown.replace(/<a[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, '[$2]($1)');
 
@@ -470,9 +506,10 @@ class WordToMarkdownConverter {
     markdown = markdown.replace(/<ul[^>]*>([\s\S]*?)<\/ul>/gi, (match, content) => {
       return content.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, '- $1\n');
     });
-    markdown = markdown.replace(/<ol[^>]*>([\s\S]*?)<\/ol>/gi, (match, content) => {
-      let index = 1;
-      return content.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_, item) => `${index++}. ${item}\n`);
+    markdown = markdown.replace(/<ol\b([^>]*)>([\s\S]*?)<\/ol>/gi, (match, attrs, content) => {
+      let index = Number(attrs.match(/\bstart=["']?(\d+)/i)?.[1] ?? 1);
+      const list = content.replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (_, item) => `${index++}. ${item}\n`);
+      return list + '\n';
     });
 
     markdown = markdown.replace(/<hr\s*\/?>/gi, '\n---\n\n');

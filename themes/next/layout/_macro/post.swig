@@ -20,8 +20,16 @@
       {{ partial('_partials/post/dateline.swig', {post: post}) }}
       {{- next_inject('postMeta') }}
       {%- if theme.hero_image.enable and hero_image %}
-        {# Portrait jackets render at about 210 CSS pixels. The local 640px copy covers 3x screens. #}
-        <img class="article-cover" itemprop="image" src="{% if portrait_cover(hero_image) %}{{ thumbnail_url(hero_image) | escape }}{% else %}{{ cover_url(hero_image) | escape }}{% endif %}" alt="" fetchpriority="high">
+        {%- set size = cover_size(hero_image) %}
+        {%- set candidates = cover_srcset(hero_image) %}
+        {% if size %}<a class="cover-link" data-zoom href="{{ cover_url(hero_image) | escape }}" aria-label="放大查看文章封面">{% endif %}
+        <img class="article-cover" itemprop="image" src="{% if portrait_cover(hero_image) %}{{ thumbnail_url(hero_image) | escape }}{% else %}{{ cover_url(hero_image) | escape }}{% endif %}"
+             {% if candidates %}srcset="{{ candidates | escape }}"
+             sizes="{% if portrait_cover(hero_image) %}(max-width: 768px) clamp(120px, 18svh, 172px), 220px{% else %}(max-width: 768px) 90vw, 732px{% endif %}"{% endif %}
+             {% if size %}width="{{ size.width }}" height="{{ size.height }}"{% endif %}
+             {% if size and size.width >= size.height and size.height > 394 %}style="width: calc(394px * {{ size.width }} / {{ size.height }})"{% endif %}
+             alt="" fetchpriority="high">
+        {% if size %}</a>{% endif %}
       {%- endif %}
     </header>
 

@@ -5,12 +5,11 @@
 {% block content %}
   <header class="archive-hero page-identity-hero">
     <h1>{{ page.category }}{% if page.current > 1 %}<small>第 {{ page.current }} 页</small>{% endif %}</h1>
-    <a href="{{ url_for('/categories/') }}">全部分类</a>
+    <div class="index-tools">
+      {% if page.total > 1 %}<span>{{ site.categories.findOne({name: page.category}).length }} 篇文章</span>
+      {% elif page.posts.length > 1 %}<span>{{ page.posts.length }} 篇文章</span>{% endif %}
+      <a href="{{ url_for('/categories/') }}">全部分类</a>
+    </div>
   </header>
-  {% if page.posts.length == 1 %}
-    <div class="single-result">{{ partial('_partials/post/entry.swig', {post: page.posts.first(), single: true}) }}</div>
-  {% else %}
-    <div class="posts-collapse">{{ post_template.render(page.posts) }}</div>
-  {% endif %}
-  {% include '_partials/pagination.swig' %}
+  {% include '_partials/post/collection.swig' %}
 {% endblock %}

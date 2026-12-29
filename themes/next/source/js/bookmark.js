@@ -1,22 +1,26 @@
-/* global CONFIG */
+/* global CONFIG, NexT */
 
-// Article resume is opt-in. Keep native back/forward position on other pages.
-if (CONFIG.page?.isPost && 'scrollRestoration' in history) {
-  history.scrollRestoration = 'manual';
-}
-
-document.addEventListener('DOMContentLoaded', () => {
+NexT.utils.registerBookmark = function() {
   'use strict';
 
+  this.bookmarkController?.abort();
   if (!CONFIG.page?.isPost) return;
+  const controller = this.bookmarkController = new AbortController();
+  const { signal } = controller;
+  // On back/forward the URL can already refer to the next page at cleanup.
   const storageKey = 'bookmark' + location.pathname;
   const anchorKey = storageKey + ':anchor';
   const bookmarkLink = document.querySelector('.book-mark-link');
   const postBody = document.querySelector('.post-body');
   // Ordered block boundaries survive text reflow and different viewport widths.
   // No headings or paragraph text are copied to storage.
-  const blocks = postBody && postBody.querySelectorAll(':scope > :not(.long-text-chunk), :scope > .long-text-chunk > *');
+  const blocks = postBody && Array.from(postBody.querySelectorAll(
+    ':scope > :not(.long-text-chunk), :scope > .long-text-chunk > *'
+  )).flatMap(block => block.tagName === 'OL' && block.firstElementChild?.hasAttribute('data-reading-range')
+    ? Array.from(block.children).filter(child => child.tagName === 'LI') : [block]);
   const readingLine = 96;
+  const atEnd = top => top >= document.documentElement.scrollHeight - window.innerHeight - 2;
+  let manualTop;
 
   const locateBlock = () => {
     if (!blocks || !blocks.length) return null;
@@ -43,7 +47,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Opening and closing a post without reading must not erase an old bookmark.
     if (!manual && top < 240) return;
     try {
+      // Don't offer to resume in the footer. Keep an explicit bookmark
+      // if the reader hasn't moved since placing it.
+      if (!manual && top === manualTop) return;
+      if (!manual && (atEnd(top) || postBody?.getBoundingClientRect().bottom <= readingLine)) {
+        localStorage.removeItem(storageKey);
+        localStorage.removeItem(anchorKey);
+        return;
+      }
       const anchor = locateBlock();
+      manualTop = manual ? top : undefined;
       localStorage.setItem(storageKey, String(top));
       if (anchor) localStorage.setItem(anchorKey, JSON.stringify({ ...anchor, top }));
       else localStorage.removeItem(anchorKey);
@@ -65,6 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return Number.isFinite(top) ? top : 0;
   };
 
+  let prompt;
   const showResumePrompt = () => {
     if (location.hash || window.scrollY > 0 || document.querySelector('.reading-resume-prompt')) return;
 
@@ -74,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const targetPosition = Math.min(savedPosition, maxScroll);
     const progress = Math.max(1, Math.min(99, Math.round(targetPosition / maxScroll * 100)));
-    const prompt = document.createElement('aside');
+    prompt = document.createElement('aside');
     prompt.className = 'reading-resume-prompt';
     prompt.setAttribute('aria-label', '续读提示');
     prompt.innerHTML = `
@@ -93,34 +107,36 @@ document.addEventListener('DOMContentLoaded', () => {
         behavior: reduceMotion ? 'auto' : 'smooth'
       });
       prompt.remove();
-    });
-    prompt.querySelector('.reading-resume-dismiss').addEventListener('click', () => prompt.remove());
+    }, { signal });
+    prompt.querySelector('.reading-resume-dismiss').addEventListener('click', () => prompt.remove(), { signal });
     document.body.appendChild(prompt);
-    window.addEventListener('scroll', () => prompt.remove(), {once: true, passive: true});
+    window.addEventListener('scroll', () => prompt.remove(), { once: true, passive: true, signal });
   };
 
-  if (CONFIG.bookmark.save === 'auto') {
+  const autoSave = CONFIG.bookmark.save === 'auto';
+  if (autoSave) {
     const saveOnExit = () => savePosition();
-    window.addEventListener('pagehide', saveOnExit);
+    window.addEventListener('pagehide', saveOnExit, { signal });
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') saveOnExit();
-    });
-    window.addEventListener('pjax:send', saveOnExit);
+    }, { signal });
+    window.addEventListener('pjax:send', saveOnExit, { signal });
   }
 
   if (bookmarkLink) {
-    let atTop = true;
+    let atTop = window.scrollY === 0;
+    bookmarkLink.classList.toggle('book-mark-link-fixed', atTop);
     window.addEventListener('scroll', () => {
       if (atTop === (window.scrollY === 0)) return;
       atTop = window.scrollY === 0;
       bookmarkLink.classList.toggle('book-mark-link-fixed', atTop);
-    }, { passive: true });
+    }, { passive: true, signal });
 
     bookmarkLink.addEventListener('keydown', event => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
       event.preventDefault();
       bookmarkLink.click();
-    });
+    }, { signal });
     bookmarkLink.addEventListener('click', () => {
       savePosition(true);
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -129,8 +145,16 @@ document.addEventListener('DOMContentLoaded', () => {
         { transform: 'translateY(-12px)' },
         { transform: 'translateY(0)' }
       ], { duration: 400 });
-    });
+    }, { signal });
   }
 
-  window.setTimeout(showResumePrompt, 260);
-});
+  const timer = window.setTimeout(showResumePrompt, 260);
+  signal.addEventListener('abort', () => {
+    window.clearTimeout(timer);
+    prompt?.remove();
+  }, { once: true });
+  document.addEventListener('aike:before-navigate', () => {
+    if (autoSave) savePosition();
+    controller.abort();
+  }, { signal });
+};

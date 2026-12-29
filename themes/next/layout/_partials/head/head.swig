@@ -1,6 +1,7 @@
 <meta charset="UTF-8">
-{%- if is_post() or page.type === 'about' %}
-  <link rel="preload" href="{{ url_for('/fonts/book.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('/fonts/sign-common.woff2') }}" as="font" type="font/woff2" crossorigin>
+{%- if not is_post() and (is_home() or is_archive() or page.category or page.tag) %}
+  <link rel="preload" href="{{ url_for('/fonts/deck-common.woff2') }}" as="font" type="font/woff2" crossorigin>
 {%- endif %}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="{{ theme.android_chrome_color }}">
@@ -50,6 +51,9 @@
 {%- endif %}
 
 <link rel="stylesheet" href="{{ url_for(theme.css) }}/main.css?v={{ theme.asset_version }}">
+{%- if is_post() or page.type === 'about' %}
+  {{ reading_fonts(page) }}
+{%- endif %}
 
 {# The first <picture> is in the initial HTML with fetchpriority=high.
    A separate fixed preload would double-download artwork on small screens. #}

@@ -3,14 +3,20 @@
 {% block title %}归档{% if page.year %} · {{ page.year }}{% if page.month %} 年 {{ page.month }} 月{% endif %}{% endif %}{% if page.current > 1 %} · 第 {{ page.current }} 页{% endif %} | {{ title }}{% endblock %}
 {% block class %}archive{% endblock %}
 {% block content %}
+  {% set period = archive_period(page) %}
   <header class="archive-hero page-identity-hero">
     <h1>{% if page.year %}{{ page.year }} 年{% if page.month %} {{ page.month }} 月{% endif %}{% else %}归档{% endif %}{% if page.current > 1 %}<small>第 {{ page.current }} 页</small>{% endif %}</h1>
-    {% if page.year %}<a href="{{ url_for('/archives/') }}">全部归档</a>{% else %}<span>{{ site.posts.length }} 篇文章</span>{% endif %}
+    <div class="index-tools">
+      <span>{{ period.count }} 篇文章</span>
+      {% if page.year %}<a href="{{ url_for(config.archive_dir + '/') }}">全部归档</a>{% endif %}
+    </div>
   </header>
-  {% if page.posts.length == 1 %}
-    <div class="single-result">{{ partial('_partials/post/entry.swig', {post: page.posts.first(), single: true}) }}</div>
-  {% else %}
-    <div class="posts-collapse">{{ post_template.render(page.posts) }}</div>
+  {% include '_partials/post/collection.swig' %}
+  {% if page.year %}
+    <nav class="period-links" aria-label="按时间浏览">
+      {% if period.older %}<a href="{{ url_for(period.older.path) }}">← {{ period.older.label }}</a>{% endif %}
+      {% if page.month %}<a class="period-year" href="{{ url_for(config.archive_dir + '/' + page.year + '/') }}">全年文章</a>{% endif %}
+      {% if period.newer %}<a class="period-next" href="{{ url_for(period.newer.path) }}">{{ period.newer.label }} →</a>{% endif %}
+    </nav>
   {% endif %}
-  {% include '_partials/pagination.swig' %}
 {% endblock %}

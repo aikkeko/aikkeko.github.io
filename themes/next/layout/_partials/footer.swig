@@ -15,7 +15,7 @@
 {%- endif %}
 <div class="footer-row">
   {% set copyright_year = date(null, 'YYYY') %}
-  <span>&copy; {% if theme.footer.since and theme.footer.since != copyright_year %}{{ theme.footer.since }} – {% endif %}{{ copyright_year }} {{ theme.footer.copyright or author }}</span>
+  <span class="copyright">&copy; {% if theme.footer.since and theme.footer.since != copyright_year %}{{ theme.footer.since }} – {% endif %}{{ copyright_year }} {{ theme.footer.copyright or author }}</span>
   <nav aria-label="页脚">
     <a href="{{ url_for('/resources/') }}">资源</a>
     {%- for name, value in theme.social %}

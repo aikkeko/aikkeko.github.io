@@ -1,16 +1,11 @@
 // Aike · Echo
-// Version: 2026.12.28-02
-// Last Updated: 2026-12-28
+// Version: 2026.12.29-08
+// Last Updated: 2026-12-29
 $viewport-mobile = 768px
 $viewport-desktop = 769px
 @font-face {
-  font-family: "Aike Block";
-  src: url('/fonts/block.woff2') format('woff2');
-  font-display: swap;
-}
-@font-face {
   font-family: "Aike Sign";
-  src: url('/fonts/sign.woff2') format('woff2');
+  src: url('/fonts/sign-common.woff2') format('woff2');
   font-display: swap;
 }
 @font-face {
@@ -19,30 +14,41 @@ $viewport-desktop = 769px
   font-display: swap;
 }
 @font-face {
+  font-family: "Aike Deck";
+  src: url('/fonts/deck-common.woff2') format('woff2');
+  font-display: swap;
+}
+// This face must survive soft navigation so the browser retains the loaded font.
+@font-face {
   font-family: "Aike Book";
-  src: url('/fonts/book.woff2') format('woff2');
-  // Keep already painted paragraphs stable on slow connections.
+  src: url('/fonts/book-common.woff2') format('woff2');
   font-display: optional;
 }
+@import "../fonts/_ranges"
 :root {
-  --theme-version: "2026.12.28-02";
+  --theme-version: "2026.12.29-08";
   --font-reading: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
-  --font-display: "Aike Block", "Aike Sign", var(--font-reading);
-  --font-mono: "Aike Type", "Courier New", "Liberation Mono", var(--font-reading);
-  --paper: #11151d;
-  --panel: #1c222c;
+  --font-display: "Aike Sign", var(--font-reading);
+  --font-copy: "Aike Deck", var(--font-reading);
+  --font-mono: "Courier New", "Liberation Mono", var(--font-reading);
+  --paper: #08090d;
+  --panel: #121419;
   --ink: #f3f0e8;
   --text: #d8dce1;
   --muted: #b7c0cc;
   --accent: #f0ce8d;
   --rule: rgba(203, 215, 231, .21);
-  --glass: rgba(17, 23, 32, .63);
+  --glass: rgba(5, 7, 12, .71);
   --frost: blur(12px) saturate(80%);
-  --city: url('/images/city-1440.webp');
-  --pad: clamp(26px, 3.4vw, 48px);
+  --city: url('/images/zato/yard-960.webp');
+  --pad: clamp(24px, 3vw, 36px);
+  --card-pad: 24px;
+  --stack: 16px;
+  --section-gap: 24px;
+  --corner: 2px;
   --column: 1100px;
   --gutter: 6vw;
-  --bar: 72px;
+  --bar: 64px;
 }
 
 @import "styles/00-foundation"

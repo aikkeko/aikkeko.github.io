@@ -11,17 +11,20 @@ const key = 'bookmark/essay/';
 
 // Give the article real block boundaries without relying on a browser layout
 // engine. Every reload may wrap the same paragraphs at a different width.
-function openArticle(storage, { hash = '', height = 200, count = 25 } = {}) {
+function openArticle(storage, { hash = '', height = 200, count = 25, numbered = false } = {}) {
   const window = new EventTarget();
   const document = new EventTarget();
   const button = new EventTarget();
   const state = { window, document, button, prompted: false, offset: 0 };
   const blocks = Array.from({ length: count }, (_, i) => ({
+    tagName: numbered ? 'LI' : 'P',
     getBoundingClientRect: () => ({ top: i * (height + 24) + state.offset - window.scrollY, height })
   }));
   const article = {
     getBoundingClientRect: () => ({ top: -window.scrollY, bottom: 8000 - window.scrollY }),
-    querySelectorAll: () => blocks
+    querySelectorAll: () => numbered ? [{
+      tagName: 'OL', children: blocks, firstElementChild: { hasAttribute: name => name === 'data-reading-range' }
+    }] : blocks
   };
   Object.assign(document, {
     body: { classList: { contains: () => false }, appendChild: () => { state.prompted = true; } },
@@ -36,18 +39,50 @@ function openArticle(storage, { hash = '', height = 200, count = 25 } = {}) {
     scrollY: 0, innerHeight: 600,
     scrollTo: ({ top }) => { window.scrollY = top; },
     matchMedia: () => ({ matches: true }),
-    setTimeout: callback => callback()
+    setTimeout: callback => callback(), clearTimeout() {}
   });
+  const NexT = { utils: {} };
   vm.runInNewContext(bookmark, {
-    window, document, history: {}, location: { pathname: '/essay/', hash },
+    window, document, NexT, AbortController, history: {}, location: { pathname: '/essay/', hash },
     CONFIG: { page: { isPost: true }, bookmark: { save: 'auto' } },
     localStorage: { getItem: id => storage.get(id) ?? null,
       setItem: (id, value) => storage.set(id, value), removeItem: id => storage.delete(id) },
     requestAnimationFrame: callback => callback()
   });
-  document.dispatchEvent(new Event('DOMContentLoaded'));
+  NexT.utils.registerBookmark();
   return state;
 }
+
+test('switching articles saves the current position and detaches the old page handlers', () => {
+  const storage = new Map();
+  const first = openArticle(storage);
+  first.window.scrollY = 1030;
+  first.document.dispatchEvent(new Event('aike:before-navigate'));
+  assert.equal(storage.get(key), '1030');
+  first.window.scrollY = 2011;
+  first.window.dispatchEvent(new Event('pagehide'));
+  assert.equal(storage.get(key), '1030');
+});
+
+test('finishing an article clears its automatic bookmark instead of offering to resume at the footer', () => {
+  const storage = new Map([[key, '1800'], [key + ':anchor', '{}']]);
+  const first = openArticle(storage);
+  first.window.scrollY = 7400;
+  first.document.dispatchEvent(new Event('aike:before-navigate'));
+  assert.equal(storage.size, 0);
+  assert.equal(openArticle(storage).prompted, false);
+});
+
+test('numbered essays resume at the same entry after a viewport change', () => {
+  const storage = new Map();
+  const first = openArticle(storage, { numbered: true, count: 99 });
+  first.window.scrollY = 10 * 224 + 100 - 96;
+  first.window.dispatchEvent(new Event('pagehide'));
+  assert.equal(JSON.parse(storage.get(key + ':anchor')).index, 10);
+  const second = openArticle(storage, { numbered: true, height: 400, count: 99 });
+  second.button.dispatchEvent(new Event('click'));
+  assert.equal(second.window.scrollY, 10 * 424 + 200 - 96);
+});
 
 test('a delayed load cannot jump to the top and resume follows the same paragraph after reflow', () => {
   const storage = new Map();

@@ -17,6 +17,20 @@ const Pipeline = require('../../content-pipeline');
 const store = require('../lib/content-store');
 const { commitCoverUpdates } = require('../../content-pipeline/sync-media-covers');
 
+test('Word explicit off overrides a named style, preserving inherited emphasis and literal asterisks', async () => {
+  const zip = new (require('jszip'))();
+  const ns = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  const run = (props, text) => '<w:r><w:rPr><w:rStyle w:val="Strong"/>' + props + '</w:rPr><w:t>' + text + '</w:t></w:r>';
+  zip.file('word/styles.xml', '<w:styles xmlns:w="' + ns + '"><w:style w:type="character" w:styleId="Strong"><w:name w:val="Strong"/><w:rPr><w:b/></w:rPr></w:style></w:styles>');
+  zip.file('word/document.xml', '<w:document xmlns:w="' + ns + '"><w:body><w:p><w:r><w:t>文章标题</w:t></w:r></w:p>' +
+    '<w:p>' + run('<w:b w:val="0"/><w:bCs/>', '普通 F***U') + run('', '真正强调') + '</w:p></w:body></w:document>');
+  const converter = new WordConverter();
+  const doc = await converter.convert(await zip.generateAsync({ type: 'nodebuffer' }), '20261229_测试.docx');
+  assert.match(doc.markdown, /普通 F\*\*\*U\*\*真正强调\*\*/);
+  assert.equal(converter.htmlToMarkdown('<p><em> </em><strong>标题 </strong>正文</p>'), '**标题** 正文');
+  assert.equal(converter.htmlToMarkdown('<ol start="98"><li>甲</li><li>乙</li></ol><p>署名</p>'), '98. 甲\n99. 乙\n\n署名');
+});
+
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aike-pipeline-test-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));

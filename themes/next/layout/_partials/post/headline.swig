@@ -5,4 +5,7 @@
     {%- else -%}{{ part.text | escape }}{%- endif -%}
   {%- endfor -%}
 {%- else -%}{{ __('post.untitled') | escape }}{%- endif -%}</span>
-{%- if headline.note %}<span class="headline-note">{{ headline.note | escape }}</span>{%- endif %}
+{%- if headline.note %}<span class="headline-note">{%- for part in headline.notes -%}
+  {%- if part.keep -%}<span class="headline-term">{{ part.text | escape }}</span>
+  {%- else -%}{{ part.text | escape }}{%- endif -%}
+{%- endfor -%}</span>{%- endif %}

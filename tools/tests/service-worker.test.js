@@ -94,6 +94,28 @@ test('third-party embeds, APIs and local preview bypass the worker', () => {
   assert.equal(intercepted, false);
 });
 
+test('in-page article navigation saves the same offline copy as a direct visit', async () => {
+  let online = true;
+  const w = worker(undefined, async () => {
+    if (!online) throw new Error('offline');
+    return new Response('<main>article</main>');
+  });
+  const request = { url: 'https://aikkeko.github.io/article.html', method: 'GET', mode: 'same-origin',
+    headers: new Headers({ 'X-Aike-Navigation': '1' }) };
+  const actions = [];
+  let result;
+  const load = () => w.handlers.fetch({ request, respondWith: value => { result = value; },
+    waitUntil: value => { actions.push(value); } });
+  load();
+  assert.equal(await (await result).text(), '<main>article</main>');
+  await Promise.all(actions);
+  online = false;
+  request.mode = 'navigate';
+  request.headers.delete('X-Aike-Navigation');
+  load();
+  assert.equal(await (await result).text(), '<main>article</main>');
+});
+
 test('image cache is capped and failed images never receive offline HTML', async () => {
   const w = worker();
   for (let i = 0; i < 65; i++) {

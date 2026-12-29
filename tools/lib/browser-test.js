@@ -16,7 +16,7 @@ async function launchBrowser({ desktopDisplay = false } = {}) {
   // Linux headless shells can expose pointer:none even after synthetic mouse
   // input. Run the interaction checks on the CI virtual desktop when available.
   const display = desktopDisplay && process.platform === 'linux' && process.env.TEST_DESKTOP_DISPLAY === '1';
-  const child = spawn(executable, [...(display ? [] : ['--headless=new']), '--no-sandbox', '--disable-gpu', '--no-first-run',
+  const child = spawn(executable, [...(display ? [] : ['--headless=new']), '--mute-audio', '--no-sandbox', '--disable-gpu', '--no-first-run',
     '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true });
   let diagnostic = '';
   child.stderr.setEncoding('utf8');
@@ -61,6 +61,10 @@ async function launchBrowser({ desktopDisplay = false } = {}) {
       data.error ? reject(new Error(data.error.message)) : resolve(data.result);
     });
     function call(method, params = {}) {
+      // Keep music off the network even when a visual test replaces its URL filters.
+      if (method === 'Network.setBlockedURLs') {
+        params = { ...params, urls: [...(params.urls || []), '*/audio/*', '*.mp3*'] };
+      }
       return new Promise((resolve, reject) => {
         const id = ++sequence;
         const timer = setTimeout(() => { pending.delete(id); reject(new Error(`CDP timeout: ${method}`)); }, 20000);
@@ -74,6 +78,11 @@ async function launchBrowser({ desktopDisplay = false } = {}) {
       return result.result.value;
     }
     await call('Page.enable'); await call('Runtime.enable');
+    await call('Network.enable');
+    await call('Network.setBlockedURLs');
+    // Simulate an explicit mute. Visual checks should never open an audio context.
+    await call('Page.addScriptToEvaluateOnNewDocument', { source:
+      "try { localStorage.setItem('aike-music-muted', '1'); } catch {}" });
     await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     return { call, evaluate, errors, close,
       async viewport(width, height) {

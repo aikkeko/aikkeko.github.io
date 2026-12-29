@@ -10,6 +10,8 @@
     "test": "node --test tools/tests/*.test.js",
     "validate": "node tools/validate-build.js && node tools/check-pages.js",
     "server": "hexo server",
+    "audio:check": "node tools/check-audio.js",
+    "navigation:check": "node tools/check-navigation.js",
     "effects:check": "node tools/check-effects.js",
     "visual:check": "node tools/visual-regression.js",
     "manage": "node content-manager/server.js",
@@ -22,7 +24,7 @@
     "images:prepare": "node tools/prepare-covers.js",
     "perf:check": "node tools/perf-sample.js",
     "review": "node tools/review-pages.js && node tools/score-pages.js",
-    "check": "npm test && npm run deploy:check && npm run manage:check && npm run visual:check && npm run effects:check"
+    "check": "npm test && npm run audio:check && npm run deploy:check && npm run navigation:check && npm run manage:check && npm run visual:check && npm run effects:check"
   },
   "hexo": {
     "version": "5.4.0"

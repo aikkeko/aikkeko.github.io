@@ -1,8 +1,10 @@
 # AGENTS.md - 博客项目代理配置
 
-## 当前维护约定（2026-12-28，优先于下方历史记录）
+## 当前维护约定（2026-12-29，优先于下方历史记录）
 
-- 当前版本为 `2026.12.28-02`，缓存为 `blog-v170`。版本唯一来源是 `site-version.json`；构建自动同步样式入口、基础样式版本标记、主题 asset_version 和 sw.js。保留隐藏版本标记，不恢复左上角的可见版本号。
+- 当前版本为 `2026.12.29-08`，缓存为 `blog-v183`。版本唯一来源是 `site-version.json`；构建自动同步样式入口、基础样式版本标记、主题 asset_version 和 sw.js。保留隐藏版本标记，不恢复左上角的可见版本号。
+- 站内导航由 `source/js/reading-navigation.js` 保留顶栏和音乐，替换正文。按页绑定的交互在 `aike:before-navigate` 清理，`aike:navigate` 重新初始化。构建后用 `npm run navigation:check` 在模拟音频环境检查翻页连续性。
+- 背景音乐使用站内 JSON 数据包与 Web Audio，禁用 MP3 直链。允许时以 8% 音量淡入，主动暂停后记住静音，切到后台即暂停。音频回归使用 `npm run audio:check` 的模拟环境，避免自动化测试唤起下载器或播放声音。
 - `npm run build` 包含元数据同步、清理构建和生成结果校验；`npm run deploy` 构建校验后普通快进推送到静态 `main` 分支，并验证 Pages 工作流，不使用强制推送。源码分支为 `master`。
 - 运行构建/部署前关闭 Hexo 预览进程，避免共享数据库与 public 目录的并发写入。具体操作参见 `MAINTENANCE.md`。
 - 文章关联使用 archive.yml 的固定 `id` / `post_file` 与文章 frontmatter 的 `article_id` / `source_key`。不得只按日期匹配，不得因改标题改变 URL。

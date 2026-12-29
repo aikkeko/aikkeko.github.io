@@ -6,7 +6,7 @@ const cheerio = require('cheerio');
 
 const directory = path.join(hexo.source_dir, 'images/covers');
 const manifest = path.join(directory, '_manifest.json');
-const { covers = {}, images = {}, sources = {}, thumbnails = {} } = fs.existsSync(manifest)
+const { covers = {}, images = {}, sources = {}, thumbnails = {}, variants = {} } = fs.existsSync(manifest)
   ? JSON.parse(fs.readFileSync(manifest, 'utf8')) : {};
 
 function localUrl(hash) {
@@ -18,14 +18,44 @@ hexo.extend.helper.register('cover_url', original => localUrl(covers[original]) 
 hexo.extend.helper.register('thumbnail_url', original =>
   localUrl(thumbnails[original]) || localUrl(covers[original]) || original);
 
-// Preserve the full book jacket on portrait artwork.
-const portrait = new Set();
-for (const hash of new Set(Object.values(covers))) {
+// Read intrinsic widths instead of trusting nominal sizes in a file name.
+const sizes = new Map();
+for (const hash of new Set([...Object.values(covers), ...Object.values(sources), ...Object.values(thumbnails), ...Object.values(variants).flat()])) {
   if (!localUrl(hash)) continue;
   const bytes = fs.readFileSync(path.join(directory, hash + '.webp'));
-  if (bytes.toString('ascii', 12, 16) === 'VP8X' && bytes.readUIntLE(27, 3) > bytes.readUIntLE(24, 3)) portrait.add(hash);
+  if (bytes.length >= 30 && bytes.toString('ascii', 12, 16) === 'VP8X') {
+    sizes.set(hash, { width: bytes.readUIntLE(24, 3) + 1, height: bytes.readUIntLE(27, 3) + 1 });
+  }
 }
-hexo.extend.helper.register('portrait_cover', url => portrait.has(covers[url]));
+function portraitCover(url) {
+  const size = sizes.get(covers[url]);
+  return !!size && size.height > size.width;
+}
+hexo.extend.helper.register('thumbnail_size', url => sizes.get(thumbnails[url]) || sizes.get(covers[url]));
+hexo.extend.helper.register('portrait_cover', portraitCover);
+hexo.extend.helper.register('cover_size', url => {
+  const full = sizes.get(covers[url]);
+  const thumb = sizes.get(thumbnails[url]);
+  if (portraitCover(url)) return thumb || full;
+  if (!thumb || !full || thumb.width >= full.width) return full;
+  return { ...full, thumbWidth: thumb.width };
+});
+
+// Only list available local files. Older manifests still provide the original
+// thumbnail/full pair, and a new external cover falls back to its plain src.
+function srcsetFor(full, thumb) {
+  if (!sizes.has(full)) return '';
+  const candidates = new Map();
+  for (const hash of [...(variants[full] || []), thumb, full]) {
+    const size = sizes.get(hash);
+    const src = size && localUrl(hash);
+    if (src) candidates.set(size.width, src);
+  }
+  if (candidates.size < 2) return '';
+  return [...candidates].sort(([a], [b]) => a - b)
+    .map(([width, src]) => src + ' ' + width + 'w').join(', ');
+}
+hexo.extend.helper.register('cover_srcset', url => srcsetFor(covers[url] || thumbnails[url], thumbnails[url]));
 
 hexo.extend.filter.register('after_post_render', data => {
   if (data.layout !== 'post' || !/<img\b/i.test(data.content)) return data;
@@ -41,7 +71,11 @@ hexo.extend.filter.register('after_post_render', data => {
     if (width == null && height == null && Array.isArray(size) && size.length === 2 && size.every(n => Number.isInteger(n) && n > 0)) {
       attrs += ' width="' + size[0] + '" height="' + size[1] + '"';
     }
-    if (local && srcset == null) attrs += ' srcset="' + local + ' 1x"';
+    if (local && srcset == null) {
+      const candidates = srcsetFor(sources[src]);
+      attrs += ' srcset="' + (candidates || local + ' 1x') + '"';
+      if (candidates && node.attribs.sizes == null) attrs += ' sizes="(max-width: 768px) 90vw, 732px"';
+    }
     if (!attrs || offset == null) continue;
     data.content = data.content.slice(0, offset + 4) + attrs + data.content.slice(offset + 4);
   }
