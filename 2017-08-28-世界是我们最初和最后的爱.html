@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <link rel="preload" href="/fonts/book.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sign-common.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11151d">
 <meta name="generator" content="Hexo 5.4.0">
@@ -20,7 +20,8 @@
 <meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026122802">
+<link rel="stylesheet" href="/css/main.css?v=2026122908">
+  <link rel="preload" href="/fonts/book-common.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/book-34beae2dbec0e928.woff2" as="font" type="font/woff2" crossorigin><style id="page-font">@font-face{font-family:"Aike Book";src:url("/fonts/book-34beae2dbec0e928.woff2") format("woff2");font-display:optional;unicode-range:U+4f26,U+4f6c,U+4fa8,U+517b,U+517c,U+5180,U+5188,U+51ac,U+520a,U+5237,U+52b1,U+535a,U+539a,U+53bf,U+53e8,U+53f6,U+5409,U+540a,U+5450,U+545c,U+5496,U+54bd,U+54c7,U+54f2,U+54fc,U+5561,U+55b7,U+55c5,U+5608,U+561b,U+566c,U+5751,U+575f,U+5821,U+5893,U+589f,U+5939,U+5988,U+59b9,U+5a01,U+5a18,U+5b85,U+5bd2,U+5bd3,U+5c1a,U+5c41,U+5c9b,U+5cf0,U+5df4,U+5e8a,U+5e9c,U+5f2f,U+5f89,U+5f9c,U+6016,U+60a6,U+6109,U+612b,U+626c,U+6296,U+62bf,U+62fe,U+632b,U+634f,U+63e3,U+641e,U+6469,U+649e,U+64e6,U+653f,U+65c5,U+65cb,U+6652,U+6674,U+6691,U+6751,U+67aa,U+67b7,U+67e5,U+6863,U+690e,U+699c,U+69c3,U+6b66,U+6c57,U+6c61,U+6cdb,U+6cfb,U+6d74,U+6d85,U+6db2,U+6dcb,U+6df9,U+6dfb,U+70ad,U+70ec,U+7126,U+7130,U+714c,U+718a,U+71ac,U+724c,U+725b,U+7262,U+7272,U+727a,U+7280,U+72e0,U+7434,U+7480,U+74a8,U+74dc,U+74e6,U+7701,U+7736,U+7889,U+788d,U+78a7,U+793c,U+796d,U+79fd,U+7aed,U+7cd5,U+7cdf,U+7eb1,U+7ec3,U+7ec4,U+7eca,U+7eee,U+7efc,U+7f2a,U+7f81,U+804c,U+8083,U+80f8,U+8165,U+817b,U+81e3,U+8212,U+827a,U+8350,U+8426,U+846c,U+8482,U+851a,U+8584,U+85e4,U+8654,U+8857,U+88d5,U+8b66,U+8bad,U+8be2,U+8be6,U+8c10,U+8c26,U+8c28,U+8c6a,U+8d1d,U+8d27,U+8d2b,U+8d76,U+8d9f,U+8f89,U+8f99,U+8fc1,U+8fc8,U+8fdf,U+9017,U+9171,U+917f,U+949d,U+94a2,U+95f9,U+9616,U+9879,U+9887,U+9971,U+9a82,U+9a9a,U+9aa4,U+9e7f,U+9ebb,U+9f20,U+fe35,U+ffe3;}</style>
 
 
 
@@ -106,15 +107,15 @@ if ('serviceWorker' in navigator) {
 
 
 
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : false,
-    isPost : true,
-    lang   : 'zh-CN'
-  };
+<script id="page-configurations" type="application/json">
+  {
+    "sidebar": "",
+    "isHome": false,
+    "isPost": true,
+    "lang": "zh-CN"
+  }
 </script>
+<script>CONFIG.page = JSON.parse(document.getElementById('page-configurations').textContent);</script>
 
 
   <title>世界始终是我们最初与最后的爱 | 关于《キラ☆キラ》的杂谈 | Aike · Echo</title>
@@ -146,9 +147,15 @@ if ('serviceWorker' in navigator) {
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
   <a href="/" class="brand" rel="start" aria-label="Aike · Echo">
-      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt="">
+      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt=""
+           srcset="/images/branding/aike-echo-logo-32.png 32w, /images/branding/aike-echo-logo-180.png 180w" sizes="(max-width: 768px) 32px, 38px">
     <span class="site-title">Aike · Echo</span>
   </a>
+  <button type="button" class="music-toggle" hidden aria-pressed="false" aria-label="播放背景音乐" aria-describedby="music-status">
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="music-label">音乐</span>
+  </button>
+  <span id="music-status" role="status"></span>
     <div class="site-nav-right">
       <button type="button" class="toggle popup-trigger" aria-haspopup="dialog" aria-label="搜索">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -245,17 +252,23 @@ if ('serviceWorker' in navigator) {
       <meta itemprop="name" content="Aike · Echo">
     </span>
     <header class="post-banner">
-      <h1 class="post-banner-title" itemprop="headline"><span class="headline-main">世界始终是我们最初与最后的爱</span><span class="headline-note">关于《キラ☆キラ》的杂谈</span>
+      <h1 class="post-banner-title" itemprop="headline"><span class="headline-main">世界始终是我们最初与最后的爱</span><span class="headline-note">关于<span class="headline-term">《キラ☆キラ》</span>的杂谈</span>
 </h1>
       <div class="dateline"><span>AikeKo</span>
   <time datetime="2017-08-28T00:00:00+08:00" itemprop="datePublished">2017.08.28</time>
-    <a href="/categories/%E6%B8%B8%E6%88%8F/">游戏</a><span>7.5k 字</span>
-  <span>25 分钟阅读</span>
+    <span class="post-category"><a href="/categories/%E6%B8%B8%E6%88%8F/">游戏</a></span>
+    <span class="reading-estimate">7.5k 字 <span>25 分钟阅读</span></span>
     <span id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次浏览</span>
 </div>
 
-        
-        <img class="article-cover" itemprop="image" src="/images/covers/815e33cf50f1cae6638e790d47fdad5b.webp" alt="" fetchpriority="high">
+        <a class="cover-link" data-zoom href="/images/covers/815e33cf50f1cae6638e790d47fdad5b.webp" aria-label="放大查看文章封面">
+        <img class="article-cover" itemprop="image" src="/images/covers/815e33cf50f1cae6638e790d47fdad5b.webp"
+             srcset="/images/covers/b15bfe837a20b931f4505e1803bed188.webp 400w, /images/covers/815e33cf50f1cae6638e790d47fdad5b.webp 799w"
+             sizes="(max-width: 768px) 90vw, 732px"
+             width="799" height="542"
+             style="width: calc(394px * 799 / 542)"
+             alt="" fetchpriority="high">
+        </a>
     </header>
 
     <div class="post-body" itemprop="articleBody">
@@ -270,7 +283,7 @@ if ('serviceWorker' in navigator) {
 <p>未全通的游戏的请速速退散！(╯‵□′)╯︵┻━┻</p>
 <p>PS：在这里我只谈论关于走“绮良里END1”路线的游戏内容，原因其实也很简单，只有在这条线中出现了其他路线都没有的Chapter.4，而且整个故事以男主的独白首尾呼应，大多数的坑也都填完……我想，这大概才是烂户口真正想写的故事吧。</p>
 <p>PSS：本文仅代表个人观点，且文中夹杂大量私货、不知所云的台词以及毫不负责的言论，请谨慎阅读。</p>
-</section><section class="long-text-chunk" data-chunk-index="1" aria-label="阅读分段 2"><h2 id="Chapter-1-Anarchy-In-The-School"><a href="#Chapter-1-Anarchy-In-The-School" class="headerlink" title="Chapter.1  Anarchy In The School"></a>Chapter.1  Anarchy In The School</h2><p>“Anarchy”——混乱，无政府。</p>
+</section><section class="long-text-chunk" data-chunk-index="1" aria-label="阅读分段 2"><h2 id="Chapter-1-Anarchy-In-The-School"><a href="#Chapter-1-Anarchy-In-The-School" class="headerlink" title="Chapter.1  Anarchy In The School"></a><span class="chapter-label">Chapter.1</span>  Anarchy In The School</h2><p>“Anarchy”——混乱，无政府。</p>
 <p>学校的无政府主义。</p>
 <p>第一章捏他的是英国朋克摇滚乐队性枪手（Sex Pistols）的第一首单曲《Anarchy In The U.K》（英国的无政府主义），只能说这个标题取得的确是很精妙，一方面第一章的主要内容就是刚刚与前女友分手的男主鹿之助与绮良里、千绘、纱理奈三位女同学组建乐队并且大闹校园的故事，着实在最后给他们就读的学校带来了不少的混乱；而另一方面，嘴里念叨着的“无未来主义”、随口骂出的“F***U”的污言秽语、还有学园祭舞台上第一曲所演奏的性枪手的最著名单曲《God Save Queen》，与性枪手相同标配的乐队四人组，第一章的故事里无时无刻不充满着对这支伟大朋克乐队的致敬。</p>
 <p>由于很久之前看的轻小说《离别的钢琴奏鸣曲》中有对摇滚乐队作介绍，于是便顺藤摸瓜接触了性枪手这支乐队，所以在推第一章的时候感觉还是非常愉悦的，有很多有趣的梗可以发现：“哇这个地方我知道neta的是……”、“哇这个曲子不是什么那个GOD……”——总而言之这样的感觉从不停地我心底冒出，配合上相当逗比的剧情、烂户口一贯牛逼的心理描写，还有OVERDRIVE那色调鲜明的画面，不禁让人感叹：这真的是烂户口负责脚本的游戏吗？</p>
@@ -278,7 +291,7 @@ if ('serviceWorker' in navigator) {
 <p>哦对了，说到《离别》，当中有一段话我印象很深刻：“如果把乐团比作一个人，主唱就是头部，吉他手是手，鼓手是一个人的脚，那么贝斯手是什么呢？”</p>
 <p>“心脏——如果没有了贝斯手，乐团就无法动弹了。”</p>
 <p>鹿之助则在第二文艺部乐队里扮演者贝斯手的职务，而今后所有的故事都是以他（她）（←嗯哼）为核心展开，真是很好的印证了这段话呢。</p>
-</section><section class="long-text-chunk" data-chunk-index="2" aria-label="阅读分段 3"><h2 id="Chapter-2-Road-To-Ruin"><a href="#Chapter-2-Road-To-Ruin" class="headerlink" title="Chapter.2  Road To Ruin ?"></a>Chapter.2  Road To Ruin ?</h2><p>故事进入第二阶段，这是通向堕落的道路吗？</p>
+</section><section class="long-text-chunk" data-chunk-index="2" aria-label="阅读分段 3"><h2 id="Chapter-2-Road-To-Ruin"><a href="#Chapter-2-Road-To-Ruin" class="headerlink" title="Chapter.2  Road To Ruin ?"></a><span class="chapter-label">Chapter.2</span>  Road To Ruin ?</h2><p>故事进入第二阶段，这是通向堕落的道路吗？</p>
 <p>本章标题捏他为美国老牌摇滚乐队Foo Fighter的单曲《Long Road To Ruin》。</p>
 <p>主人公们朝着日本的其他地区前进，这趟漫长的音乐旅程为的就是燃烧自己青春的摇滚梦想。是的，好端端的暑假啊，没有学习，没有在家好好吃西瓜吹空调，反而是出去搞什么狗屁朋克摇滚乐队……</p>
 <p>我……这要是和三个妹子一起我他妈也想这样啊55555555</p>
@@ -289,7 +302,7 @@ if ('serviceWorker' in navigator) {
 <p>在故事的前两章中，我们看到了始终贯彻爱与梦想的青春日常，也看到了传统与异类思想的碰撞，烂户口凭借其扎实的写作基本功，向我们呈现了这个光芒满溢的青春物语。其实老实说，故事即使在鹿之助与绮良里确认关系后直接结束，我也觉得完全没什么问题，至于下一章嘛就按照正常黄油发展两个人做爱做的事情就可以了，最后两个人手牵着手共同面向标题画面碧蓝如洗的晴空，简直完美！破费！</p>
 <p>是的，仅仅只是这样的故事就够了……</p>
 <p>——然而，如果仅仅只是这样，烂户口就不再是烂户口。</p>
-</section><section class="long-text-chunk" data-chunk-index="3" aria-label="阅读分段 4"><h2 id="Chapter-3-Your-Pretty-Face-Is-Going-To…"><a href="#Chapter-3-Your-Pretty-Face-Is-Going-To…" class="headerlink" title="Chapter.3  Your Pretty Face Is Going To…"></a>Chapter.3  Your Pretty Face Is Going To…</h2><p>本章标题出自The Stooges乐队单曲《Your Pretty Face Is Going To Hell》。</p>
+</section><section class="long-text-chunk" data-chunk-index="3" aria-label="阅读分段 4"><h2 id="Chapter-3-Your-Pretty-Face-Is-Going-To…"><a href="#Chapter-3-Your-Pretty-Face-Is-Going-To…" class="headerlink" title="Chapter.3  Your Pretty Face Is Going To…"></a><span class="chapter-label">Chapter.3</span>  Your Pretty Face Is Going To…</h2><p>本章标题出自The Stooges乐队单曲《Your Pretty Face Is Going To Hell》。</p>
 <p>朝着地狱前进——</p>
 <p>不再会展露的，你的微笑。</p>
 <p>有时，在寒冬接近的明朗夜空中，在一片细腻的阴冷雨水中，我以为我明白了。我以为在此刻，即便只有两个人，我也能够理解这个世界。</p>
@@ -328,7 +341,7 @@ if ('serviceWorker' in navigator) {
 <p>崩坏的世界仍将继续，他的故事也还未结束。与以往不同的是，这次我们将见证这位不曾迷恋蔚蓝天空的少年如何下定决心，在这个冰冷而又燃烧着的有限世界中生存。</p>
 <p>这的世界不像存在主义者所说，一切都是可能的。</p>
 <p>在这样的世界生活，就意味着对未来无动于衷，并穷尽既定的一切……</p>
-</section><section class="long-text-chunk" data-chunk-index="4" aria-label="阅读分段 5"><h2 id="Chapter-4-Even-In-their-Youth"><a href="#Chapter-4-Even-In-their-Youth" class="headerlink" title="Chapter.4  Even In [their] Youth"></a>Chapter.4  Even In [their] Youth</h2><p>时过境迁，五年过去了。</p>
+</section><section class="long-text-chunk" data-chunk-index="4" aria-label="阅读分段 5"><h2 id="Chapter-4-Even-In-their-Youth"><a href="#Chapter-4-Even-In-their-Youth" class="headerlink" title="Chapter.4  Even In [their] Youth"></a><span class="chapter-label">Chapter.4</span>  Even In [their] Youth</h2><p>时过境迁，五年过去了。</p>
 <p>当年迷茫的少年也已经长大，然而他或许仍然没有从过去走出来。</p>
 <p>他知道自己正在变成五年前经历那一切之前的自己，变成了在网球方面遭遇挫折后的自己——然而却只能臣服于这种改变，过着看似活着实际却与死亡没有什么两样的乐队生活。</p>
 <p>通向堕落的道路？</p>
@@ -441,81 +454,6 @@ if ('serviceWorker' in navigator) {
              data-giscus-theme="transparent_dark"
              data-giscus-language="zh-CN"
              data-giscus-loading="lazy"></div>
-        <script>
-          (() => {
-            const host = document.querySelector('.giscus-comments-body');
-            const mount = host && host.querySelector('.giscus');
-            if (!host || !mount) return;
-
-            const loadGiscus = () => {
-              if (mount.dataset.giscusLoaded === 'true') return;
-              mount.dataset.giscusLoaded = 'true';
-
-              const script = document.createElement('script');
-              script.src = 'https://giscus.app/client.js';
-              script.async = true;
-              script.crossOrigin = 'anonymous';
-              script.dataset.repo = mount.dataset.giscusRepo;
-              script.dataset.repoId = mount.dataset.giscusRepoId;
-              script.dataset.category = mount.dataset.giscusCategory;
-              script.dataset.categoryId = mount.dataset.giscusCategoryId;
-              script.dataset.mapping = mount.dataset.giscusMapping;
-              script.dataset.strict = mount.dataset.giscusStrict;
-              script.dataset.reactionsEnabled = mount.dataset.giscusReactions;
-              script.dataset.emitMetadata = '0';
-              script.dataset.inputPosition = mount.dataset.giscusInputPosition;
-              script.dataset.theme = mount.dataset.giscusTheme;
-              script.dataset.lang = mount.dataset.giscusLanguage;
-              script.dataset.loading = mount.dataset.giscusLoading;
-
-              const loading = host.querySelector('.giscus-comments-loading');
-              let notice;
-              const observer = new MutationObserver(() => {
-                const frame = mount.querySelector('.giscus-frame');
-                if (!frame) return;
-                observer.disconnect();
-                frame.addEventListener('load', () => {
-                  clearTimeout(timeout);
-                  if (notice) notice.remove();
-                  host.classList.add('is-giscus-ready');
-                }, { once: true });
-              });
-              observer.observe(mount, { childList: true });
-
-              // A blocked client script never creates an iframe. Keep the
-              // direct Discussions link usable even when the request stalls.
-              const unavailable = () => {
-                clearTimeout(timeout);
-                if (notice || host.classList.contains('is-giscus-ready')) return;
-                loading.remove();
-                notice = document.createElement('p');
-                notice.setAttribute('role', 'status');
-                notice.textContent = '评论加载较慢，可在 GitHub 中查看。';
-                host.insertBefore(notice, mount);
-              };
-              const timeout = setTimeout(unavailable, 12000);
-              script.addEventListener('error', () => {
-                observer.disconnect();
-                unavailable();
-              }, { once: true });
-
-              mount.appendChild(script);
-            };
-
-            if (mount.dataset.giscusLoading === 'eager') {
-              loadGiscus();
-            } else if ('IntersectionObserver' in window) {
-              const observer = new IntersectionObserver(entries => {
-                if (!entries.some(entry => entry.isIntersecting)) return;
-                observer.disconnect();
-                loadGiscus();
-              }, { rootMargin: '600px 0px' });
-              observer.observe(host);
-            } else {
-              window.addEventListener('load', loadGiscus, { once: true });
-            }
-          })();
-        </script>
         <a class="giscus-github-link" href="https://github.com/aikkeko/aike-echo-comments/discussions" target="_blank" rel="noopener noreferrer">
           在 GitHub 中打开讨论 <i class="fa fa-arrow-right" aria-hidden="true"></i>
         </a>
@@ -552,7 +490,9 @@ if ('serviceWorker' in navigator) {
         <div class="sidebar-inner">
           <details class="post-toc-wrap">
             <summary>目录</summary>
-            <nav class="post-toc" aria-label="章节"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Chapter-1-Anarchy-In-The-School"><span class="nav-text">Chapter.1  Anarchy In The School</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Chapter-2-Road-To-Ruin"><span class="nav-text">Chapter.2  Road To Ruin ?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Chapter-3-Your-Pretty-Face-Is-Going-To%E2%80%A6"><span class="nav-text">Chapter.3  Your Pretty Face Is Going To…</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Chapter-4-Even-In-their-Youth"><span class="nav-text">Chapter.4  Even In [their] Youth</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Epilogue-A-Song-For-The-World"><span class="nav-text">Epilogue   A Song For The World</span></a></li></ol></nav>
+            <nav class="post-toc" aria-label="章节">
+              <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Chapter-1-Anarchy-In-The-School"><span class="nav-text">Chapter.1  Anarchy In The School</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Chapter-2-Road-To-Ruin"><span class="nav-text">Chapter.2  Road To Ruin ?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Chapter-3-Your-Pretty-Face-Is-Going-To%E2%80%A6"><span class="nav-text">Chapter.3  Your Pretty Face Is Going To…</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Chapter-4-Even-In-their-Youth"><span class="nav-text">Chapter.4  Even In [their] Youth</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Epilogue-A-Song-For-The-World"><span class="nav-text">Epilogue   A Song For The World</span></a></li></ol>
+            </nav>
           </details>
         </div>
       </aside>
@@ -568,7 +508,7 @@ if ('serviceWorker' in navigator) {
         
 <div class="footer-row">
   
-  <span>&copy; 2026 AikeKo</span>
+  <span class="copyright">&copy; 2026 AikeKo</span>
   <nav aria-label="页脚">
     <a href="/resources/">资源</a>
       <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
@@ -629,7 +569,11 @@ if ('serviceWorker' in navigator) {
   
 
 
-<script src="/js/utils.js?v=2026122802"></script><script src="/js/next-boot.js?v=2026122802"></script><script src="/js/bookmark.js?v=2026122802"></script>
+<script src="/js/utils.js?v=2026122908"></script><script src="/js/next-boot.js?v=2026122908"></script><script src="/js/bookmark.js?v=2026122908"></script>
+<script defer src="/js/reading-audio.js?v=2026122908"></script>
+<script defer src="/js/title-menu.js?v=2026122908"></script>
+<script defer src="/js/page-features.js?v=2026122908"></script>
+  <script defer src="/js/reading-navigation.js?v=2026122908"></script>
 
 
 
@@ -638,7 +582,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  <script src="/js/local-search.js?v=2026122802"></script>
+  <script src="/js/local-search.js?v=2026122908"></script>
 
 
 

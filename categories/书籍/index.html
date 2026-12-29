@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+<link rel="preload" href="/fonts/sign-common.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/deck-common.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11151d">
 <meta name="generator" content="Hexo 5.4.0">
@@ -19,7 +21,7 @@
 <meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026122802">
+<link rel="stylesheet" href="/css/main.css?v=2026122908">
 
 
 
@@ -100,15 +102,15 @@ if ('serviceWorker' in navigator) {
 
 
 
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : false,
-    isPost : false,
-    lang   : 'zh-CN'
-  };
+<script id="page-configurations" type="application/json">
+  {
+    "sidebar": "",
+    "isHome": false,
+    "isPost": false,
+    "lang": "zh-CN"
+  }
 </script>
+<script>CONFIG.page = JSON.parse(document.getElementById('page-configurations').textContent);</script>
 
 
   <title>书籍 | Aike · Echo</title>
@@ -140,9 +142,15 @@ if ('serviceWorker' in navigator) {
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
   <a href="/" class="brand" rel="start" aria-label="Aike · Echo">
-      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt="">
+      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt=""
+           srcset="/images/branding/aike-echo-logo-32.png 32w, /images/branding/aike-echo-logo-180.png 180w" sizes="(max-width: 768px) 32px, 38px">
     <span class="site-title">Aike · Echo</span>
   </a>
+  <button type="button" class="music-toggle" hidden aria-pressed="false" aria-label="播放背景音乐" aria-describedby="music-status">
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="music-label">音乐</span>
+  </button>
+  <span id="music-status" role="status"></span>
     <div class="site-nav-right">
       <button type="button" class="toggle popup-trigger" aria-haspopup="dialog" aria-label="搜索">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -224,9 +232,13 @@ if ('serviceWorker' in navigator) {
             
   <header class="archive-hero page-identity-hero">
     <h1>书籍</h1>
-    <a href="/categories/">全部分类</a>
+    <div class="index-tools">
+      <span>11 篇文章</span>
+      
+      <a href="/categories/">全部分类</a>
+    </div>
   </header>
-  
+    
     <div class="posts-collapse">
     <h2 class="collection-year"><a href="/archives/2020/">2020</a></h2>
 
@@ -268,7 +280,7 @@ if ('serviceWorker' in navigator) {
 
       <div class="post-title">
           <a class="post-title-link" href="/2020-08-20-%E6%88%91%E4%BB%AC%E7%BB%88%E4%BA%8E%E5%A6%82%E6%84%BF%E4%BB%A5%E5%81%BF%E6%88%90%E4%B8%BA%E8%87%AD%E8%99%AB.html" itemprop="url">
-            <span itemprop="name"><span class="headline-main">我们终于如愿以偿成为臭虫</span><span class="headline-note">《地下室手记》杂谈</span>
+            <span itemprop="name"><span class="headline-main">我们终于如愿以偿<span class="headline-term">成为</span>臭虫</span><span class="headline-note"><span class="headline-term">《地下室手记》</span>杂谈</span>
 </span>
           </a>
       </div>
@@ -291,7 +303,7 @@ if ('serviceWorker' in navigator) {
 
       <div class="post-title">
           <a class="post-title-link" href="/2020-07-15-%E8%A2%AB%E6%8B%89%E8%BF%9C%E7%9A%84%E8%B7%9D%E7%A6%BB.html" itemprop="url">
-            <span itemprop="name"><span class="headline-main">被拉远的距离</span><span class="headline-note">《死屋手记》杂谈</span>
+            <span itemprop="name"><span class="headline-main">被拉远的距离</span><span class="headline-note"><span class="headline-term">《死屋手记》</span>杂谈</span>
 </span>
           </a>
       </div>
@@ -314,7 +326,7 @@ if ('serviceWorker' in navigator) {
 
       <div class="post-title">
           <a class="post-title-link" href="/2020-06-22-%E4%BB%85%E6%9C%89%E6%84%9F%E8%A7%89%E7%9A%84%E4%B8%96%E7%95%8C.html" itemprop="url">
-            <span itemprop="name"><span class="headline-main">仅有感觉的世界</span><span class="headline-note">《喧哗与骚动》一个休谟式的解读</span>
+            <span itemprop="name"><span class="headline-main">仅有感觉的世界</span><span class="headline-note"><span class="headline-term">《喧哗与骚动》</span>一个休谟式的解读</span>
 </span>
           </a>
       </div>
@@ -337,7 +349,7 @@ if ('serviceWorker' in navigator) {
 
       <div class="post-title">
           <a class="post-title-link" href="/2020-05-16-%E7%A5%88%E7%A5%B7%E7%9A%84%E6%84%8F%E4%B9%89.html" itemprop="url">
-            <span itemprop="name"><span class="headline-main">祈祷的意义</span><span class="headline-note">《卡拉马佐夫兄弟》杂谈</span>
+            <span itemprop="name"><span class="headline-main">祈祷的意义</span><span class="headline-note"><span class="headline-term">《卡拉马佐夫兄弟》</span>杂谈</span>
 </span>
           </a>
       </div>
@@ -360,7 +372,7 @@ if ('serviceWorker' in navigator) {
 
       <div class="post-title">
           <a class="post-title-link" href="/2020-04-06-%E5%91%BD%E8%BF%90%E7%9A%84%E6%9E%9C%E5%AE%9E.html" itemprop="url">
-            <span itemprop="name"><span class="headline-main">命运的果实</span><span class="headline-note">《白痴》杂谈</span>
+            <span itemprop="name"><span class="headline-main">命运的果实</span><span class="headline-note"><span class="headline-term">《白痴》</span>杂谈</span>
 </span>
           </a>
       </div>
@@ -383,7 +395,7 @@ if ('serviceWorker' in navigator) {
 
       <div class="post-title">
           <a class="post-title-link" href="/2020-02-10-%E5%9D%A6%E7%8E%87%E7%9A%84%E3%80%81%E6%B2%89%E9%BB%98%E7%9A%84....html" itemprop="url">
-            <span itemprop="name"><span class="headline-main">坦率的、沉默的...</span><span class="headline-note">关于《春物14》，或者更多</span>
+            <span itemprop="name"><span class="headline-main">坦率的、沉默的...</span><span class="headline-note">关于<span class="headline-term">《春物14》</span>，或者更多</span>
 </span>
           </a>
       </div>
@@ -407,7 +419,7 @@ if ('serviceWorker' in navigator) {
 
       <div class="post-title">
           <a class="post-title-link" href="/2019-08-21-%E6%AD%A3%E5%9B%A0%E6%98%AF%E8%B0%8E%E8%A8%80%EF%BC%8C%E4%B8%80%E5%88%87%E6%89%8D%E6%9B%B4%E5%8A%A0%E6%B8%A9%E6%9F%94.html" itemprop="url">
-            <span itemprop="name"><span class="headline-main">正因是谎言，一切才更加温柔</span><span class="headline-note">三秋缒《君の话》扫雷+简评</span>
+            <span itemprop="name"><span class="headline-main">正因是谎言，<span class="headline-term">一切</span>才更加温柔</span><span class="headline-note">三秋缒<span class="headline-term">《君の话》</span>扫雷+简评</span>
 </span>
           </a>
       </div>
@@ -430,7 +442,7 @@ if ('serviceWorker' in navigator) {
 
       <div class="post-title">
           <a class="post-title-link" href="/2019-02-23-%E6%9C%9D%E5%90%91%E6%9C%80%E5%90%8E%E7%9A%84%E8%88%9E%E5%8F%B0.html" itemprop="url">
-            <span itemprop="name"><span class="headline-main">朝向那最后的舞台——</span><span class="headline-note">《我的青春恋爱物语果然有问题》第十三卷吐槽</span>
+            <span itemprop="name"><span class="headline-main">朝向那最后的舞台——</span><span class="headline-note">《我的青春恋爱物语果然有问题》<span class="headline-term">第十三卷吐槽</span></span>
 </span>
           </a>
       </div>
@@ -454,7 +466,7 @@ if ('serviceWorker' in navigator) {
 
       <div class="post-title">
           <a class="post-title-link" href="/2018-12-18-%E5%9C%A8%E6%B2%A1%E6%9C%89%E7%A5%9E%E7%9A%84%E4%B8%96%E7%95%8C%E4%B8%AD%E8%BF%BD%E5%AF%BB.html" itemprop="url">
-            <span itemprop="name"><span class="headline-main">在没有神的世界中追寻</span><span class="headline-note">《神的记事本①》单卷评析</span>
+            <span itemprop="name"><span class="headline-main">在没有神的世界中追寻</span><span class="headline-note"><span class="headline-term">《神的记事本①》</span>单卷评析</span>
 </span>
           </a>
       </div>
@@ -465,8 +477,9 @@ if ('serviceWorker' in navigator) {
   
   
   <nav class="pagination" aria-label="分页">
-    <span class="page-number current" aria-current="page">1</span><a class="page-number" href="/categories/%E4%B9%A6%E7%B1%8D/page/2/">2</a><a class="extend next" rel="next" href="/categories/%E4%B9%A6%E7%B1%8D/page/2/">下一页</a>
+    <span class="page-number current" aria-current="page">1</span><a class="page-number" href="/categories/%E4%B9%A6%E7%B1%8D/page/2/">2</a><a class="extend next" rel="next" href="/categories/%E4%B9%A6%E7%B1%8D/page/2/"><span class="page-direction">下一页</span><span aria-hidden="true">→</span></a>
   </nav>
+
 
 
           </div>
@@ -505,7 +518,7 @@ if ('serviceWorker' in navigator) {
         
 <div class="footer-row">
   
-  <span>&copy; 2026 AikeKo</span>
+  <span class="copyright">&copy; 2026 AikeKo</span>
   <nav aria-label="页脚">
     <a href="/resources/">资源</a>
       <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
@@ -566,7 +579,11 @@ if ('serviceWorker' in navigator) {
   
 
 
-<script src="/js/utils.js?v=2026122802"></script><script src="/js/next-boot.js?v=2026122802"></script>
+<script src="/js/utils.js?v=2026122908"></script><script src="/js/next-boot.js?v=2026122908"></script><script src="/js/bookmark.js?v=2026122908"></script>
+<script defer src="/js/reading-audio.js?v=2026122908"></script>
+<script defer src="/js/title-menu.js?v=2026122908"></script>
+<script defer src="/js/page-features.js?v=2026122908"></script>
+  <script defer src="/js/reading-navigation.js?v=2026122908"></script>
 
 
 
@@ -575,7 +592,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  <script src="/js/local-search.js?v=2026122802"></script>
+  <script src="/js/local-search.js?v=2026122908"></script>
 
 
 

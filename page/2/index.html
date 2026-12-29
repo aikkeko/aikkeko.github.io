@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+<link rel="preload" href="/fonts/sign-common.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/deck-common.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11151d">
 <meta name="generator" content="Hexo 5.4.0">
@@ -19,7 +21,7 @@
 <meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026122802">
+<link rel="stylesheet" href="/css/main.css?v=2026122908">
 
 
 
@@ -100,15 +102,15 @@ if ('serviceWorker' in navigator) {
 
 
 
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : true,
-    isPost : false,
-    lang   : 'zh-CN'
-  };
+<script id="page-configurations" type="application/json">
+  {
+    "sidebar": "",
+    "isHome": true,
+    "isPost": false,
+    "lang": "zh-CN"
+  }
 </script>
+<script>CONFIG.page = JSON.parse(document.getElementById('page-configurations').textContent);</script>
 
 
   <title>Aike · Echo · 第 2 页</title>
@@ -140,9 +142,15 @@ if ('serviceWorker' in navigator) {
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
   <a href="/" class="brand" rel="start" aria-label="Aike · Echo">
-      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt="">
+      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt=""
+           srcset="/images/branding/aike-echo-logo-32.png 32w, /images/branding/aike-echo-logo-180.png 180w" sizes="(max-width: 768px) 32px, 38px">
     <span class="site-title">Aike · Echo</span>
   </a>
+  <button type="button" class="music-toggle" hidden aria-pressed="false" aria-label="播放背景音乐" aria-describedby="music-status">
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="music-label">音乐</span>
+  </button>
+  <span id="music-status" role="status"></span>
     <div class="site-nav-right">
       <button type="button" class="toggle popup-trigger" aria-haspopup="dialog" aria-label="搜索">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -226,133 +234,155 @@ if ('serviceWorker' in navigator) {
 <section id="posts-section" class="posts-section">
   <header class="section-heading">
     <h1>文章 · 第 2 页</h1>
-    <a href="/archives/">全部归档 <span aria-hidden="true">↗</span></a>
+    <a href="/archives/">全部归档 <span aria-hidden="true">→</span></a>
   </header>
     
 <article class="post-card" itemscope itemtype="https://schema.org/Article">
     <a class="post-card-image" href="/2020-07-15-%E8%A2%AB%E6%8B%89%E8%BF%9C%E7%9A%84%E8%B7%9D%E7%A6%BB.html" tabindex="-1" aria-hidden="true">
-      <img class="post-card-cover" src="/images/covers/e884afc88752ea89ce9fae44da23ced1.webp" alt="" itemprop="image" loading="lazy" decoding="async">
+      <img class="post-card-cover" 
+           src="/images/covers/e884afc88752ea89ce9fae44da23ced1.webp"
+           srcset="/images/covers/a2adebc09e29b610d73fb27dd9660712.webp 400w, /images/covers/e884afc88752ea89ce9fae44da23ced1.webp 580w"
+           sizes="(max-width: 679px) 90vw, (max-width: 991px) 45vw, 360px"
+           alt="" itemprop="image" loading="lazy" decoding="async">
     </a>
   <div class="post-card-content">
     <div class="dateline">
   <time datetime="2020-07-15T00:00:00+08:00" itemprop="datePublished">2020.07.15</time>
-    <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a>
-  <span>12 分钟阅读</span>
+    <span class="post-category"><a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a></span>
+    <span>12 分钟阅读</span><span class="file-number" aria-hidden="true">FILE 07</span>
 </div>
 
     <h2 class="post-card-title" itemprop="headline">
-      <a href="/2020-07-15-%E8%A2%AB%E6%8B%89%E8%BF%9C%E7%9A%84%E8%B7%9D%E7%A6%BB.html" itemprop="url" aria-label="被拉远的距离 | 《死屋手记》杂谈"><span class="headline-main">被拉远的距离</span><span class="headline-note">《死屋手记》杂谈</span>
+      <a href="/2020-07-15-%E8%A2%AB%E6%8B%89%E8%BF%9C%E7%9A%84%E8%B7%9D%E7%A6%BB.html" itemprop="url" aria-label="被拉远的距离 | 《死屋手记》杂谈"><span class="headline-main">被拉远的距离</span><span class="headline-note"><span class="headline-term">《死屋手记》</span>杂谈</span>
 </a>
     </h2>
-    <p class="post-card-excerpt" itemprop="description">事到如今，我依然认为本书描绘的世界真是无比纯净的存在，而“纯净”这个词在这里似乎还有些贬义的色彩。我于近两年第一次阅读本书时，就觉得它与众不同，即它不同于陀老其他的小说那般可以给人混乱、狂热的感觉，反而是令人仿佛设身处地身处于冰冷风雪肆意的西伯利亚平原，一切都宛若被冻结般毫无生机，而陀老的讲述就如一缕明丽的阳光从鼠灰色的天空缝隙直直地射入牢笼的铁栏，为这个纯白的绝望世界引入了几丝神圣的色彩——我这么说可能很抽象，但确实我不是以对他其他作...</p>
+    <p class="post-card-excerpt" itemprop="description"><span>事到如今</span>，我<span>依然</span><span>认为</span>本书<span>描绘</span>的<span>世界</span><span>真是</span><span>无比</span><span>纯净</span>的<span>存在</span>…</p>
   </div>
 </article>
 
     
 <article class="post-card" itemscope itemtype="https://schema.org/Article">
     <a class="post-card-image" href="/2020-06-22-%E4%BB%85%E6%9C%89%E6%84%9F%E8%A7%89%E7%9A%84%E4%B8%96%E7%95%8C.html" tabindex="-1" aria-hidden="true">
-      <img class="post-card-cover" src="/images/covers/1610d52bf1175b13011d33fe198dc2d9.webp" alt="" itemprop="image" loading="lazy" decoding="async">
+      <img class="post-card-cover" 
+           src="/images/covers/1610d52bf1175b13011d33fe198dc2d9.webp"
+           srcset="/images/covers/9d8b7fa089fb8e02fa4127cc8829bc86.webp 400w, /images/covers/1610d52bf1175b13011d33fe198dc2d9.webp 629w"
+           sizes="(max-width: 679px) 90vw, (max-width: 991px) 45vw, 360px"
+           alt="" itemprop="image" loading="lazy" decoding="async">
     </a>
   <div class="post-card-content">
     <div class="dateline">
   <time datetime="2020-06-22T00:00:00+08:00" itemprop="datePublished">2020.06.22</time>
-    <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a>
-  <span>8 分钟阅读</span>
+    <span class="post-category"><a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a></span>
+    <span>8 分钟阅读</span><span class="file-number" aria-hidden="true">FILE 08</span>
 </div>
 
     <h2 class="post-card-title" itemprop="headline">
-      <a href="/2020-06-22-%E4%BB%85%E6%9C%89%E6%84%9F%E8%A7%89%E7%9A%84%E4%B8%96%E7%95%8C.html" itemprop="url" aria-label="仅有感觉的世界 | 《喧哗与骚动》一个休谟式的解读"><span class="headline-main">仅有感觉的世界</span><span class="headline-note">《喧哗与骚动》一个休谟式的解读</span>
+      <a href="/2020-06-22-%E4%BB%85%E6%9C%89%E6%84%9F%E8%A7%89%E7%9A%84%E4%B8%96%E7%95%8C.html" itemprop="url" aria-label="仅有感觉的世界 | 《喧哗与骚动》一个休谟式的解读"><span class="headline-main">仅有感觉的世界</span><span class="headline-note"><span class="headline-term">《喧哗与骚动》</span>一个休谟式的解读</span>
 </a>
     </h2>
-    <p class="post-card-excerpt" itemprop="description">“一个人是他不幸的总和。”</p>
+    <p class="post-card-excerpt" itemprop="description">“<span>一个</span>人是他<span>不幸</span>的<span>总和</span>。”</p>
   </div>
 </article>
 
     
 <article class="post-card" itemscope itemtype="https://schema.org/Article">
     <a class="post-card-image" href="/2020-05-16-%E7%A5%88%E7%A5%B7%E7%9A%84%E6%84%8F%E4%B9%89.html" tabindex="-1" aria-hidden="true">
-      <img class="post-card-cover" src="/images/covers/7f3af811dcc9c850a56c192dad5597a6.webp" alt="" itemprop="image" loading="lazy" decoding="async">
+      <img class="post-card-cover" 
+           src="/images/covers/7f3af811dcc9c850a56c192dad5597a6.webp"
+           srcset="/images/covers/bb3b544938d2dd3bf98ea2c41a9c4c8f.webp 400w, /images/covers/7f3af811dcc9c850a56c192dad5597a6.webp 580w"
+           sizes="(max-width: 679px) 90vw, (max-width: 991px) 45vw, 360px"
+           alt="" itemprop="image" loading="lazy" decoding="async">
     </a>
   <div class="post-card-content">
     <div class="dateline">
   <time datetime="2020-05-16T00:00:00+08:00" itemprop="datePublished">2020.05.16</time>
-    <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a>
-  <span>28 分钟阅读</span>
+    <span class="post-category"><a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a></span>
+    <span>28 分钟阅读</span><span class="file-number" aria-hidden="true">FILE 09</span>
 </div>
 
     <h2 class="post-card-title" itemprop="headline">
-      <a href="/2020-05-16-%E7%A5%88%E7%A5%B7%E7%9A%84%E6%84%8F%E4%B9%89.html" itemprop="url" aria-label="祈祷的意义 | 《卡拉马佐夫兄弟》杂谈"><span class="headline-main">祈祷的意义</span><span class="headline-note">《卡拉马佐夫兄弟》杂谈</span>
+      <a href="/2020-05-16-%E7%A5%88%E7%A5%B7%E7%9A%84%E6%84%8F%E4%B9%89.html" itemprop="url" aria-label="祈祷的意义 | 《卡拉马佐夫兄弟》杂谈"><span class="headline-main">祈祷的意义</span><span class="headline-note"><span class="headline-term">《卡拉马佐夫兄弟》</span>杂谈</span>
 </a>
     </h2>
-    <p class="post-card-excerpt" itemprop="description">那个时候，有人曾到我心中来过。</p>
+    <p class="post-card-excerpt" itemprop="description"><span>那个</span><span>时候</span>，<span>有人</span>曾到我<span>心中</span>来过。</p>
   </div>
 </article>
 
     
 <article class="post-card" itemscope itemtype="https://schema.org/Article">
     <a class="post-card-image" href="/2020-04-10-%E9%9D%92%E6%98%A5%E3%80%81%E6%AD%BB%E4%BA%A1%EF%BC%8C%E4%BB%A5%E5%8F%8A%E6%97%B6%E9%97%B4%E7%9A%84%E9%87%8D%E9%87%8F.html" tabindex="-1" aria-hidden="true">
-      <img class="post-card-cover" src="/images/covers/8ffc3fa9bca4f4d921d7248908a93980.webp" alt="" itemprop="image" loading="lazy" decoding="async">
+      <img class="post-card-cover" 
+           src="/images/covers/8ffc3fa9bca4f4d921d7248908a93980.webp"
+           srcset="/images/covers/0343819060521f8b09e8feb7379f49a5.webp 400w, /images/covers/6ed522d25014de4544fccc4d3874864c.webp 768w, /images/covers/8ffc3fa9bca4f4d921d7248908a93980.webp 1120w"
+           sizes="(max-width: 679px) 90vw, (max-width: 991px) 45vw, 360px"
+           alt="" itemprop="image" loading="lazy" decoding="async">
     </a>
   <div class="post-card-content">
     <div class="dateline">
   <time datetime="2020-04-10T00:00:00+08:00" itemprop="datePublished">2020.04.10</time>
-    <a href="/categories/%E5%8A%A8%E7%94%BB/">动画</a>
-  <span>22 分钟阅读</span>
+    <span class="post-category"><a href="/categories/%E5%8A%A8%E7%94%BB/">动画</a></span>
+    <span>22 分钟阅读</span><span class="file-number" aria-hidden="true">FILE 10</span>
 </div>
 
     <h2 class="post-card-title" itemprop="headline">
-      <a href="/2020-04-10-%E9%9D%92%E6%98%A5%E3%80%81%E6%AD%BB%E4%BA%A1%EF%BC%8C%E4%BB%A5%E5%8F%8A%E6%97%B6%E9%97%B4%E7%9A%84%E9%87%8D%E9%87%8F.html" itemprop="url" aria-label="青春、死亡，以及时间的重量 |《Cross Game》、安达充，还有我的ACG"><span class="headline-main">青春、死亡，以及时间的重量</span><span class="headline-note">《Cross Game》、安达充，还有我的ACG</span>
+      <a href="/2020-04-10-%E9%9D%92%E6%98%A5%E3%80%81%E6%AD%BB%E4%BA%A1%EF%BC%8C%E4%BB%A5%E5%8F%8A%E6%97%B6%E9%97%B4%E7%9A%84%E9%87%8D%E9%87%8F.html" itemprop="url" aria-label="青春、死亡，以及时间的重量 |《Cross Game》、安达充，还有我的ACG"><span class="headline-main">青春、死亡，以及时间的重量</span><span class="headline-note">《Cross Game》、<span class="headline-term">安达充</span>，还有我的ACG</span>
 </a>
     </h2>
-    <p class="post-card-excerpt" itemprop="description">“你喜欢小茜吧？”“是啊。”“和若叶比起来呢？”“和死去的人没办法比较啊。”“那，和我比起来呢？”“我可以…说谎吗？”“可以喔。”
-
-0.就在前几天《Cross Game》的动画放映结束刚好十周年——当然，在经历了对许多人来说并不短暂的漫长时光后，应该也没有人会记得这个日子（倒不如说，这个日子本身好像并不值得纪念）。不过既然我凑巧知晓了这个毫无意义的纪念日，又于最近作为原作党补完了CG的动画，我想或许没有比现在更好的时机，来写一写关于本...</p>
+    <p class="post-card-excerpt" itemprop="description">“你<span>喜欢</span>小茜吧？”“是啊。”“和若叶<span>比起来</span>呢？”“和<span>死去</span>的人没<span>办法</span><span>比较</span>啊。”</p>
   </div>
 </article>
 
     
 <article class="post-card" itemscope itemtype="https://schema.org/Article">
     <a class="post-card-image" href="/2020-04-06-%E5%91%BD%E8%BF%90%E7%9A%84%E6%9E%9C%E5%AE%9E.html" tabindex="-1" aria-hidden="true">
-      <img class="post-card-cover" src="/images/covers/43cc3c4f1a1168e4ad05e1f442d431db.webp" alt="" itemprop="image" loading="lazy" decoding="async">
+      <img class="post-card-cover" 
+           src="/images/covers/43cc3c4f1a1168e4ad05e1f442d431db.webp"
+           srcset="/images/covers/b31f34eff26edcf89b7c0cea781306e3.webp 400w, /images/covers/43cc3c4f1a1168e4ad05e1f442d431db.webp 720w"
+           sizes="(max-width: 679px) 90vw, (max-width: 991px) 45vw, 360px"
+           alt="" itemprop="image" loading="lazy" decoding="async">
     </a>
   <div class="post-card-content">
     <div class="dateline">
   <time datetime="2020-04-06T00:00:00+08:00" itemprop="datePublished">2020.04.06</time>
-    <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a>
-  <span>8 分钟阅读</span>
+    <span class="post-category"><a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a></span>
+    <span>8 分钟阅读</span><span class="file-number" aria-hidden="true">FILE 11</span>
 </div>
 
     <h2 class="post-card-title" itemprop="headline">
-      <a href="/2020-04-06-%E5%91%BD%E8%BF%90%E7%9A%84%E6%9E%9C%E5%AE%9E.html" itemprop="url" aria-label="命运的果实 | 《白痴》杂谈"><span class="headline-main">命运的果实</span><span class="headline-note">《白痴》杂谈</span>
+      <a href="/2020-04-06-%E5%91%BD%E8%BF%90%E7%9A%84%E6%9E%9C%E5%AE%9E.html" itemprop="url" aria-label="命运的果实 | 《白痴》杂谈"><span class="headline-main">命运的果实</span><span class="headline-note"><span class="headline-term">《白痴》</span>杂谈</span>
 </a>
     </h2>
-    <p class="post-card-excerpt" itemprop="description">即便神圣被碾碎、爱看似毫无用处，信仰仍能成立吗？</p>
+    <p class="post-card-excerpt" itemprop="description"><span>即便</span><span>神圣</span>被<span>碾碎</span>、爱<span>看似</span><span>毫无</span><span>用处</span>，<span>信仰</span><span>仍能</span><span>成立</span>吗？</p>
   </div>
 </article>
 
     
-<article class="post-card" itemscope itemtype="https://schema.org/Article">
+<article class="post-card book-card" itemscope itemtype="https://schema.org/Article">
     <a class="post-card-image portrait" href="/2020-02-10-%E5%9D%A6%E7%8E%87%E7%9A%84%E3%80%81%E6%B2%89%E9%BB%98%E7%9A%84....html" tabindex="-1" aria-hidden="true">
-      <img class="post-card-cover" src="/images/covers/7af8879b114b55a204156dae13c61e99.webp" alt="" itemprop="image" loading="lazy" decoding="async">
+      <img class="post-card-cover" width="640" height="914"
+           src="/images/covers/7af8879b114b55a204156dae13c61e99.webp"
+           srcset="/images/covers/2e5abeaea659b69874a7e958e189242a.webp 176w, /images/covers/80c35a91607c05400d9028a4c60125a4.webp 320w, /images/covers/7af8879b114b55a204156dae13c61e99.webp 640w, /images/covers/76dc39f4f0912ca00158a6a15ac48065.webp 1120w"
+           sizes="(max-width: 679px) min(26vw, 144px), 164px"
+           alt="" itemprop="image" loading="lazy" decoding="async">
     </a>
   <div class="post-card-content">
     <div class="dateline">
   <time datetime="2020-02-10T00:00:00+08:00" itemprop="datePublished">2020.02.10</time>
-    <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a>
-  <span>24 分钟阅读</span>
+    <span class="post-category"><a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a></span>
+    <span>24 分钟阅读</span><span class="file-number" aria-hidden="true">FILE 12</span>
 </div>
 
     <h2 class="post-card-title" itemprop="headline">
-      <a href="/2020-02-10-%E5%9D%A6%E7%8E%87%E7%9A%84%E3%80%81%E6%B2%89%E9%BB%98%E7%9A%84....html" itemprop="url" aria-label="坦率的、沉默的...|关于《春物14》，或者更多"><span class="headline-main">坦率的、沉默的...</span><span class="headline-note">关于《春物14》，或者更多</span>
+      <a href="/2020-02-10-%E5%9D%A6%E7%8E%87%E7%9A%84%E3%80%81%E6%B2%89%E9%BB%98%E7%9A%84....html" itemprop="url" aria-label="坦率的、沉默的...|关于《春物14》，或者更多"><span class="headline-main">坦率的、沉默的...</span><span class="headline-note">关于<span class="headline-term">《春物14》</span>，或者更多</span>
 </a>
     </h2>
-    <p class="post-card-excerpt" itemprop="description">《我想开了，我甚至提前原谅了渡航》——如果现在坐在电脑前码字的是我，在巨大的轮回感与压迫感面前，我想我早就尿漫GAGAGA文库了，我会哭着说把前十三卷稿费给我就好了，我会回家对着妹子摇尾乞怜，我要回家然后征战舰娘不告诉别人我曾经是个轻厉三连冠写手。我本人一直以来都是个心理上的懦夫，我不敢去想不敢去面对，不敢去读喂屎的小说。去年到年底我才重新开始读轻小说，我甚至不知道一色彩羽是谁。啊，这一切都像上刑一样痛苦！但我又想，我是否太过于把自己的...</p>
+    <p class="post-card-excerpt" itemprop="description">《<span>我想</span>开了，我<span>甚至</span><span>提前</span><span>原谅</span>了<span>渡航</span>》——<span>如果</span><span>现在</span><span>坐在</span><span>电脑</span>前码字<span>的是</span>我…</p>
   </div>
 </article>
 
   
   <nav class="pagination" aria-label="分页">
-    <a class="extend prev" rel="prev" href="/">上一页</a><a class="page-number" href="/">1</a><span class="page-number current" aria-current="page">2</span><a class="page-number" href="/page/3/">3</a><a class="page-number" href="/page/4/">4</a><a class="extend next" rel="next" href="/page/3/">下一页</a>
+    <a class="extend prev" rel="prev" href="/"><span aria-hidden="true">←</span><span class="page-direction">上一页</span></a><a class="page-number" href="/">1</a><span class="page-number current" aria-current="page">2</span><a class="page-number" href="/page/3/">3</a><a class="page-number" href="/page/4/">4</a><a class="extend next" rel="next" href="/page/3/"><span class="page-direction">下一页</span><span aria-hidden="true">→</span></a>
   </nav>
 
 </section>
@@ -393,7 +423,7 @@ if ('serviceWorker' in navigator) {
         
 <div class="footer-row">
   
-  <span>&copy; 2026 AikeKo</span>
+  <span class="copyright">&copy; 2026 AikeKo</span>
   <nav aria-label="页脚">
     <a href="/resources/">资源</a>
       <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
@@ -454,7 +484,11 @@ if ('serviceWorker' in navigator) {
   
 
 
-<script src="/js/utils.js?v=2026122802"></script><script src="/js/next-boot.js?v=2026122802"></script>
+<script src="/js/utils.js?v=2026122908"></script><script src="/js/next-boot.js?v=2026122908"></script><script src="/js/bookmark.js?v=2026122908"></script>
+<script defer src="/js/reading-audio.js?v=2026122908"></script>
+<script defer src="/js/title-menu.js?v=2026122908"></script>
+<script defer src="/js/page-features.js?v=2026122908"></script>
+  <script defer src="/js/reading-navigation.js?v=2026122908"></script>
 
 
 
@@ -463,7 +497,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  <script src="/js/local-search.js?v=2026122802"></script>
+  <script src="/js/local-search.js?v=2026122908"></script>
 
 
 

@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+<link rel="preload" href="/fonts/sign-common.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/deck-common.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11151d">
 <meta name="generator" content="Hexo 5.4.0">
@@ -19,7 +21,7 @@
 <meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026122802">
+<link rel="stylesheet" href="/css/main.css?v=2026122908">
 
 
 
@@ -100,15 +102,15 @@ if ('serviceWorker' in navigator) {
 
 
 
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : false,
-    isPost : false,
-    lang   : 'zh-CN'
-  };
+<script id="page-configurations" type="application/json">
+  {
+    "sidebar": "",
+    "isHome": false,
+    "isPost": false,
+    "lang": "zh-CN"
+  }
 </script>
+<script>CONFIG.page = JSON.parse(document.getElementById('page-configurations').textContent);</script>
 
 
   <title>#总结 | Aike · Echo</title>
@@ -140,9 +142,15 @@ if ('serviceWorker' in navigator) {
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
   <a href="/" class="brand" rel="start" aria-label="Aike · Echo">
-      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt="">
+      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt=""
+           srcset="/images/branding/aike-echo-logo-32.png 32w, /images/branding/aike-echo-logo-180.png 180w" sizes="(max-width: 768px) 32px, 38px">
     <span class="site-title">Aike · Echo</span>
   </a>
+  <button type="button" class="music-toggle" hidden aria-pressed="false" aria-label="播放背景音乐" aria-describedby="music-status">
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="music-label">音乐</span>
+  </button>
+  <span id="music-status" role="status"></span>
     <div class="site-nav-right">
       <button type="button" class="toggle popup-trigger" aria-haspopup="dialog" aria-label="搜索">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -224,32 +232,39 @@ if ('serviceWorker' in navigator) {
             
   <header class="archive-hero page-identity-hero">
     <h1>#总结</h1>
-    <a href="/tags/">全部标签</a>
+    <div class="index-tools">
+      
+      <a href="/tags/">全部标签</a>
+    </div>
   </header>
-  
+    
     <div class="single-result">
 <article class="post-card" itemscope itemtype="https://schema.org/Article">
     <a class="post-card-image" href="/2020-12-28-%E6%9C%9D%E5%90%91%E6%9B%B4%E8%BF%9C%E7%9A%84%E5%9C%B0%E6%96%B9.html" tabindex="-1" aria-hidden="true">
-      <img class="post-card-cover" src="/images/covers/639bceebfbf29350e853e5c33488f894.webp" alt="" itemprop="image" loading="eager" decoding="async">
+      <img class="post-card-cover" 
+           src="/images/covers/639bceebfbf29350e853e5c33488f894.webp"
+           srcset="/images/covers/14c7f36b593567382503bc31ebec5767.webp 400w, /images/covers/e3a6223773a65d21f9359aef34753b92.webp 768w, /images/covers/639bceebfbf29350e853e5c33488f894.webp 1120w"
+           sizes="(max-width: 679px) 90vw, (max-width: 991px) 45vw, 360px"
+           alt="" itemprop="image" loading="eager" decoding="async">
     </a>
   <div class="post-card-content">
     <div class="dateline">
   <time datetime="2020-12-28T00:00:00+08:00" itemprop="datePublished">2020.12.28</time>
-    <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a>
-  <span>34 分钟阅读</span>
+    <span class="post-category"><a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a></span>
+    <span>34 分钟阅读</span>
 </div>
 
     <h2 class="post-card-title" itemprop="headline">
       <a href="/2020-12-28-%E6%9C%9D%E5%90%91%E6%9B%B4%E8%BF%9C%E7%9A%84%E5%9C%B0%E6%96%B9.html" itemprop="url" aria-label="朝向更远的地方 | 2020年阅读总结"><span class="headline-main">朝向更远的地方</span><span class="headline-note">2020年阅读总结</span>
 </a>
     </h2>
-    <p class="post-card-excerpt" itemprop="description">去年总结的时候我曾说过2019年将会是自己的读书巅峰，整整一年后现在也确实印证了我当时的预言：今年总共读书110本，相比去年少了40本左右，不过我预期的阅读量也是一百本左右，而且这其中包含有20+本四十万字以上的大部头，除此之外年初所立的2020读书Flag也全部收了（虽然总共才十本，但收了就是收了，真是可喜可贺口牙），所以也算勉强完成了今年给自己订的阅读任务了。
-先来说说自认为好的地方吧，今年在读书方面有两个我比较满意的成就，其一是有...</p>
+    <p class="post-card-excerpt" itemprop="description"><span>去年</span><span>总结</span>的<span>时候</span>我曾说过<span>2019年</span><span>将会</span>是<span>自己</span>的<span>读书</span><span>巅峰</span>…</p>
   </div>
 </article>
 </div>
   
   
+
 
 
           </div>
@@ -288,7 +303,7 @@ if ('serviceWorker' in navigator) {
         
 <div class="footer-row">
   
-  <span>&copy; 2026 AikeKo</span>
+  <span class="copyright">&copy; 2026 AikeKo</span>
   <nav aria-label="页脚">
     <a href="/resources/">资源</a>
       <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
@@ -349,7 +364,11 @@ if ('serviceWorker' in navigator) {
   
 
 
-<script src="/js/utils.js?v=2026122802"></script><script src="/js/next-boot.js?v=2026122802"></script>
+<script src="/js/utils.js?v=2026122908"></script><script src="/js/next-boot.js?v=2026122908"></script><script src="/js/bookmark.js?v=2026122908"></script>
+<script defer src="/js/reading-audio.js?v=2026122908"></script>
+<script defer src="/js/title-menu.js?v=2026122908"></script>
+<script defer src="/js/page-features.js?v=2026122908"></script>
+  <script defer src="/js/reading-navigation.js?v=2026122908"></script>
 
 
 
@@ -358,7 +377,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  <script src="/js/local-search.js?v=2026122802"></script>
+  <script src="/js/local-search.js?v=2026122908"></script>
 
 
 

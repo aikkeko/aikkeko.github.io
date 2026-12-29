@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+<link rel="preload" href="/fonts/sign-common.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/deck-common.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11151d">
 <meta name="generator" content="Hexo 5.4.0">
@@ -19,7 +21,7 @@
 <meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026122802">
+<link rel="stylesheet" href="/css/main.css?v=2026122908">
 
 
 
@@ -100,15 +102,15 @@ if ('serviceWorker' in navigator) {
 
 
 
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : false,
-    isPost : false,
-    lang   : 'zh-CN'
-  };
+<script id="page-configurations" type="application/json">
+  {
+    "sidebar": "",
+    "isHome": false,
+    "isPost": false,
+    "lang": "zh-CN"
+  }
 </script>
+<script>CONFIG.page = JSON.parse(document.getElementById('page-configurations').textContent);</script>
 
 
   <title>归档 · 2019 年 2 月 | Aike · Echo</title>
@@ -140,9 +142,15 @@ if ('serviceWorker' in navigator) {
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
   <a href="/" class="brand" rel="start" aria-label="Aike · Echo">
-      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt="">
+      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt=""
+           srcset="/images/branding/aike-echo-logo-32.png 32w, /images/branding/aike-echo-logo-180.png 180w" sizes="(max-width: 768px) 32px, 38px">
     <span class="site-title">Aike · Echo</span>
   </a>
+  <button type="button" class="music-toggle" hidden aria-pressed="false" aria-label="播放背景音乐" aria-describedby="music-status">
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="music-label">音乐</span>
+  </button>
+  <span id="music-status" role="status"></span>
     <div class="site-nav-right">
       <button type="button" class="toggle popup-trigger" aria-haspopup="dialog" aria-label="搜索">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -222,38 +230,50 @@ if ('serviceWorker' in navigator) {
 
           <div class="content archive">
             
+  
   <header class="archive-hero page-identity-hero">
     <h1>2019 年 2 月</h1>
-    <a href="/archives/">全部归档</a>
+    <div class="index-tools">
+      <span>1 篇文章</span>
+      <a href="/archives/">全部归档</a>
+    </div>
   </header>
-  
+    
     <div class="single-result">
 <article class="post-card" itemscope itemtype="https://schema.org/Article">
     <a class="post-card-image" href="/2019-02-23-%E6%9C%9D%E5%90%91%E6%9C%80%E5%90%8E%E7%9A%84%E8%88%9E%E5%8F%B0.html" tabindex="-1" aria-hidden="true">
-      <img class="post-card-cover" src="/images/covers/15c00f4aa83762e51fecf42cc5be52a0.webp" alt="" itemprop="image" loading="eager" decoding="async">
+      <img class="post-card-cover" 
+           src="/images/covers/15c00f4aa83762e51fecf42cc5be52a0.webp"
+           srcset="/images/covers/ee59824c5661259f95458a7b6cd53000.webp 448w, /images/covers/15c00f4aa83762e51fecf42cc5be52a0.webp 640w, /images/covers/16965ec0521ca1213bcef8bc7c778908.webp 768w, /images/covers/c2c4c399485983302e7fa6878c4ed880.webp 1120w"
+           sizes="(max-width: 679px) 90vw, (max-width: 991px) 45vw, 360px"
+           alt="" itemprop="image" loading="eager" decoding="async">
     </a>
   <div class="post-card-content">
     <div class="dateline">
   <time datetime="2019-02-23T00:00:00+08:00" itemprop="datePublished">2019.02.23</time>
-    <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a>
-  <span>18 分钟阅读</span>
+    <span class="post-category"><a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a></span>
+    <span>18 分钟阅读</span>
 </div>
 
     <h2 class="post-card-title" itemprop="headline">
-      <a href="/2019-02-23-%E6%9C%9D%E5%90%91%E6%9C%80%E5%90%8E%E7%9A%84%E8%88%9E%E5%8F%B0.html" itemprop="url" aria-label="朝向那最后的舞台—— |《我的青春恋爱物语果然有问题》第十三卷吐槽"><span class="headline-main">朝向那最后的舞台——</span><span class="headline-note">《我的青春恋爱物语果然有问题》第十三卷吐槽</span>
+      <a href="/2019-02-23-%E6%9C%9D%E5%90%91%E6%9C%80%E5%90%8E%E7%9A%84%E8%88%9E%E5%8F%B0.html" itemprop="url" aria-label="朝向那最后的舞台—— |《我的青春恋爱物语果然有问题》第十三卷吐槽"><span class="headline-main">朝向那最后的舞台——</span><span class="headline-note">《我的青春恋爱物语果然有问题》<span class="headline-term">第十三卷吐槽</span></span>
 </a>
     </h2>
-    <p class="post-card-excerpt" itemprop="description">“渡航，我和我的猫还有你妈都很想你，骗你的啦，其实我没有猫……”——Aikeko，2017.12.6
-
-注意：本文含有《我的青春恋爱物语果然有问题》第十三卷以及系列作品的剧透，请谨慎观看。
-最近趁着新年假期的末尾恶补了一些计划内要看的轻小说，其中就包括最近汉化完的这本《春物13》，先感谢汉化无私的奉献嗷，爷在这给各位大佬磕头了砰砰砰……
-然后刚看完嘛，心情有点小复杂，一方面感慨一卷又TM这样过去了然后在傻吊网友群日常diss渡航，但另一...</p>
+    <p class="post-card-excerpt" itemprop="description">“<span>渡航</span>，我和<span>我的</span>猫<span>还有</span>你妈<span>都很</span><span>想你</span>，骗<span>你的</span>啦，<span>其实</span>我<span>没有</span>猫……”</p>
   </div>
 </article>
 </div>
   
   
 
+
+  
+    <nav class="period-links" aria-label="按时间浏览">
+      <a href="/archives/2019/01/">← 2019 年 1 月</a>
+      <a class="period-year" href="/archives/2019/">全年文章</a>
+      <a class="period-next" href="/archives/2019/03/">2019 年 3 月 →</a>
+    </nav>
+  
 
           </div>
           
@@ -291,7 +311,7 @@ if ('serviceWorker' in navigator) {
         
 <div class="footer-row">
   
-  <span>&copy; 2026 AikeKo</span>
+  <span class="copyright">&copy; 2026 AikeKo</span>
   <nav aria-label="页脚">
     <a href="/resources/">资源</a>
       <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
@@ -352,7 +372,11 @@ if ('serviceWorker' in navigator) {
   
 
 
-<script src="/js/utils.js?v=2026122802"></script><script src="/js/next-boot.js?v=2026122802"></script>
+<script src="/js/utils.js?v=2026122908"></script><script src="/js/next-boot.js?v=2026122908"></script><script src="/js/bookmark.js?v=2026122908"></script>
+<script defer src="/js/reading-audio.js?v=2026122908"></script>
+<script defer src="/js/title-menu.js?v=2026122908"></script>
+<script defer src="/js/page-features.js?v=2026122908"></script>
+  <script defer src="/js/reading-navigation.js?v=2026122908"></script>
 
 
 
@@ -361,7 +385,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  <script src="/js/local-search.js?v=2026122802"></script>
+  <script src="/js/local-search.js?v=2026122908"></script>
 
 
 

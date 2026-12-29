@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <link rel="preload" href="/fonts/book.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sign-common.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11151d">
 <meta name="generator" content="Hexo 5.4.0">
@@ -20,7 +20,8 @@
 <meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026122802">
+<link rel="stylesheet" href="/css/main.css?v=2026122908">
+  <link rel="preload" href="/fonts/book-common.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/book-362444f0e47e8252.woff2" as="font" type="font/woff2" crossorigin><style id="page-font">@font-face{font-family:"Aike Book";src:url("/fonts/book-362444f0e47e8252.woff2") format("woff2");font-display:optional;unicode-range:U+4e27,U+4e5e,U+4f2a,U+4f69,U+4f83,U+4f8d,U+4fa3,U+5077,U+50bb,U+515a,U+5175,U+517b,U+519b,U+51a0,U+5200,U+5211,U+5254,U+52bf,U+52e4,U+535a,U+539a,U+53f3,U+53f6,U+5410,U+5413,U+541b,U+54a6,U+54b1,U+54c6,U+54c8,U+54ce,U+54e5,U+552e,U+5565,U+5566,U+5582,U+5751,U+57ab,U+57c3,U+5949,U+5962,U+5988,U+59b9,U+5a13,U+5a18,U+5b63,U+5b85,U+5b95,U+5bf8,U+5c18,U+5c3f,U+5c4a,U+5c4c,U+5c4e,U+5c4f,U+5ce1,U+5cf0,U+5dc5,U+5e37,U+5e61,U+5e86,U+5e8a,U+5e93,U+5f2f,U+5f92,U+6028,U+6068,U+606d,U+60cb,U+60e6,U+60e8,U+60ed,U+6123,U+612b,U+6170,U+6177,U+61d2,U+61e6,U+6251,U+626b,U+62d0,U+62d6,U+62ed,U+6380,U+6398,U+63a9,U+6401,U+6491,U+64ad,U+6500,U+6512,U+655e,U+659c,U+65a4,U+6602,U+6691,U+68af,U+697c,U+6a2a,U+6b79,U+6c11,U+6cae,U+6d66,U+6daf,U+6e83,U+6ee8,U+6f02,U+6f9c,U+70ae,U+70c1,U+7239,U+732b,U+733f,U+73e0,U+751c,U+7530,U+753a,U+76b1,U+76c8,U+76d8,U+76ef,U+7709,U+79cb,U+7a3f,U+7b5b,U+7b7e,U+7bad,U+7cd5,U+7ea0,U+7ebd,U+7ec4,U+7f12,U+7fbd,U+80ba,U+817e,U+822a,U+8230,U+8336,U+83b9,U+85c9,U+86cb,U+86ee,U+871c,U+8857,U+8861,U+8a89,U+8a93,U+8bb6,U+8be0,U+8be6,U+8be9,U+8c1c,U+8c28,U+8c37,U+8d3a,U+8d5b,U+8d62,U+8d76,U+8d81,U+8dea,U+8f88,U+8f89,U+8fa3,U+906e,U+916c,U+9505,U+9524,U+95f2,U+9616,U+9644,U+96bc,U+9709,U+9738,U+97f5,U+9887,U+996d,U+9a84,U+9cd6,U+9e3d,U+9f99;}</style>
 
 
 
@@ -106,15 +107,15 @@ if ('serviceWorker' in navigator) {
 
 
 
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : false,
-    isPost : true,
-    lang   : 'zh-CN'
-  };
+<script id="page-configurations" type="application/json">
+  {
+    "sidebar": "",
+    "isHome": false,
+    "isPost": true,
+    "lang": "zh-CN"
+  }
 </script>
+<script>CONFIG.page = JSON.parse(document.getElementById('page-configurations').textContent);</script>
 
 
   <title>坦率的、沉默的...|关于《春物14》，或者更多 | Aike · Echo</title>
@@ -146,9 +147,15 @@ if ('serviceWorker' in navigator) {
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
   <a href="/" class="brand" rel="start" aria-label="Aike · Echo">
-      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt="">
+      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt=""
+           srcset="/images/branding/aike-echo-logo-32.png 32w, /images/branding/aike-echo-logo-180.png 180w" sizes="(max-width: 768px) 32px, 38px">
     <span class="site-title">Aike · Echo</span>
   </a>
+  <button type="button" class="music-toggle" hidden aria-pressed="false" aria-label="播放背景音乐" aria-describedby="music-status">
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="music-label">音乐</span>
+  </button>
+  <span id="music-status" role="status"></span>
     <div class="site-nav-right">
       <button type="button" class="toggle popup-trigger" aria-haspopup="dialog" aria-label="搜索">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -245,30 +252,36 @@ if ('serviceWorker' in navigator) {
       <meta itemprop="name" content="Aike · Echo">
     </span>
     <header class="post-banner with-portrait">
-      <h1 class="post-banner-title" itemprop="headline"><span class="headline-main">坦率的、沉默的...</span><span class="headline-note">关于《春物14》，或者更多</span>
+      <h1 class="post-banner-title" itemprop="headline"><span class="headline-main">坦率的、沉默的...</span><span class="headline-note">关于<span class="headline-term">《春物14》</span>，或者更多</span>
 </h1>
       <div class="dateline"><span>AikeKo</span>
   <time datetime="2020-02-10T00:00:00+08:00" itemprop="datePublished">2020.02.10</time>
-    <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a><span>7.3k 字</span>
-  <span>24 分钟阅读</span>
+    <span class="post-category"><a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a></span>
+    <span class="reading-estimate">7.3k 字 <span>24 分钟阅读</span></span>
     <span id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次浏览</span>
 </div>
 
-        
-        <img class="article-cover" itemprop="image" src="/images/covers/7af8879b114b55a204156dae13c61e99.webp" alt="" fetchpriority="high">
+        <a class="cover-link" data-zoom href="/images/covers/76dc39f4f0912ca00158a6a15ac48065.webp" aria-label="放大查看文章封面">
+        <img class="article-cover" itemprop="image" src="/images/covers/7af8879b114b55a204156dae13c61e99.webp"
+             srcset="/images/covers/2e5abeaea659b69874a7e958e189242a.webp 176w, /images/covers/80c35a91607c05400d9028a4c60125a4.webp 320w, /images/covers/7af8879b114b55a204156dae13c61e99.webp 640w, /images/covers/76dc39f4f0912ca00158a6a15ac48065.webp 1120w"
+             sizes="(max-width: 768px) clamp(120px, 18svh, 172px), 220px"
+             width="640" height="914"
+             
+             alt="" fetchpriority="high">
+        </a>
     </header>
 
     <div class="post-body" itemprop="articleBody">
 
       
 
-      <section class="long-text-chunk" data-chunk-index="0" aria-label="阅读分段 1"><p><em><strong>《我想开了，我甚至提前原谅了渡航》</strong></em><em>——如果现在坐在电脑前码字的是我，在巨大的轮回感与压迫感面前，我想我早就尿漫GAGAGA文库了，我会哭着说把前十三卷稿费给我就好了，我会回家对着妹子摇尾乞怜，我要回家然后征战舰娘不告诉别人我曾经是个轻厉三连冠写手。我本人一直以来都是个心理上的懦夫，我不敢去想不敢去面对，不敢去读喂屎的小说。去年到年底我才重新开始读轻小说，我甚至不知道一色彩羽是谁。啊，这一切都像上刑一样痛苦！但我又想，我是否太过于把自己的胜负心与荣誉心寄托于小说的成功与失败了，我总想着让春物来替我去赢替我去风光无限。哎，我不该这样的，我应该更多的去关注自己怎么处理好自己的青春与朋友的关系，要把自己去变得更强。春物14扑街后，我想我也就不再会去关注轻小说圈风风雨雨了吧，不向以往对着轻小说作家风流韵事如数家珍。我不能控制轻小说作家们想的是无上荣誉还是不背锅还是稿费背后的为所欲为还是体面的封笔开推特养老，但我会寄好我的每一个刀片，我要读就自己读。我要写就自己写。我会试着去接受喂屎的小说，因为那是残酷青春的缩影。啊，我想起来了，我应该去好好写一次小说，每次写到第二卷就不停暗示自己是傻逼，我想我应该去写一次真正的小说，现在就动笔……</em></p>
+      <section class="long-text-chunk" data-chunk-index="0" aria-label="阅读分段 1"><p class="passage"><em><strong>《我想开了，我甚至提前原谅了渡航》</strong></em><em>——如果现在坐在电脑前码字的是我，在巨大的轮回感与压迫感面前，我想我早就尿漫GAGAGA文库了，我会哭着说把前十三卷稿费给我就好了，我会回家对着妹子摇尾乞怜，我要回家然后征战舰娘不告诉别人我曾经是个轻厉三连冠写手。我本人一直以来都是个心理上的懦夫，我不敢去想不敢去面对，不敢去读喂屎的小说。去年到年底我才重新开始读轻小说，我甚至不知道一色彩羽是谁。啊，这一切都像上刑一样痛苦！但我又想，我是否太过于把自己的胜负心与荣誉心寄托于小说的成功与失败了，我总想着让春物来替我去赢替我去风光无限。哎，我不该这样的，我应该更多的去关注自己怎么处理好自己的青春与朋友的关系，要把自己去变得更强。春物14扑街后，我想我也就不再会去关注轻小说圈风风雨雨了吧，不向以往对着轻小说作家风流韵事如数家珍。我不能控制轻小说作家们想的是无上荣誉还是不背锅还是稿费背后的为所欲为还是体面的封笔开推特养老，但我会寄好我的每一个刀片，我要读就自己读。我要写就自己写。我会试着去接受喂屎的小说，因为那是残酷青春的缩影。啊，我想起来了，我应该去好好写一次小说，每次写到第二卷就不停暗示自己是傻逼，我想我应该去写一次真正的小说，现在就动笔……</em></p>
 <blockquote>
-<p>By Aikeko<br>写在《春物14》发售的前一天<br>该梗偷自白底NGA(划掉）</p>
+<p><span lang="en">By Aikeko</span><br><span class="quote-line">写在《春物14》发售的前一天</span><br>该梗偷自白底NGA(划掉）</p>
 </blockquote>
 <p>记得去年也是二月份这个时候左右，我写了春物13的简评。当时抱着的心态是4月份就能看到14了，但万万没想到又是整整隔了一年我才有幸能看到最终卷的汉化：确实是光阴似箭，经历了整整一年我似乎又忘记了前面那卷讲的是啥，但还好春物13确实也没讲啥所以丝毫不影响本卷的阅读（×）总而言之再次跪着感谢能够让我在中文正版发售前提前我看到本书的汉化人员，真的非常、非常感谢！</p>
 <p>其实读完这最后一卷之后心中还是有些感慨的，趁我还没将我内心的那些想法淡忘之前，将我关于本卷还有本系列的一些想说的话记录下来吧，于是乎就没啥逻辑地在这写点东西，大家看了其中有些暴言也就笑一笑就好了（这就是春学家吗？真是有狗好笑的呢.jpg）</p>
-<p><strong>注意：本文含有《我的青春恋爱物语果然有问题》第十四卷以及系列作品的剧透，请谨慎观看。</strong></p>
+<p><strong class="spoiler-note">注意：本文含有《我的青春恋爱物语果然有问题》第十四卷以及系列作品的剧透，请谨慎观看。</strong></p>
 </section><section class="long-text-chunk" data-chunk-index="1" aria-label="阅读分段 2"><h2 id="·真物与党争"><a href="#·真物与党争" class="headerlink" title="·真物与党争"></a>·真物与党争</h2><p>现在的春物已然不如当初那般耀眼——虽然我自诩为“春学家”，但还是不得不承认这个收尾其实是没达到许多之前将其奉为“神作”的粉丝的期望的，至少我个人从某个时间段就一直执着地确信第六卷是春物的巅峰，所以看完了最终卷也没怎么被渡航打脸。我在去年讲第十三卷的时候就提出了“剩下的坑实在是太多了”这个问题，就算嘴上说着“渡航怎么写最终卷管我pis”这种大言不惭的话，实际上心底还是有默默担心它到底会怎么发挥，然后慷慨激昂地玩了本文开头的那个梗（所以这真的是“有点”、“默默”？nsnmn）</p>
 <p>就算渡航这次用快二十万字来构建春物最终卷，但实际上还是令人沮丧地没解决我早在之前就最为关心的一点：就算大老师和雪之下/由比滨在一起了，他们三人到底该如何相处？好吧，渡航甚至直接把这个问题抛给我们当做结局，并且告诉你还有短篇集哦<del>那些没有填上的坑其实是还有后续哦</del>（语音）你气不气？这点做得确实挺漂亮的，不得不服这波操作属实让我没有半点怨言接受了这个看上去还蛮“开放”的结尾而在这像条狗一样等后续故事，真是做得太漂亮了嗷！</p>
 <p>好吧按照惯例diss了渡航这么多，还是该言归正传地评价下本卷了。虽说不是完美的收尾，但这个结局其实已经足够足够好了。在读者苦等最后三卷的几年中，随着时间的推移很多之前铭记在心的情节、细节以及氛围都被渐渐冲淡，对这个故事的感觉越来越模糊之后，春物留给我们正常读者的也只剩下两个显著的符号：<strong>真物</strong>与<strong>党争</strong>。</p>
@@ -280,7 +293,7 @@ if ('serviceWorker' in navigator) {
 </section><section class="long-text-chunk" data-chunk-index="3" aria-label="阅读分段 4"><h2 id="·坦率与沉默"><a href="#·坦率与沉默" class="headerlink" title="·坦率与沉默"></a>·坦率与沉默</h2><p>我偶尔会思考一个问题：如果春物里的人物能表现得稍微坦率点，后半段的故事走向是不是就完全不一样了？在很多时候，无论是比企谷、雪乃或者由比滨中的任何一人，能在某个时间节点能用“最清楚”的语言表达出自己内心“最真实”、“最首要”的诉求，也许这个故事都不会拖到第十四卷——当然，结局大概率是火速走向BE，所以大家还是继续打哈哈争做峡谷第一谜语人为好。但也因为比企谷最后的行动与坦率，才能彻底完成了对雪之下的拯救，如果只是一味地选择沉默，结局也大概率自然而然地滑入团子结局。</p>
 <p>当将雪之下和由比滨这两个角色放在一起对比，后者给人的印象肯定是更加坦率的一方，而前者在大多数时候则选择沉默以待（不止是本作，其他所有类似二元对立的偏党争作品都有这个倾向），这里的沉默与坦率当然并非字面意义上是否“无言”的差别，打个比方就是全春物最沉默的男人叶山隼人（×）。但实际上呢？由比滨的坦率其实是特别不彻底的，她并非一直打直球的笨蛋，因为那种一直以来的读空气的习惯让她会在很多时候“假装”很坦率地回避了自身的言语，在最为重要的时候选择了谎言，选择了沉默。尤其是在后期的几卷中，和比企谷的各种不经意间的闲聊中，显得极端地克制。在十二卷的结尾，这个致命性的问题被无限放大了：</p>
 <blockquote>
-<p>「……是吗。不过有你在的话，感觉一定会有办法。」<br>她用力点了点头，给予我肯定。晶莹剔透的水珠，随著她的动作滑落。我瞬间屏住气息。她大概因为我惊讶到当场愣住，也注意到自己眼角的水珠，赶紧用手指拭去。<br>「咦？啊，一放下心，眼泪就流出来了。吓我一跳……」</p>
+<p><span class="quote-line">「……是吗。不过有你在的话，感觉一定会有办法。」</span><br>她用力点了点头，给予我肯定。晶莹剔透的水珠，随著她的动作滑落。我瞬间屏住气息。她大概因为我惊讶到当场愣住，也注意到自己眼角的水珠，赶紧用手指拭去。<br><span class="quote-line">「咦？啊，一放下心，眼泪就流出来了。吓我一跳……」</span></p>
 </blockquote>
 <p>紧接着最后结尾一段则是由比滨第一视角的心理描写，将她此刻的话语轻而易举地推翻了。明明是最为真挚的泪水，却被赋予了撕心裂肺般谎言般的含义，连稍微解释的机会都被错过，只留下内心底无声的控诉。所以说有些时候我真的很想冲到渡航脸上给他几个耳光，如果团子在当时能坦诚地解释自己泪水的含义的话，事情或许真的会不太一样，可惜渡航并不让她说话，我们也只能无言地面对这般冷峻的沉默：但比企谷好歹也是大老师，即便不需要由比滨任何话语的解释想必他也能和我们一样轻易读出由比滨虚伪的话语中所隐含的沉默，这也是他作为男主的某种原罪，因为他虽然一直放不下心两人，虽然一直很被动，但他明白不能在这种时候舍弃其中任何一人，如果有诉求被推到他的脸上他当然会不顾一切地去解决，但此刻他也只能以沉默顺应着延宕的无言，故事得以在现实中长时间的悬置。</p>
 <p>可对于雪之下的沉默，意味却完全不同。很多时候她虽然没有说些什么，但她一直“美丽、诚实、不欺骗”，她微微的皱眉，眼神的变化，以及那么些细小的遮掩动作，无时无刻不再诉说着那个孤高而真实的自我：明明应该是沉默最多的人，却意外地成为了最坦率的家伙，这种决定性的自由转变印刻在春物整整一年的时间线中。在最终卷里比企谷向雪之下告白前，两人经历了一段漫长的、漫长的沉默，这段场景确实有那么些第五卷两人最后上楼梯时的味道，相互配合的步调与把控好的距离，一瞬间尴尬的视线交错，夕阳倾斜的阳光静静地落在两人的身旁……但重要的是，得力于之前无限悬置的时间，这时候的沉默比任何坦率都显得更有力量。</p>
@@ -363,81 +376,6 @@ if ('serviceWorker' in navigator) {
              data-giscus-theme="transparent_dark"
              data-giscus-language="zh-CN"
              data-giscus-loading="lazy"></div>
-        <script>
-          (() => {
-            const host = document.querySelector('.giscus-comments-body');
-            const mount = host && host.querySelector('.giscus');
-            if (!host || !mount) return;
-
-            const loadGiscus = () => {
-              if (mount.dataset.giscusLoaded === 'true') return;
-              mount.dataset.giscusLoaded = 'true';
-
-              const script = document.createElement('script');
-              script.src = 'https://giscus.app/client.js';
-              script.async = true;
-              script.crossOrigin = 'anonymous';
-              script.dataset.repo = mount.dataset.giscusRepo;
-              script.dataset.repoId = mount.dataset.giscusRepoId;
-              script.dataset.category = mount.dataset.giscusCategory;
-              script.dataset.categoryId = mount.dataset.giscusCategoryId;
-              script.dataset.mapping = mount.dataset.giscusMapping;
-              script.dataset.strict = mount.dataset.giscusStrict;
-              script.dataset.reactionsEnabled = mount.dataset.giscusReactions;
-              script.dataset.emitMetadata = '0';
-              script.dataset.inputPosition = mount.dataset.giscusInputPosition;
-              script.dataset.theme = mount.dataset.giscusTheme;
-              script.dataset.lang = mount.dataset.giscusLanguage;
-              script.dataset.loading = mount.dataset.giscusLoading;
-
-              const loading = host.querySelector('.giscus-comments-loading');
-              let notice;
-              const observer = new MutationObserver(() => {
-                const frame = mount.querySelector('.giscus-frame');
-                if (!frame) return;
-                observer.disconnect();
-                frame.addEventListener('load', () => {
-                  clearTimeout(timeout);
-                  if (notice) notice.remove();
-                  host.classList.add('is-giscus-ready');
-                }, { once: true });
-              });
-              observer.observe(mount, { childList: true });
-
-              // A blocked client script never creates an iframe. Keep the
-              // direct Discussions link usable even when the request stalls.
-              const unavailable = () => {
-                clearTimeout(timeout);
-                if (notice || host.classList.contains('is-giscus-ready')) return;
-                loading.remove();
-                notice = document.createElement('p');
-                notice.setAttribute('role', 'status');
-                notice.textContent = '评论加载较慢，可在 GitHub 中查看。';
-                host.insertBefore(notice, mount);
-              };
-              const timeout = setTimeout(unavailable, 12000);
-              script.addEventListener('error', () => {
-                observer.disconnect();
-                unavailable();
-              }, { once: true });
-
-              mount.appendChild(script);
-            };
-
-            if (mount.dataset.giscusLoading === 'eager') {
-              loadGiscus();
-            } else if ('IntersectionObserver' in window) {
-              const observer = new IntersectionObserver(entries => {
-                if (!entries.some(entry => entry.isIntersecting)) return;
-                observer.disconnect();
-                loadGiscus();
-              }, { rootMargin: '600px 0px' });
-              observer.observe(host);
-            } else {
-              window.addEventListener('load', loadGiscus, { once: true });
-            }
-          })();
-        </script>
         <a class="giscus-github-link" href="https://github.com/aikkeko/aike-echo-comments/discussions" target="_blank" rel="noopener noreferrer">
           在 GitHub 中打开讨论 <i class="fa fa-arrow-right" aria-hidden="true"></i>
         </a>
@@ -474,7 +412,9 @@ if ('serviceWorker' in navigator) {
         <div class="sidebar-inner">
           <details class="post-toc-wrap">
             <summary>目录</summary>
-            <nav class="post-toc" aria-label="章节"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7%E7%9C%9F%E7%89%A9%E4%B8%8E%E5%85%9A%E4%BA%89"><span class="nav-text">·真物与党争</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7%E5%9D%A6%E7%8E%87%E4%B8%8E%E6%B2%89%E9%BB%98"><span class="nav-text">·坦率与沉默</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7%E9%81%93%E5%88%AB%E7%9A%84%E6%96%B9%E6%B3%95%EF%BC%8C%E6%88%91%E4%B8%8D%E6%84%BF%E7%9F%A5%E6%99%93"><span class="nav-text">·道别的方法，我不愿知晓</span></a></li></ol></nav>
+            <nav class="post-toc" aria-label="章节">
+              <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7%E7%9C%9F%E7%89%A9%E4%B8%8E%E5%85%9A%E4%BA%89"><span class="nav-text">·真物与党争</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7%E5%9D%A6%E7%8E%87%E4%B8%8E%E6%B2%89%E9%BB%98"><span class="nav-text">·坦率与沉默</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%C2%B7%E9%81%93%E5%88%AB%E7%9A%84%E6%96%B9%E6%B3%95%EF%BC%8C%E6%88%91%E4%B8%8D%E6%84%BF%E7%9F%A5%E6%99%93"><span class="nav-text">·道别的方法，我不愿知晓</span></a></li></ol>
+            </nav>
           </details>
         </div>
       </aside>
@@ -490,7 +430,7 @@ if ('serviceWorker' in navigator) {
         
 <div class="footer-row">
   
-  <span>&copy; 2026 AikeKo</span>
+  <span class="copyright">&copy; 2026 AikeKo</span>
   <nav aria-label="页脚">
     <a href="/resources/">资源</a>
       <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
@@ -551,7 +491,11 @@ if ('serviceWorker' in navigator) {
   
 
 
-<script src="/js/utils.js?v=2026122802"></script><script src="/js/next-boot.js?v=2026122802"></script><script src="/js/bookmark.js?v=2026122802"></script>
+<script src="/js/utils.js?v=2026122908"></script><script src="/js/next-boot.js?v=2026122908"></script><script src="/js/bookmark.js?v=2026122908"></script>
+<script defer src="/js/reading-audio.js?v=2026122908"></script>
+<script defer src="/js/title-menu.js?v=2026122908"></script>
+<script defer src="/js/page-features.js?v=2026122908"></script>
+  <script defer src="/js/reading-navigation.js?v=2026122908"></script>
 
 
 
@@ -560,7 +504,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  <script src="/js/local-search.js?v=2026122802"></script>
+  <script src="/js/local-search.js?v=2026122908"></script>
 
 
 

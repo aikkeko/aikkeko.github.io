@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <link rel="preload" href="/fonts/book.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sign-common.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11151d">
 <meta name="generator" content="Hexo 5.4.0">
@@ -20,7 +20,8 @@
 <meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026122802">
+<link rel="stylesheet" href="/css/main.css?v=2026122908">
+  <link rel="preload" href="/fonts/book-common.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/book-1a3c777021e9afe8.woff2" as="font" type="font/woff2" crossorigin><style id="page-font">@font-face{font-family:"Aike Book";src:url("/fonts/book-1a3c777021e9afe8.woff2") format("woff2");font-display:optional;unicode-range:U+4e01,U+4e27,U+4fc3,U+5018,U+5026,U+5144,U+51ac,U+51ef,U+52fe,U+5357,U+5360,U+5409,U+54d7,U+5598,U+55a7,U+55c5,U+5956,U+59a8,U+5b55,U+5b98,U+5ead,U+5eb7,U+60cb,U+60d1,U+626c,U+6321,U+64b0,U+655e,U+6606,U+6628,U+6770,U+6846,U+68d5,U+68ee,U+6988,U+6dcb,U+6f13,U+70c1,U+75be,U+786b,U+79e9,U+7b1b,U+7bf7,U+7f5a,U+8150,U+82ac,U+82b3,U+838e,U+8428,U+8482,U+8680,U+8695,U+8bf1,U+8c1f,U+906e,U+9178,U+9274,U+9609,U+9644,U+96d5,U+98df,U+9a70,U+9a9a,U+9b3c,U+9c81,U+9ea6;}</style>
 
 
 
@@ -106,15 +107,15 @@ if ('serviceWorker' in navigator) {
 
 
 
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : false,
-    isPost : true,
-    lang   : 'zh-CN'
-  };
+<script id="page-configurations" type="application/json">
+  {
+    "sidebar": "",
+    "isHome": false,
+    "isPost": true,
+    "lang": "zh-CN"
+  }
 </script>
+<script>CONFIG.page = JSON.parse(document.getElementById('page-configurations').textContent);</script>
 
 
   <title>仅有感觉的世界 | 《喧哗与骚动》一个休谟式的解读 | Aike · Echo</title>
@@ -146,9 +147,15 @@ if ('serviceWorker' in navigator) {
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
   <a href="/" class="brand" rel="start" aria-label="Aike · Echo">
-      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt="">
+      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt=""
+           srcset="/images/branding/aike-echo-logo-32.png 32w, /images/branding/aike-echo-logo-180.png 180w" sizes="(max-width: 768px) 32px, 38px">
     <span class="site-title">Aike · Echo</span>
   </a>
+  <button type="button" class="music-toggle" hidden aria-pressed="false" aria-label="播放背景音乐" aria-describedby="music-status">
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="music-label">音乐</span>
+  </button>
+  <span id="music-status" role="status"></span>
     <div class="site-nav-right">
       <button type="button" class="toggle popup-trigger" aria-haspopup="dialog" aria-label="搜索">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -245,17 +252,23 @@ if ('serviceWorker' in navigator) {
       <meta itemprop="name" content="Aike · Echo">
     </span>
     <header class="post-banner">
-      <h1 class="post-banner-title" itemprop="headline"><span class="headline-main">仅有感觉的世界</span><span class="headline-note">《喧哗与骚动》一个休谟式的解读</span>
+      <h1 class="post-banner-title" itemprop="headline"><span class="headline-main">仅有感觉的世界</span><span class="headline-note"><span class="headline-term">《喧哗与骚动》</span>一个休谟式的解读</span>
 </h1>
       <div class="dateline"><span>AikeKo</span>
   <time datetime="2020-06-22T00:00:00+08:00" itemprop="datePublished">2020.06.22</time>
-    <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a><span>2.5k 字</span>
-  <span>8 分钟阅读</span>
+    <span class="post-category"><a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a></span>
+    <span class="reading-estimate">2.5k 字 <span>8 分钟阅读</span></span>
     <span id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次浏览</span>
 </div>
 
-        
-        <img class="article-cover" itemprop="image" src="/images/covers/1610d52bf1175b13011d33fe198dc2d9.webp" alt="" fetchpriority="high">
+        <a class="cover-link" data-zoom href="/images/covers/1610d52bf1175b13011d33fe198dc2d9.webp" aria-label="放大查看文章封面">
+        <img class="article-cover" itemprop="image" src="/images/covers/1610d52bf1175b13011d33fe198dc2d9.webp"
+             srcset="/images/covers/9d8b7fa089fb8e02fa4127cc8829bc86.webp 400w, /images/covers/1610d52bf1175b13011d33fe198dc2d9.webp 629w"
+             sizes="(max-width: 768px) 90vw, 732px"
+             width="629" height="353"
+             
+             alt="" fetchpriority="high">
+        </a>
     </header>
 
     <div class="post-body" itemprop="articleBody">
@@ -274,7 +287,7 @@ if ('serviceWorker' in navigator) {
 <p>【班吉】</p>
 <p>标题来源自麦克白 第五幕第五场</p>
 <p>“明天，明天，再一个明天……”</p>
-<p><img width="476" height="284" srcset="/images/covers/460069e6750ca2f7a939ea3351d63222.webp 1x" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/19/89/1989ce87fe83443d856edc736cecd9a3.png" loading="lazy" decoding="async"></p>
+<p><a data-zoom="" href="/images/covers/460069e6750ca2f7a939ea3351d63222.webp" aria-label="放大查看插图 1"><img width="476" height="284" srcset="/images/covers/460069e6750ca2f7a939ea3351d63222.webp 1x" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/19/89/1989ce87fe83443d856edc736cecd9a3.png" loading="lazy" decoding="async"></a></p>
 <p>人生如同一个白痴所讲的故事，充满着喧哗与骚动，却没有任何意义。</p>
 <p><strong>“……一个人是他的不幸的总和。有一天你会觉得不幸是会厌倦的，然而时间是你的不幸……”（太强力的休谟世界）</strong></p>
 <p>“他的高潮的经验的总和”，“他的不幸的总和”，“发生在你身上的切的总和。”</p>
@@ -285,7 +298,7 @@ if ('serviceWorker' in navigator) {
 <p>小说里没有任何来自未来的东西。在普鲁斯特那里，复得的时间是一种解救，而福克纳的时间的性质正与之相反，过去的时间像鬼影。像梦魔缠住了每个人，它像硫酸一样腐蚀着人，把人同自己割裂开来，使他找不到自己的人的属性。</p>
 <p>在杰森的视角，乃至其他人的视角，几乎所有的话都都是“我说”，除此之外没有其他的“自我”，最多也只是“我（现在）感觉很奇怪”，而没有任何关于未来的想象（我明天可能会死），印象的内部决定论构成了人的一切。</p>
 <p>快乐和痛苦，幸福和不幸成为了构成人本质的一切→一种奖罚分明的社会制度</p>
-<p><img width="824" height="315" srcset="/images/covers/33807f0da05b13b672831fa2d9482ce5.webp 1x" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/ea/d1/ead1cce1b368862d3d3b07403bf34f58.png" loading="lazy" decoding="async"><img width="866" height="122" srcset="/images/covers/820720b76dd7ca940d506667f25a48f2.webp 1x" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/2f/ba/2fba147160c49101260bdd87a17b0ecf.png" loading="lazy" decoding="async"><img width="900" height="231" srcset="/images/covers/e55d6a7fe6ffa0038128e9a0c6520186.webp 1x" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/33/2c/332c96d7cc545dbac4aa899fb341193b.png" loading="lazy" decoding="async"></p>
+<p><a data-zoom="" href="/images/covers/33807f0da05b13b672831fa2d9482ce5.webp" aria-label="放大查看插图 2"><img width="824" height="315" srcset="/images/covers/5865996aca007fcc9f31db4087712522.webp 416w, /images/covers/33807f0da05b13b672831fa2d9482ce5.webp 824w" sizes="(max-width: 768px) 90vw, 732px" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/ea/d1/ead1cce1b368862d3d3b07403bf34f58.png" loading="lazy" decoding="async"></a><a data-zoom="" href="/images/covers/820720b76dd7ca940d506667f25a48f2.webp" aria-label="放大查看插图 3"><img width="866" height="122" srcset="/images/covers/22a28f515c03f24d0c2fce66c31bbe20.webp 416w, /images/covers/820720b76dd7ca940d506667f25a48f2.webp 866w" sizes="(max-width: 768px) 90vw, 732px" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/2f/ba/2fba147160c49101260bdd87a17b0ecf.png" loading="lazy" decoding="async"></a><a data-zoom="" href="/images/covers/e55d6a7fe6ffa0038128e9a0c6520186.webp" aria-label="放大查看插图 4"><img width="900" height="231" srcset="/images/covers/45dad9d242bbf34ce2501a4762fb3bef.webp 416w, /images/covers/e55d6a7fe6ffa0038128e9a0c6520186.webp 900w" sizes="(max-width: 768px) 90vw, 732px" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/33/2c/332c96d7cc545dbac4aa899fb341193b.png" loading="lazy" decoding="async"></a></p>
 <p>感觉不再重要，所以世界才变得荒谬。</p>
 <p>世界没有了形式因。（一个雕像的形式因就是雕塑家所想象的关于这座雕像的一般计划或概念）</p>
 
@@ -343,81 +356,6 @@ if ('serviceWorker' in navigator) {
              data-giscus-theme="transparent_dark"
              data-giscus-language="zh-CN"
              data-giscus-loading="lazy"></div>
-        <script>
-          (() => {
-            const host = document.querySelector('.giscus-comments-body');
-            const mount = host && host.querySelector('.giscus');
-            if (!host || !mount) return;
-
-            const loadGiscus = () => {
-              if (mount.dataset.giscusLoaded === 'true') return;
-              mount.dataset.giscusLoaded = 'true';
-
-              const script = document.createElement('script');
-              script.src = 'https://giscus.app/client.js';
-              script.async = true;
-              script.crossOrigin = 'anonymous';
-              script.dataset.repo = mount.dataset.giscusRepo;
-              script.dataset.repoId = mount.dataset.giscusRepoId;
-              script.dataset.category = mount.dataset.giscusCategory;
-              script.dataset.categoryId = mount.dataset.giscusCategoryId;
-              script.dataset.mapping = mount.dataset.giscusMapping;
-              script.dataset.strict = mount.dataset.giscusStrict;
-              script.dataset.reactionsEnabled = mount.dataset.giscusReactions;
-              script.dataset.emitMetadata = '0';
-              script.dataset.inputPosition = mount.dataset.giscusInputPosition;
-              script.dataset.theme = mount.dataset.giscusTheme;
-              script.dataset.lang = mount.dataset.giscusLanguage;
-              script.dataset.loading = mount.dataset.giscusLoading;
-
-              const loading = host.querySelector('.giscus-comments-loading');
-              let notice;
-              const observer = new MutationObserver(() => {
-                const frame = mount.querySelector('.giscus-frame');
-                if (!frame) return;
-                observer.disconnect();
-                frame.addEventListener('load', () => {
-                  clearTimeout(timeout);
-                  if (notice) notice.remove();
-                  host.classList.add('is-giscus-ready');
-                }, { once: true });
-              });
-              observer.observe(mount, { childList: true });
-
-              // A blocked client script never creates an iframe. Keep the
-              // direct Discussions link usable even when the request stalls.
-              const unavailable = () => {
-                clearTimeout(timeout);
-                if (notice || host.classList.contains('is-giscus-ready')) return;
-                loading.remove();
-                notice = document.createElement('p');
-                notice.setAttribute('role', 'status');
-                notice.textContent = '评论加载较慢，可在 GitHub 中查看。';
-                host.insertBefore(notice, mount);
-              };
-              const timeout = setTimeout(unavailable, 12000);
-              script.addEventListener('error', () => {
-                observer.disconnect();
-                unavailable();
-              }, { once: true });
-
-              mount.appendChild(script);
-            };
-
-            if (mount.dataset.giscusLoading === 'eager') {
-              loadGiscus();
-            } else if ('IntersectionObserver' in window) {
-              const observer = new IntersectionObserver(entries => {
-                if (!entries.some(entry => entry.isIntersecting)) return;
-                observer.disconnect();
-                loadGiscus();
-              }, { rootMargin: '600px 0px' });
-              observer.observe(host);
-            } else {
-              window.addEventListener('load', loadGiscus, { once: true });
-            }
-          })();
-        </script>
         <a class="giscus-github-link" href="https://github.com/aikkeko/aike-echo-comments/discussions" target="_blank" rel="noopener noreferrer">
           在 GitHub 中打开讨论 <i class="fa fa-arrow-right" aria-hidden="true"></i>
         </a>
@@ -462,7 +400,7 @@ if ('serviceWorker' in navigator) {
         
 <div class="footer-row">
   
-  <span>&copy; 2026 AikeKo</span>
+  <span class="copyright">&copy; 2026 AikeKo</span>
   <nav aria-label="页脚">
     <a href="/resources/">资源</a>
       <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
@@ -523,7 +461,11 @@ if ('serviceWorker' in navigator) {
   
 
 
-<script src="/js/utils.js?v=2026122802"></script><script src="/js/next-boot.js?v=2026122802"></script><script src="/js/bookmark.js?v=2026122802"></script>
+<script src="/js/utils.js?v=2026122908"></script><script src="/js/next-boot.js?v=2026122908"></script><script src="/js/bookmark.js?v=2026122908"></script>
+<script defer src="/js/reading-audio.js?v=2026122908"></script>
+<script defer src="/js/title-menu.js?v=2026122908"></script>
+<script defer src="/js/page-features.js?v=2026122908"></script>
+  <script defer src="/js/reading-navigation.js?v=2026122908"></script>
 
 
 
@@ -532,7 +474,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  <script src="/js/local-search.js?v=2026122802"></script>
+  <script src="/js/local-search.js?v=2026122908"></script>
 
 
 

@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+<link rel="preload" href="/fonts/sign-common.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/deck-common.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11151d">
 <meta name="generator" content="Hexo 5.4.0">
@@ -19,7 +21,7 @@
 <meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026122802">
+<link rel="stylesheet" href="/css/main.css?v=2026122908">
 
 
 
@@ -100,15 +102,15 @@ if ('serviceWorker' in navigator) {
 
 
 
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : false,
-    isPost : false,
-    lang   : 'zh-CN'
-  };
+<script id="page-configurations" type="application/json">
+  {
+    "sidebar": "",
+    "isHome": false,
+    "isPost": false,
+    "lang": "zh-CN"
+  }
 </script>
+<script>CONFIG.page = JSON.parse(document.getElementById('page-configurations').textContent);</script>
 
 
   <title>#CARNIVAL | Aike · Echo</title>
@@ -140,9 +142,15 @@ if ('serviceWorker' in navigator) {
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
   <a href="/" class="brand" rel="start" aria-label="Aike · Echo">
-      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt="">
+      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt=""
+           srcset="/images/branding/aike-echo-logo-32.png 32w, /images/branding/aike-echo-logo-180.png 180w" sizes="(max-width: 768px) 32px, 38px">
     <span class="site-title">Aike · Echo</span>
   </a>
+  <button type="button" class="music-toggle" hidden aria-pressed="false" aria-label="播放背景音乐" aria-describedby="music-status">
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="music-label">音乐</span>
+  </button>
+  <span id="music-status" role="status"></span>
     <div class="site-nav-right">
       <button type="button" class="toggle popup-trigger" aria-haspopup="dialog" aria-label="搜索">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -224,34 +232,39 @@ if ('serviceWorker' in navigator) {
             
   <header class="archive-hero page-identity-hero">
     <h1>#CARNIVAL</h1>
-    <a href="/tags/">全部标签</a>
+    <div class="index-tools">
+      
+      <a href="/tags/">全部标签</a>
+    </div>
   </header>
-  
+    
     <div class="single-result">
 <article class="post-card" itemscope itemtype="https://schema.org/Article">
     <a class="post-card-image" href="/2019-01-29-%E6%B2%A1%E6%9C%89%E6%83%A9%E7%BD%9A%EF%BC%8C%E4%B8%96%E7%95%8C%E4%B9%9F%E6%B2%A1%E6%9C%89%E8%A2%AB%E7%88%B1.html" tabindex="-1" aria-hidden="true">
-      <img class="post-card-cover" src="/images/covers/76d5c0dc9b13edefe83b018c7995a9b0.webp" alt="" itemprop="image" loading="eager" decoding="async">
+      <img class="post-card-cover" 
+           src="/images/covers/76d5c0dc9b13edefe83b018c7995a9b0.webp"
+           srcset="/images/covers/ab16d349afaa38a19436d5623f850147.webp 400w, /images/covers/76d5c0dc9b13edefe83b018c7995a9b0.webp 793w"
+           sizes="(max-width: 679px) 90vw, (max-width: 991px) 45vw, 360px"
+           alt="" itemprop="image" loading="eager" decoding="async">
     </a>
   <div class="post-card-content">
     <div class="dateline">
   <time datetime="2019-01-29T00:00:00+08:00" itemprop="datePublished">2019.01.29</time>
-    <a href="/categories/%E6%B8%B8%E6%88%8F/">游戏</a>
-  <span>40 分钟阅读</span>
+    <span class="post-category"><a href="/categories/%E6%B8%B8%E6%88%8F/">游戏</a></span>
+    <span>40 分钟阅读</span>
 </div>
 
     <h2 class="post-card-title" itemprop="headline">
       <a href="/2019-01-29-%E6%B2%A1%E6%9C%89%E6%83%A9%E7%BD%9A%EF%BC%8C%E4%B8%96%E7%95%8C%E4%B9%9F%E6%B2%A1%E6%9C%89%E8%A2%AB%E7%88%B1.html" itemprop="url" aria-label="没有惩罚，世界也没有被爱 |《CARNIVAL》游戏/后传小说杂谈"><span class="headline-main">没有惩罚，世界也没有被爱</span><span class="headline-note">《CARNIVAL》游戏/后传小说杂谈</span>
 </a>
     </h2>
-    <p class="post-card-excerpt" itemprop="description">“世界这东西可能残酷且令人恐惧，却又是那样地美丽。想一想，这些东西在我最初便应该知道的。”——《CARNIVAL》后传小说，序章
-
-序言…无论从何种意义上来讲，我非常喜欢作为黄油写手的濑户口廉也，还有作为小说作者的唐边叶介——当然，他们是同一个人这也不是什么秘密了，所以本文之后为了统一就亲切地称呼他为“烂户口”这个极具我国特色的称谓吧233（？）
-关于烂户口本人的介绍也有很多，在此我也不多赘述了。想来写这篇文的契机大概是在知乎上久违地看...</p>
+    <p class="post-card-excerpt" itemprop="description">“<span>世界</span>这<span>东西</span><span>可能</span><span>残酷</span>且<span>令人</span><span>恐惧</span>，却<span>又是</span><span>那样</span>地<span>美丽</span>。想<span>一想</span>，<span>这些</span><span>东西</span>在我<span>最初</span>便<span>应该</span><span>知道</span>的。”</p>
   </div>
 </article>
 </div>
   
   
+
 
 
           </div>
@@ -290,7 +303,7 @@ if ('serviceWorker' in navigator) {
         
 <div class="footer-row">
   
-  <span>&copy; 2026 AikeKo</span>
+  <span class="copyright">&copy; 2026 AikeKo</span>
   <nav aria-label="页脚">
     <a href="/resources/">资源</a>
       <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
@@ -351,7 +364,11 @@ if ('serviceWorker' in navigator) {
   
 
 
-<script src="/js/utils.js?v=2026122802"></script><script src="/js/next-boot.js?v=2026122802"></script>
+<script src="/js/utils.js?v=2026122908"></script><script src="/js/next-boot.js?v=2026122908"></script><script src="/js/bookmark.js?v=2026122908"></script>
+<script defer src="/js/reading-audio.js?v=2026122908"></script>
+<script defer src="/js/title-menu.js?v=2026122908"></script>
+<script defer src="/js/page-features.js?v=2026122908"></script>
+  <script defer src="/js/reading-navigation.js?v=2026122908"></script>
 
 
 
@@ -360,7 +377,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  <script src="/js/local-search.js?v=2026122802"></script>
+  <script src="/js/local-search.js?v=2026122908"></script>
 
 
 

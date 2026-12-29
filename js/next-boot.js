@@ -17,6 +17,7 @@ NexT.boot.registerEvents = function() {
       siteNav.classList.toggle('site-nav-on', open);
     };
     menuButton.addEventListener('click', () => setMenu(!siteNav.classList.contains('site-nav-on')));
+    document.addEventListener('aike:before-navigate', () => setMenu(false));
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || !siteNav.classList.contains('site-nav-on') ||
           document.querySelector('.search-pop-overlay.search-active')) return;
@@ -52,6 +53,7 @@ NexT.boot.refresh = function() {
   NexT.utils.registerSidebarTOC();
   NexT.utils.wrapTableWithBox();
   NexT.utils.registerVideoIframe();
+  NexT.utils.registerBookmark?.();
 };
 
 NexT.boot.motion = function() {

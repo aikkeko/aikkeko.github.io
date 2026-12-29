@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+<link rel="preload" href="/fonts/sign-common.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/deck-common.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11151d">
 <meta name="generator" content="Hexo 5.4.0">
@@ -19,7 +21,7 @@
 <meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026122802">
+<link rel="stylesheet" href="/css/main.css?v=2026122908">
 
 
 
@@ -100,15 +102,15 @@ if ('serviceWorker' in navigator) {
 
 
 
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : false,
-    isPost : false,
-    lang   : 'zh-CN'
-  };
+<script id="page-configurations" type="application/json">
+  {
+    "sidebar": "",
+    "isHome": false,
+    "isPost": false,
+    "lang": "zh-CN"
+  }
 </script>
+<script>CONFIG.page = JSON.parse(document.getElementById('page-configurations').textContent);</script>
 
 
   <title>#Cross Game | Aike · Echo</title>
@@ -140,9 +142,15 @@ if ('serviceWorker' in navigator) {
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
   <a href="/" class="brand" rel="start" aria-label="Aike · Echo">
-      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt="">
+      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt=""
+           srcset="/images/branding/aike-echo-logo-32.png 32w, /images/branding/aike-echo-logo-180.png 180w" sizes="(max-width: 768px) 32px, 38px">
     <span class="site-title">Aike · Echo</span>
   </a>
+  <button type="button" class="music-toggle" hidden aria-pressed="false" aria-label="播放背景音乐" aria-describedby="music-status">
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="music-label">音乐</span>
+  </button>
+  <span id="music-status" role="status"></span>
     <div class="site-nav-right">
       <button type="button" class="toggle popup-trigger" aria-haspopup="dialog" aria-label="搜索">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -224,33 +232,39 @@ if ('serviceWorker' in navigator) {
             
   <header class="archive-hero page-identity-hero">
     <h1>#Cross Game</h1>
-    <a href="/tags/">全部标签</a>
+    <div class="index-tools">
+      
+      <a href="/tags/">全部标签</a>
+    </div>
   </header>
-  
+    
     <div class="single-result">
 <article class="post-card" itemscope itemtype="https://schema.org/Article">
     <a class="post-card-image" href="/2020-04-10-%E9%9D%92%E6%98%A5%E3%80%81%E6%AD%BB%E4%BA%A1%EF%BC%8C%E4%BB%A5%E5%8F%8A%E6%97%B6%E9%97%B4%E7%9A%84%E9%87%8D%E9%87%8F.html" tabindex="-1" aria-hidden="true">
-      <img class="post-card-cover" src="/images/covers/8ffc3fa9bca4f4d921d7248908a93980.webp" alt="" itemprop="image" loading="eager" decoding="async">
+      <img class="post-card-cover" 
+           src="/images/covers/8ffc3fa9bca4f4d921d7248908a93980.webp"
+           srcset="/images/covers/0343819060521f8b09e8feb7379f49a5.webp 400w, /images/covers/6ed522d25014de4544fccc4d3874864c.webp 768w, /images/covers/8ffc3fa9bca4f4d921d7248908a93980.webp 1120w"
+           sizes="(max-width: 679px) 90vw, (max-width: 991px) 45vw, 360px"
+           alt="" itemprop="image" loading="eager" decoding="async">
     </a>
   <div class="post-card-content">
     <div class="dateline">
   <time datetime="2020-04-10T00:00:00+08:00" itemprop="datePublished">2020.04.10</time>
-    <a href="/categories/%E5%8A%A8%E7%94%BB/">动画</a>
-  <span>22 分钟阅读</span>
+    <span class="post-category"><a href="/categories/%E5%8A%A8%E7%94%BB/">动画</a></span>
+    <span>22 分钟阅读</span>
 </div>
 
     <h2 class="post-card-title" itemprop="headline">
-      <a href="/2020-04-10-%E9%9D%92%E6%98%A5%E3%80%81%E6%AD%BB%E4%BA%A1%EF%BC%8C%E4%BB%A5%E5%8F%8A%E6%97%B6%E9%97%B4%E7%9A%84%E9%87%8D%E9%87%8F.html" itemprop="url" aria-label="青春、死亡，以及时间的重量 |《Cross Game》、安达充，还有我的ACG"><span class="headline-main">青春、死亡，以及时间的重量</span><span class="headline-note">《Cross Game》、安达充，还有我的ACG</span>
+      <a href="/2020-04-10-%E9%9D%92%E6%98%A5%E3%80%81%E6%AD%BB%E4%BA%A1%EF%BC%8C%E4%BB%A5%E5%8F%8A%E6%97%B6%E9%97%B4%E7%9A%84%E9%87%8D%E9%87%8F.html" itemprop="url" aria-label="青春、死亡，以及时间的重量 |《Cross Game》、安达充，还有我的ACG"><span class="headline-main">青春、死亡，以及时间的重量</span><span class="headline-note">《Cross Game》、<span class="headline-term">安达充</span>，还有我的ACG</span>
 </a>
     </h2>
-    <p class="post-card-excerpt" itemprop="description">“你喜欢小茜吧？”“是啊。”“和若叶比起来呢？”“和死去的人没办法比较啊。”“那，和我比起来呢？”“我可以…说谎吗？”“可以喔。”
-
-0.就在前几天《Cross Game》的动画放映结束刚好十周年——当然，在经历了对许多人来说并不短暂的漫长时光后，应该也没有人会记得这个日子（倒不如说，这个日子本身好像并不值得纪念）。不过既然我凑巧知晓了这个毫无意义的纪念日，又于最近作为原作党补完了CG的动画，我想或许没有比现在更好的时机，来写一写关于本...</p>
+    <p class="post-card-excerpt" itemprop="description">“你<span>喜欢</span>小茜吧？”“是啊。”“和若叶<span>比起来</span>呢？”“和<span>死去</span>的人没<span>办法</span><span>比较</span>啊。”“那，和我<span>比起来</span>呢？”</p>
   </div>
 </article>
 </div>
   
   
+
 
 
           </div>
@@ -289,7 +303,7 @@ if ('serviceWorker' in navigator) {
         
 <div class="footer-row">
   
-  <span>&copy; 2026 AikeKo</span>
+  <span class="copyright">&copy; 2026 AikeKo</span>
   <nav aria-label="页脚">
     <a href="/resources/">资源</a>
       <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
@@ -350,7 +364,11 @@ if ('serviceWorker' in navigator) {
   
 
 
-<script src="/js/utils.js?v=2026122802"></script><script src="/js/next-boot.js?v=2026122802"></script>
+<script src="/js/utils.js?v=2026122908"></script><script src="/js/next-boot.js?v=2026122908"></script><script src="/js/bookmark.js?v=2026122908"></script>
+<script defer src="/js/reading-audio.js?v=2026122908"></script>
+<script defer src="/js/title-menu.js?v=2026122908"></script>
+<script defer src="/js/page-features.js?v=2026122908"></script>
+  <script defer src="/js/reading-navigation.js?v=2026122908"></script>
 
 
 
@@ -359,7 +377,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  <script src="/js/local-search.js?v=2026122802"></script>
+  <script src="/js/local-search.js?v=2026122908"></script>
 
 
 

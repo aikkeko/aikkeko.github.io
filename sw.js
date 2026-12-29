@@ -1,5 +1,5 @@
 /* Site-owned cache. Third-party comments, players and APIs stay online-only. */
-const CACHE_VERSION = 'blog-v170';
+const CACHE_VERSION = 'blog-v183';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
 const IMAGES_CACHE = `${CACHE_VERSION}-images`;
@@ -83,7 +83,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (IS_LOCAL_PREVIEW || request.method !== 'GET' || url.origin !== self.location.origin ||
       request.headers.has('range') || /^\/(api|content-manager)(\/|$)/.test(url.pathname)) return;
-  if (request.mode === 'navigate') event.respondWith(pageResponse(event));
+  if (request.mode === 'navigate' || request.headers.get('X-Aike-Navigation') === '1') event.respondWith(pageResponse(event));
   else if (/\.(css|js|woff2?|ttf|otf)$/i.test(url.pathname)) event.respondWith(assetResponse(event, STATIC_CACHE));
   else if (/\.(png|jpe?g|gif|svg|webp|avif|ico)$/i.test(url.pathname)) event.respondWith(assetResponse(event, IMAGES_CACHE));
 });

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <link rel="preload" href="/fonts/book.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sign-common.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11151d">
 <meta name="generator" content="Hexo 5.4.0">
@@ -20,7 +20,8 @@
 <meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026122802">
+<link rel="stylesheet" href="/css/main.css?v=2026122908">
+  <link rel="preload" href="/fonts/book-common.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/book-6f43d4ee0c848b50.woff2" as="font" type="font/woff2" crossorigin><style id="page-font">@font-face{font-family:"Aike Book";src:url("/fonts/book-6f43d4ee0c848b50.woff2") format("woff2");font-display:optional;unicode-range:U+4e70,U+4e95,U+4e9f,U+4f0f,U+4f6c,U+4f83,U+4f8d,U+4fa5,U+4fef,U+50bb,U+5141,U+515a,U+517b,U+51a2,U+5203,U+5306,U+539a,U+53f6,U+540a,U+5410,U+5475,U+54af,U+54d1,U+5565,U+5566,U+5582,U+5583,U+55c5,U+561b,U+5751,U+57ab,U+57c3,U+5819,U+589f,U+58a8,U+5949,U+5988,U+5a07,U+5b95,U+5c16,U+5c41,U+5c4e,U+5cf0,U+5ddd,U+5e37,U+5e61,U+5f04,U+60a3,U+60a6,U+60e9,U+6109,U+6177,U+621b,U+6247,U+626f,U+6289,U+634f,U+635f,U+63a9,U+6401,U+64e6,U+6500,U+6548,U+65bd,U+6602,U+6691,U+6749,U+68af,U+6b20,U+6bc5,U+6d69,U+6e17,U+6ee8,U+70ae,U+71ac,U+7237,U+732b,U+73bb,U+7483,U+7597,U+76ca,U+7766,U+7830,U+78d5,U+796d,U+7978,U+79d2,U+7b51,U+7b79,U+7bb1,U+7c97,U+7cd6,U+7ec4,U+7efc,U+7efd,U+7f08,U+7f25,U+7f5a,U+804c,U+817e,U+819c,U+8212,U+822a,U+8273,U+83f2,U+8499,U+88f1,U+8b66,U+8bb3,U+8be8,U+8c1c,U+8c28,U+8c37,U+8d5b,U+8d62,U+8d81,U+8e35,U+8fc4,U+9608,U+9616,U+966a,U+9b3c,U+9e3d,U+9ebb;}</style>
 
 
 
@@ -106,15 +107,15 @@ if ('serviceWorker' in navigator) {
 
 
 
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : false,
-    isPost : true,
-    lang   : 'zh-CN'
-  };
+<script id="page-configurations" type="application/json">
+  {
+    "sidebar": "",
+    "isHome": false,
+    "isPost": true,
+    "lang": "zh-CN"
+  }
 </script>
+<script>CONFIG.page = JSON.parse(document.getElementById('page-configurations').textContent);</script>
 
 
   <title>朝向那最后的舞台—— |《我的青春恋爱物语果然有问题》第十三卷吐槽 | Aike · Echo</title>
@@ -146,9 +147,15 @@ if ('serviceWorker' in navigator) {
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
   <a href="/" class="brand" rel="start" aria-label="Aike · Echo">
-      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt="">
+      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt=""
+           srcset="/images/branding/aike-echo-logo-32.png 32w, /images/branding/aike-echo-logo-180.png 180w" sizes="(max-width: 768px) 32px, 38px">
     <span class="site-title">Aike · Echo</span>
   </a>
+  <button type="button" class="music-toggle" hidden aria-pressed="false" aria-label="播放背景音乐" aria-describedby="music-status">
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="music-label">音乐</span>
+  </button>
+  <span id="music-status" role="status"></span>
     <div class="site-nav-right">
       <button type="button" class="toggle popup-trigger" aria-haspopup="dialog" aria-label="搜索">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -245,17 +252,23 @@ if ('serviceWorker' in navigator) {
       <meta itemprop="name" content="Aike · Echo">
     </span>
     <header class="post-banner">
-      <h1 class="post-banner-title" itemprop="headline"><span class="headline-main">朝向那最后的舞台——</span><span class="headline-note">《我的青春恋爱物语果然有问题》第十三卷吐槽</span>
+      <h1 class="post-banner-title" itemprop="headline"><span class="headline-main">朝向那最后的舞台——</span><span class="headline-note">《我的青春恋爱物语果然有问题》<span class="headline-term">第十三卷吐槽</span></span>
 </h1>
       <div class="dateline"><span>AikeKo</span>
   <time datetime="2019-02-23T00:00:00+08:00" itemprop="datePublished">2019.02.23</time>
-    <a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a><span>5.4k 字</span>
-  <span>18 分钟阅读</span>
+    <span class="post-category"><a href="/categories/%E4%B9%A6%E7%B1%8D/">书籍</a></span>
+    <span class="reading-estimate">5.4k 字 <span>18 分钟阅读</span></span>
     <span id="busuanzi_container_page_pv" style="display:none"><span id="busuanzi_value_page_pv"></span> 次浏览</span>
 </div>
 
-        
-        <img class="article-cover" itemprop="image" src="/images/covers/c2c4c399485983302e7fa6878c4ed880.webp" alt="" fetchpriority="high">
+        <a class="cover-link" data-zoom href="/images/covers/c2c4c399485983302e7fa6878c4ed880.webp" aria-label="放大查看文章封面">
+        <img class="article-cover" itemprop="image" src="/images/covers/c2c4c399485983302e7fa6878c4ed880.webp"
+             srcset="/images/covers/ee59824c5661259f95458a7b6cd53000.webp 448w, /images/covers/15c00f4aa83762e51fecf42cc5be52a0.webp 640w, /images/covers/16965ec0521ca1213bcef8bc7c778908.webp 768w, /images/covers/c2c4c399485983302e7fa6878c4ed880.webp 1120w"
+             sizes="(max-width: 768px) 90vw, 732px"
+             width="1120" height="592"
+             style="width: calc(394px * 1120 / 592)"
+             alt="" fetchpriority="high">
+        </a>
     </header>
 
     <div class="post-body" itemprop="articleBody">
@@ -263,9 +276,9 @@ if ('serviceWorker' in navigator) {
       
 
       <section class="long-text-chunk" data-chunk-index="0" aria-label="阅读分段 1"><blockquote>
-<p>“渡航，我和我的猫还有你妈都很想你，骗你的啦，其实我没有猫……”<br>——Aikeko，2017.12.6</p>
+<p><span class="quote-line">“渡航，我和我的猫还有你妈都很想你，骗你的啦，其实我没有猫……”</span><br><span class="quote-line">——Aikeko，2017.12.6</span></p>
 </blockquote>
-<p><strong>注意：本文含有《我的青春恋爱物语果然有问题》第十三卷以及系列作品的剧透，请谨慎观看。</strong></p>
+<p><strong class="spoiler-note">注意：本文含有《我的青春恋爱物语果然有问题》第十三卷以及系列作品的剧透，请谨慎观看。</strong></p>
 <p>最近趁着新年假期的末尾恶补了一些计划内要看的轻小说，其中就包括最近汉化完的这本《春物13》，先感谢汉化无私的奉献嗷，爷在这给各位大佬磕头了砰砰砰……</p>
 <p>然后刚看完嘛，心情有点小复杂，一方面感慨一卷又TM这样过去了然后在傻吊网友群日常diss渡航，但另一方面又有点遗憾与不舍，毕竟这么长的系列作品马上也要迎来完结（应该是我看过的卷数最多的系列），春物也算是陪我度过几乎整个大学时期的作品，就趁着现在兴致还在稍微聊聊本卷吧。</p>
 <p>系列介绍和作者介绍这个我想大家应该比我了解的更多，所以我就不写了嗷（×）——于是首先利益相关：我是“<strong>春物12- PTSD患者</strong>”——没错，我在这里直言不讳地承认自己并不满意第十二卷。原因有很多，比方说这卷实在是鸽了太久，可能连渡航本人自己都觉得自己打麻将时 间长的令人发指，所以还在第十二卷开头用近乎一章的笔墨弄了个类似前情提要的回忆杀，看的着实令我尴尬……然后就是从第八卷开始之后的通病——对话各种打哑谜。虽然比起中后期那仿佛所有对话都是猜谜游戏的几卷稍微有所缓解，可是感觉里面的人物因为各种复杂的感情交织于一起好好说话：就算表达出内心底的真实心意，也只会造成他人的受伤，唯一能够交流的手段就是这种冷漠的隐喻。以及12卷一整卷的故事……说的好听点是做了充足的铺垫，而难听点就是几乎水了一卷：整本下来其实故事非常简单，大家要开个舞会并展开筹划，而舞会的计划因为有些“露骨”而遭到以雪之下母亲为首的家长们的反对，雪之下想要不依靠比企谷独立解决问题，但当然比企谷出于某种“男人的执着”不会允许这样的事情发生，所以他毅然决然地选择去帮助雪之下——于是乎，由比滨哭了，为这个再理所当然不过的选择而流下了泪水，这卷的故事也到此戛然而止。</p>
@@ -348,81 +361,6 @@ if ('serviceWorker' in navigator) {
              data-giscus-theme="transparent_dark"
              data-giscus-language="zh-CN"
              data-giscus-loading="lazy"></div>
-        <script>
-          (() => {
-            const host = document.querySelector('.giscus-comments-body');
-            const mount = host && host.querySelector('.giscus');
-            if (!host || !mount) return;
-
-            const loadGiscus = () => {
-              if (mount.dataset.giscusLoaded === 'true') return;
-              mount.dataset.giscusLoaded = 'true';
-
-              const script = document.createElement('script');
-              script.src = 'https://giscus.app/client.js';
-              script.async = true;
-              script.crossOrigin = 'anonymous';
-              script.dataset.repo = mount.dataset.giscusRepo;
-              script.dataset.repoId = mount.dataset.giscusRepoId;
-              script.dataset.category = mount.dataset.giscusCategory;
-              script.dataset.categoryId = mount.dataset.giscusCategoryId;
-              script.dataset.mapping = mount.dataset.giscusMapping;
-              script.dataset.strict = mount.dataset.giscusStrict;
-              script.dataset.reactionsEnabled = mount.dataset.giscusReactions;
-              script.dataset.emitMetadata = '0';
-              script.dataset.inputPosition = mount.dataset.giscusInputPosition;
-              script.dataset.theme = mount.dataset.giscusTheme;
-              script.dataset.lang = mount.dataset.giscusLanguage;
-              script.dataset.loading = mount.dataset.giscusLoading;
-
-              const loading = host.querySelector('.giscus-comments-loading');
-              let notice;
-              const observer = new MutationObserver(() => {
-                const frame = mount.querySelector('.giscus-frame');
-                if (!frame) return;
-                observer.disconnect();
-                frame.addEventListener('load', () => {
-                  clearTimeout(timeout);
-                  if (notice) notice.remove();
-                  host.classList.add('is-giscus-ready');
-                }, { once: true });
-              });
-              observer.observe(mount, { childList: true });
-
-              // A blocked client script never creates an iframe. Keep the
-              // direct Discussions link usable even when the request stalls.
-              const unavailable = () => {
-                clearTimeout(timeout);
-                if (notice || host.classList.contains('is-giscus-ready')) return;
-                loading.remove();
-                notice = document.createElement('p');
-                notice.setAttribute('role', 'status');
-                notice.textContent = '评论加载较慢，可在 GitHub 中查看。';
-                host.insertBefore(notice, mount);
-              };
-              const timeout = setTimeout(unavailable, 12000);
-              script.addEventListener('error', () => {
-                observer.disconnect();
-                unavailable();
-              }, { once: true });
-
-              mount.appendChild(script);
-            };
-
-            if (mount.dataset.giscusLoading === 'eager') {
-              loadGiscus();
-            } else if ('IntersectionObserver' in window) {
-              const observer = new IntersectionObserver(entries => {
-                if (!entries.some(entry => entry.isIntersecting)) return;
-                observer.disconnect();
-                loadGiscus();
-              }, { rootMargin: '600px 0px' });
-              observer.observe(host);
-            } else {
-              window.addEventListener('load', loadGiscus, { once: true });
-            }
-          })();
-        </script>
         <a class="giscus-github-link" href="https://github.com/aikkeko/aike-echo-comments/discussions" target="_blank" rel="noopener noreferrer">
           在 GitHub 中打开讨论 <i class="fa fa-arrow-right" aria-hidden="true"></i>
         </a>
@@ -467,7 +405,7 @@ if ('serviceWorker' in navigator) {
         
 <div class="footer-row">
   
-  <span>&copy; 2026 AikeKo</span>
+  <span class="copyright">&copy; 2026 AikeKo</span>
   <nav aria-label="页脚">
     <a href="/resources/">资源</a>
       <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
@@ -528,7 +466,11 @@ if ('serviceWorker' in navigator) {
   
 
 
-<script src="/js/utils.js?v=2026122802"></script><script src="/js/next-boot.js?v=2026122802"></script><script src="/js/bookmark.js?v=2026122802"></script>
+<script src="/js/utils.js?v=2026122908"></script><script src="/js/next-boot.js?v=2026122908"></script><script src="/js/bookmark.js?v=2026122908"></script>
+<script defer src="/js/reading-audio.js?v=2026122908"></script>
+<script defer src="/js/title-menu.js?v=2026122908"></script>
+<script defer src="/js/page-features.js?v=2026122908"></script>
+  <script defer src="/js/reading-navigation.js?v=2026122908"></script>
 
 
 
@@ -537,7 +479,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  <script src="/js/local-search.js?v=2026122802"></script>
+  <script src="/js/local-search.js?v=2026122908"></script>
 
 
 

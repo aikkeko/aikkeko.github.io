@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+<link rel="preload" href="/fonts/sign-common.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11151d">
 <meta name="generator" content="Hexo 5.4.0">
@@ -19,7 +20,7 @@
 <meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026122802">
+<link rel="stylesheet" href="/css/main.css?v=2026122908">
 
 
 
@@ -102,15 +103,15 @@ if ('serviceWorker' in navigator) {
 
 
 
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : false,
-    isPost : false,
-    lang   : 'zh-CN'
-  };
+<script id="page-configurations" type="application/json">
+  {
+    "sidebar": "",
+    "isHome": false,
+    "isPost": false,
+    "lang": "zh-CN"
+  }
 </script>
+<script>CONFIG.page = JSON.parse(document.getElementById('page-configurations').textContent);</script>
 
 
   <title>声像档案 | Aike · Echo
@@ -143,9 +144,15 @@ if ('serviceWorker' in navigator) {
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"><div class="site-brand-container">
   <a href="/" class="brand" rel="start" aria-label="Aike · Echo">
-      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt="">
+      <img class="custom-logo-image" width="38" height="38" src="/images/branding/aike-echo-logo-180.png" alt=""
+           srcset="/images/branding/aike-echo-logo-32.png 32w, /images/branding/aike-echo-logo-180.png 180w" sizes="(max-width: 768px) 32px, 38px">
     <span class="site-title">Aike · Echo</span>
   </a>
+  <button type="button" class="music-toggle" hidden aria-pressed="false" aria-label="播放背景音乐" aria-describedby="music-status">
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="music-label">音乐</span>
+  </button>
+  <span id="music-status" role="status"></span>
     <div class="site-nav-right">
       <button type="button" class="toggle popup-trigger" aria-haspopup="dialog" aria-label="搜索">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -240,35 +247,53 @@ if ('serviceWorker' in navigator) {
         
           <section class="media-archive" data-media-archive>
             
-              <div class="media-toolbar" aria-label="筛选声像档案">
+              <div class="media-toolbar" role="search" aria-label="筛选声像档案">
                 <label class="media-search">
-
                   <span class="media-visually-hidden">搜索声像档案</span>
-                  <input type="search" autocomplete="off" placeholder="搜索标题、平台或标签" data-media-search>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>
+                  </svg>
+                  <input type="search" autocomplete="off" enterkeyhint="search" placeholder="搜标题、平台或标签" data-media-search>
                 </label>
-                <span class="media-result-counter" role="status" aria-live="polite" hidden>找到 <strong data-media-result-count>0</strong> 项</span>
+                <span class="media-result-counter" role="status" aria-atomic="true" hidden>找到 <strong data-media-result-count>0</strong> 期</span>
+                <span class="media-total">共 9 期</span>
               </div>
 
+              
+              
               <div class="media-grid">
                 
+                  
+                  
                   <article class="media-card is-featured has-player" data-media-card>
-                    <div class="media-card-cover has-embed">
+                    <div class="media-card-cover has-embed" style="aspect-ratio: 864 / 486">
                       
                         <div class="media-card-player" data-media-player data-media-embed="https://player.bilibili.com/player.html?isOutside=true&amp;aid=116182271204728&amp;bvid=BV1ykP4zVEno&amp;cid=36501062071&amp;p=1">
                           <button class="media-player-launch" type="button" data-media-play aria-label="播放：【毒评电台】EP.05 堂堂复活！老二次元也能再用 AI 登上新时代的破船吗？">
-                            
-                              <img class="media-cover-image is-loading" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/79/bd/79bd713bb119818664123c476723c024.jpg" alt="" loading="eager" fetchpriority="high" referrerpolicy="no-referrer">
-                            
-                            <span class="media-fallback" aria-hidden="true">EP.05 &nbsp; · &nbsp; 1h 46m</span>
+                      
+                            <span class="media-fallback" aria-hidden="true" data-cover="/images/covers/a3437848de59a293984676ca882bef55.webp" data-candidates="/images/covers/a8f203c1de5f226c3ae8edb71f507429.webp 368w, /images/covers/c1d2fea1db140cf2a59c721d835dabdb.webp 528w, /images/covers/a3437848de59a293984676ca882bef55.webp 864w">
+                              <span class="media-mark-index">EP.05</span>
+                              
+                                <span class="media-mark-title">新时代的破船</span>
+                                <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                                  <path d="M6 53 41 58 84 46 66 68H25ZM23 55 42 20 59 53M42 20 41 58 55 44M7 74H47M52 74H88M31 80H70M56 21A12 12 0 1 1 68 37"/>
+                                </svg>
+                              
+                              <span class="media-mark-time">1h 46m</span>
+                            </span>
+                      
                             <span class="media-player-play" aria-hidden="true"></span>
                           </button>
                           <div class="media-player-frame" data-media-frame hidden></div>
                         </div>
                       
-                      
                     </div>
                     <div class="media-card-content">
-                      <h2 class="media-card-title">【毒评电台】EP.05 堂堂复活！老二次元也能再用 AI 登上新时代的破船吗？</h2>
+                      
+                      
+                      
+                      
+                      <h2 class="media-card-title short-phrases"><span class="media-series">【毒评电台】EP.05 </span>堂堂复活！老二次元也能再用 AI 登上新时代的破船吗？</h2>
                       <p class="media-card-description">不得不感慨，在2023年诺子开启这个电台的时候，谁能想到仅仅就在不到三年后，他就真真又正正地用AI动画登上了新时代的破船了呢？以至于《毒评电台》这个系列也得到了重启，Crychic必须复活！真是可喜可贺、可喜可贺！
 可以说本期节目与《毒评电台》的关系相当于 ep.8 ぼっち・ざ・ろっく相对于《孤独摇滚》，ep.7 大場なな 相对于《少女歌剧》的关系，标题回点题的含金量这块！
 以及在最后谈到openclaw的创始人Peter的故事时，忘记说了一点是，当Peter这种再老派不过的程序员在退休后遇到遇到AI编程这个新的“玩具”，从而重新燃起了热情去创造了openclaw这样颠覆性的项目，也许对于动画行业来说，seedance以及后续演进的AI动画工具，也会成为某个引发奇迹的拐点也说不定呢？至少诺子的《兰斯10》动画，让我想要将大AI动画时代的可能性押注在这种信心之上!</p>
@@ -282,30 +307,45 @@ if ('serviceWorker' in navigator) {
                           <span># AI</span><span># 动画</span>
                         </div>
                       
-                      
-                        <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ykP4zVEno/" data-media-open>打开原页面 ↗</a>
-                      
+                      <div class="media-actions">
+                        
+                          <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ykP4zVEno/" data-media-open>打开原页面 ↗</a>
+                        
+                      </div>
                     </div>
                   </article>
                 
+                  
+                  
                   <article class="media-card has-player" data-media-card>
-                    <div class="media-card-cover has-embed">
+                    <div class="media-card-cover has-embed" style="aspect-ratio: 704 / 396">
                       
                         <div class="media-card-player" data-media-player data-media-embed="https://player.bilibili.com/player.html?isOutside=true&amp;aid=116998365255671&amp;bvid=BV1VQ3z6cEVh&amp;cid=40384530804&amp;p=1">
                           <button class="media-player-launch" type="button" data-media-play aria-label="播放：「蠢材呓事电台」史上最强百合vs现代最强百合">
-                            
-                              <img class="media-cover-image is-loading" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/65/ea/65eac322dbe0604ffd3ca614465215df.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
-                            
-                            <span class="media-fallback" aria-hidden="true">Bilibili &nbsp; · &nbsp; 1h 34m</span>
+                      
+                            <span class="media-fallback" aria-hidden="true" data-cover="/images/covers/ccd5ef0e213e09537c0d86d1fa289583.webp" data-candidates="/images/covers/6b8b5907455e34a5c43d155d654d1c94.webp 368w, /images/covers/231c52b39831227efd4f168f36702c2a.webp 528w, /images/covers/ccd5ef0e213e09537c0d86d1fa289583.webp 704w">
+                              <span class="media-mark-index">2026.07</span>
+                              
+                                <span class="media-mark-title">最强百合</span>
+                                <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                                  <path d="M27 84Q65 52 57 32M66 84Q32 67 34 47M57 32Q39 28 42 12L55 21 64 7 67 23 82 20Q75 38 57 32ZM34 47Q15 47 9 30L26 36 27 20 37 33 47 26Q48 42 34 47ZM48 65Q62 46 84 48 70 65 48 65ZM41 64Q24 53 13 56 25 68 41 64Z"/>
+                                </svg>
+                              
+                              <span class="media-mark-time">1h 34m</span>
+                            </span>
+                      
                             <span class="media-player-play" aria-hidden="true"></span>
                           </button>
                           <div class="media-player-frame" data-media-frame hidden></div>
                         </div>
                       
-                      
                     </div>
                     <div class="media-card-content">
-                      <h2 class="media-card-title">「蠢材呓事电台」史上最强百合vs现代最强百合</h2>
+                      
+                      
+                      
+                      
+                      <h2 class="media-card-title"><span class="media-series">「蠢材呓事电台」</span>史上最强百合vs现代最强百合</h2>
                       <p class="media-card-description">《上伊那牡丹》就是《小马宝莉》新世代“Osake is Magic”的又一有力证明（×）不过确实录制到结尾都已经是转钟深夜了脑袋不是很清醒，已经说不出什么话来了真是抱歉！
 值得一提的是，本期节目从后期剪辑到最终成片，大约有80%的工作都是由AI完成的，包括但不限于音频处理、字幕生成、视频画面制作，甚至还专门做了打轴和人工校验的工具（就是烧光了我好几次codex的重置额度）
 不过也正是在后期制作的过程中，自己就像最喜欢的Rarity一样迎来了真正的灵感时刻：既然剪映的字幕识别能力这么强，那么字节有没有可能把这项能力开放成API呢？于是我跑到火山引擎里一通翻找，结果还真找到了一个既便宜又可靠的接口，比起那些号称对中文支持很好、实际用起来又贵、效果又糟糕的开源模型，不知道高到哪里去了（中国人能飞.jpg）
@@ -320,30 +360,45 @@ if ('serviceWorker' in navigator) {
                           <span># 动画</span><span># 小马宝莉</span><span># 上伊那牡丹</span>
                         </div>
                       
-                      
-                        <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1VQ3z6cEVh/" data-media-open>打开原页面 ↗</a>
-                      
+                      <div class="media-actions">
+                        
+                          <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1VQ3z6cEVh/" data-media-open>打开原页面 ↗</a>
+                        
+                      </div>
                     </div>
                   </article>
                 
+                  
+                  
                   <article class="media-card has-player" data-media-card>
-                    <div class="media-card-cover has-embed">
+                    <div class="media-card-cover has-embed" style="aspect-ratio: 704 / 396">
                       
                         <div class="media-card-player" data-media-player data-media-embed="https://player.bilibili.com/player.html?isOutside=true&amp;aid=116726775683716&amp;bvid=BV1GAEZ6wEt7&amp;cid=39015679411&amp;p=1">
                           <button class="media-player-launch" type="button" data-media-play aria-label="播放：「蠢材呓事电台」所有人终于聚在同一国家聊的《异国日记》">
-                            
-                              <img class="media-cover-image is-loading" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/57/33/5733702d05ca5f96bd7e902a4b35b0c8.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
-                            
-                            <span class="media-fallback" aria-hidden="true">Bilibili &nbsp; · &nbsp; 1h 45m</span>
+                      
+                            <span class="media-fallback" aria-hidden="true" data-cover="/images/covers/307baa9408d2d3ba2fe990474c5255c0.webp" data-candidates="/images/covers/496869302cf70699037557b55c598412.webp 368w, /images/covers/35044fe17ce560e504ef8780c671b302.webp 528w, /images/covers/307baa9408d2d3ba2fe990474c5255c0.webp 704w">
+                              <span class="media-mark-index">2026.06</span>
+                              
+                                <span class="media-mark-title">异国日记</span>
+                                <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                                  <path d="M48 27Q31 14 11 18V68Q34 65 48 78 62 65 85 68V18Q65 14 48 27V78M6 24V74Q27 71 44 81H52Q69 71 90 74V24M60 20V46L65 40 70 43V17M19 32Q29 31 40 36M19 42Q29 41 40 46"/>
+                                </svg>
+                              
+                              <span class="media-mark-time">1h 45m</span>
+                            </span>
+                      
                             <span class="media-player-play" aria-hidden="true"></span>
                           </button>
                           <div class="media-player-frame" data-media-frame hidden></div>
                         </div>
                       
-                      
                     </div>
                     <div class="media-card-content">
-                      <h2 class="media-card-title">「蠢材呓事电台」所有人终于聚在同一国家聊的《异国日记》</h2>
+                      
+                      
+                      
+                      
+                      <h2 class="media-card-title short-phrases"><span class="media-series">「蠢材呓事电台」</span>所有人终于聚在同一国家聊的《异国日记》</h2>
                       <p class="media-card-description">在这期节目中，我们不仅拥有1996年的《异国日记》，更拥有2026年的《悠长假期》，还有《火花》，“异星日记”《星际拓荒》，以及电台隐藏嘉宾《回转企鹅罐》。
 如果要我用一句最间接，最虚幻，最墨迹，最委婉，最拐弯抹角的话来形容《异国日记》，那么它就是我们这个时代青年人的某种「生存战略」——它让人想要唱歌，想要去呐喊，想要去哀悼，想要去开启一场冒险：或许是为了改变世界，又或许仅仅是为了让失落的朋友振作起来……无论如何，我们聚在一起录制了这期节目。</p>
                       <div class="media-card-meta">
@@ -356,30 +411,45 @@ if ('serviceWorker' in navigator) {
                           <span># 动画</span><span># 异国日记</span>
                         </div>
                       
-                      
-                        <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1GAEZ6wEt7/" data-media-open>打开原页面 ↗</a>
-                      
+                      <div class="media-actions">
+                        
+                          <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1GAEZ6wEt7/" data-media-open>打开原页面 ↗</a>
+                        
+                      </div>
                     </div>
                   </article>
                 
+                  
+                  
                   <article class="media-card has-player" data-media-card>
-                    <div class="media-card-cover has-embed">
+                    <div class="media-card-cover has-embed" style="aspect-ratio: 704 / 396">
                       
                         <div class="media-card-player" data-media-player data-media-embed="https://player.bilibili.com/player.html?isOutside=true&amp;aid=116102529031546&amp;bvid=BV1gvfuB4EoX&amp;cid=36177248993&amp;p=1">
                           <button class="media-player-launch" type="button" data-media-play aria-label="播放：「蠢材呓事电台」超时空辉夜姬能来拯救苏联高松灯吗？">
-                            
-                              <img class="media-cover-image is-loading" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/0e/2d/0e2db386b959e37697e48d7af8778ebb.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
-                            
-                            <span class="media-fallback" aria-hidden="true">Bilibili &nbsp; · &nbsp; 2h 39m</span>
+                      
+                            <span class="media-fallback" aria-hidden="true" data-cover="/images/covers/1fa6f5688cb8dc61f939f307f4bfffc6.webp" data-candidates="/images/covers/83df31b9372cc93b0b55a0411f490a52.webp 368w, /images/covers/b59eb3ed158443011f56ac768965e3c5.webp 528w, /images/covers/1fa6f5688cb8dc61f939f307f4bfffc6.webp 704w">
+                              <span class="media-mark-index">2026.02</span>
+                              
+                                <span class="media-mark-title">辉夜姬</span>
+                                <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                                  <path d="M64 13A24 24 0 1 0 82 44 22 22 0 0 1 64 13ZM8 72 39 37 76 72ZM28 50 35 55 41 49 52 50M61 58 70 49 91 72H74M4 78H55M64 78H86M23 84H71M18 16V30M11 23H25"/>
+                                </svg>
+                              
+                              <span class="media-mark-time">2h 39m</span>
+                            </span>
+                      
                             <span class="media-player-play" aria-hidden="true"></span>
                           </button>
                           <div class="media-player-frame" data-media-frame hidden></div>
                         </div>
                       
-                      
                     </div>
                     <div class="media-card-content">
-                      <h2 class="media-card-title">「蠢材呓事电台」超时空辉夜姬能来拯救苏联高松灯吗？</h2>
+                      
+                      
+                      
+                      
+                      <h2 class="media-card-title"><span class="media-series">「蠢材呓事电台」</span>超时空辉夜姬能来拯救苏联高松灯吗？</h2>
                       <p class="media-card-description">至少对我来说是一次失败的电台录制经历。</p>
                       <div class="media-card-meta">
                         <span>Bilibili</span>
@@ -391,30 +461,45 @@ if ('serviceWorker' in navigator) {
                           <span># 动画</span><span># 超时空辉夜姬</span><span># 游戏</span><span># Z.A.T.O</span>
                         </div>
                       
-                      
-                        <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1gvfuB4EoX/" data-media-open>打开原页面 ↗</a>
-                      
+                      <div class="media-actions">
+                        
+                          <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1gvfuB4EoX/" data-media-open>打开原页面 ↗</a>
+                        
+                      </div>
                     </div>
                   </article>
                 
+                  
+                  
                   <article class="media-card has-player" data-media-card>
-                    <div class="media-card-cover has-embed">
+                    <div class="media-card-cover has-embed" style="aspect-ratio: 704 / 396">
                       
                         <div class="media-card-player" data-media-player data-media-embed="https://player.bilibili.com/player.html?isOutside=true&amp;aid=115697107603751&amp;bvid=BV11jmaBmE5j&amp;cid=34647837162&amp;p=1">
                           <button class="media-player-launch" type="button" data-media-play aria-label="播放：「蠢材呓事电台」各有各的拉法，各有各的说法，纸房子魔裁百合灵">
-                            
-                              <img class="media-cover-image is-loading" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/2e/d1/2ed137fa0705199b53f3620d58b0a06f.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
-                            
-                            <span class="media-fallback" aria-hidden="true">SPECIAL &nbsp; · &nbsp; 3h 10m</span>
+                      
+                            <span class="media-fallback" aria-hidden="true" data-cover="/images/covers/2c4828a632892922a8e6ae374b5db64a.webp" data-candidates="/images/covers/2c5ca76ff3800905cf8c3bf63da6d2b4.webp 368w, /images/covers/432bee24ac8b45dff7d49c1a1a9c1ddf.webp 528w, /images/covers/2c4828a632892922a8e6ae374b5db64a.webp 704w">
+                              <span class="media-mark-index">SPECIAL</span>
+                              
+                                <span class="media-mark-title">纸房子</span>
+                                <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                                  <path d="M7 47 34 13 64 47H7ZM34 13 67 20 88 50 64 47M15 47V78H57V47M57 78 82 70V49M15 78 39 47 57 78M34 13 39 47M64 47 67 20M68 54V66L76 64V54Z"/>
+                                </svg>
+                              
+                              <span class="media-mark-time">3h 10m</span>
+                            </span>
+                      
                             <span class="media-player-play" aria-hidden="true"></span>
                           </button>
                           <div class="media-player-frame" data-media-frame hidden></div>
                         </div>
                       
-                      
                     </div>
                     <div class="media-card-content">
-                      <h2 class="media-card-title">「蠢材呓事电台」各有各的拉法，各有各的说法，纸房子魔裁百合灵</h2>
+                      
+                      
+                      
+                      
+                      <h2 class="media-card-title short-phrases"><span class="media-series">「蠢材呓事电台」</span>各有各的拉法，各有各的说法，纸房子魔裁百合灵</h2>
                       <p class="media-card-description">百合灵：亚马逊自助
 纸房子：沙县小吃
 魔裁：汉堡王</p>
@@ -428,30 +513,45 @@ if ('serviceWorker' in navigator) {
                           <span># 游戏</span><span># 纸房子</span><span># 魔裁</span><span># 百合灵</span>
                         </div>
                       
-                      
-                        <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV11jmaBmE5j/" data-media-open>打开原页面 ↗</a>
-                      
+                      <div class="media-actions">
+                        
+                          <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV11jmaBmE5j/" data-media-open>打开原页面 ↗</a>
+                        
+                      </div>
                     </div>
                   </article>
                 
+                  
+                  
                   <article class="media-card has-player" data-media-card>
-                    <div class="media-card-cover has-embed">
+                    <div class="media-card-cover has-embed" style="aspect-ratio: 704 / 396">
                       
                         <div class="media-card-player" data-media-player data-media-embed="https://player.bilibili.com/player.html?isOutside=true&amp;aid=114429689666337&amp;bvid=BV1ZSGhzYEQK&amp;cid=29726674916&amp;p=1">
                           <button class="media-player-launch" type="button" data-media-play aria-label="播放：「蠢材呓事电台」Ave Mujica是世界上最无可救药的作品，但同时武士道也做出了世界上最伟大的《少女歌剧》[S03E05]">
-                            
-                              <img class="media-cover-image is-loading" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/d6/f1/d6f175f36433cd2e9d72c7578d65d956.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
-                            
-                            <span class="media-fallback" aria-hidden="true">S03E05 &nbsp; · &nbsp; 2h 03m</span>
+                      
+                            <span class="media-fallback" aria-hidden="true" data-cover="/images/covers/20056918f86b3c9454e1521145620ff0.webp" data-candidates="/images/covers/61d8aaf302aefae8ce3af9c16eddaf4c.webp 368w, /images/covers/df9381dcb353977512a57729e04a5698.webp 528w, /images/covers/20056918f86b3c9454e1521145620ff0.webp 704w">
+                              <span class="media-mark-index">S03E05</span>
+                              
+                                <span class="media-mark-title">Ave Mujica</span>
+                                <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                                  <path d="M8 12H88V82H8ZM43 12Q36 41 12 52 27 62 29 82M53 12Q60 41 84 52 69 62 67 82M26 12Q27 26 8 46M70 12Q69 26 88 46M48 26 53 43 70 48 53 53 48 70 43 53 26 48 43 43Z"/>
+                                </svg>
+                              
+                              <span class="media-mark-time">2h 03m</span>
+                            </span>
+                      
                             <span class="media-player-play" aria-hidden="true"></span>
                           </button>
                           <div class="media-player-frame" data-media-frame hidden></div>
                         </div>
                       
-                      
                     </div>
                     <div class="media-card-content">
-                      <h2 class="media-card-title">「蠢材呓事电台」Ave Mujica是世界上最无可救药的作品，但同时武士道也做出了世界上最伟大的《少女歌剧》[S03E05]</h2>
+                      
+                      
+                      
+                      
+                      <h2 class="media-card-title"><span class="media-series">「蠢材呓事电台」</span>Ave Mujica是世界上最无可救药的作品，但同时武士道也做出了世界上最伟大的《少女歌剧》[S03E05]</h2>
                       <p class="media-card-description">梦幻联动一波（梦幻在哪我想问问了）
 总之久违地录了电台，和大伙聊聊少女乐队那些事——但仅将视角移回在自己身上，我通常不会在贬义的语境下使用「无可救药」这词的，所以这也是一种李神伟大，无需多言！我们就是要看李神表演《安提戈涅》！</p>
                       <div class="media-card-meta">
@@ -464,30 +564,45 @@ if ('serviceWorker' in navigator) {
                           <span># 动画</span><span># Ave Mujica</span><span># 漫画</span><span># 普普通通轻音部</span>
                         </div>
                       
-                      
-                        <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ZSGhzYEQK/" data-media-open>打开原页面 ↗</a>
-                      
+                      <div class="media-actions">
+                        
+                          <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ZSGhzYEQK/" data-media-open>打开原页面 ↗</a>
+                        
+                      </div>
                     </div>
                   </article>
                 
+                  
+                  
                   <article class="media-card has-player" data-media-card>
-                    <div class="media-card-cover has-embed">
+                    <div class="media-card-cover has-embed" style="aspect-ratio: 704 / 440">
                       
                         <div class="media-card-player" data-media-player data-media-embed="https://player.bilibili.com/player.html?isOutside=true&amp;aid=870018873&amp;bvid=BV1uV4y127Yz&amp;cid=1172130503&amp;p=1">
                           <button class="media-player-launch" type="button" data-media-play aria-label="播放：【毒评电台】EP.04 毕业季必看的2017遗珠！6年后再谈《Just Because!》">
-                            
-                              <img class="media-cover-image is-loading" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/ba/d3/bad30565ae67ca6444cde5c26d71d39c.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
-                            
-                            <span class="media-fallback" aria-hidden="true">EP.04 &nbsp; · &nbsp; 1h 15m</span>
+                      
+                            <span class="media-fallback" aria-hidden="true" data-cover="/images/covers/e18f1372d0e4396d51834dfc2c7d1a88.webp" data-candidates="/images/covers/923f6ab45cbff5a7fb7ef416a99f8008.webp 368w, /images/covers/5e7315ed886ba0e93146294eaaf18fd0.webp 528w, /images/covers/e18f1372d0e4396d51834dfc2c7d1a88.webp 704w">
+                              <span class="media-mark-index">EP.04</span>
+                              
+                                <span class="media-mark-title">毕业季</span>
+                                <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                                  <path d="M6 35 48 17 90 35 48 54ZM21 42V61Q47 80 75 61V42M48 35 81 43V64M81 64 77 75H85ZM31 59Q45 67 59 63"/>
+                                </svg>
+                              
+                              <span class="media-mark-time">1h 15m</span>
+                            </span>
+                      
                             <span class="media-player-play" aria-hidden="true"></span>
                           </button>
                           <div class="media-player-frame" data-media-frame hidden></div>
                         </div>
                       
-                      
                     </div>
                     <div class="media-card-content">
-                      <h2 class="media-card-title">【毒评电台】EP.04 毕业季必看的2017遗珠！6年后再谈《Just Because!》</h2>
+                      
+                      
+                      
+                      
+                      <h2 class="media-card-title short-phrases"><span class="media-series">【毒评电台】EP.04 </span>毕业季必看的2017遗珠！6年后再谈《Just Because!》</h2>
                       <p class="media-card-description">在当下，去谈论6年前的一部近乎未掀起风浪的动画，似乎总是需要某种理由的；可对此，我们所给出的理由，其实正如作品的标题所言：Just Because！虽以一句宣言或口号作为标题，但《Just Because!》实际上是一部专注于描绘话语缺席的动画；而在跨越了数年时光的所有既定的缄默的背后，我们依然祈盼所有沉默的声音都能被听到，于是这期节目便“仅仅因此”地诞生了——而在录制这期节目的途中，我或许也稍微找回了点宛若脚步声的心跳，或是那些难以言表的失去之物，也希望大家能够稍微有所共鸣吧。</p>
                       <div class="media-card-meta">
                         <span>Bilibili</span>
@@ -499,30 +614,45 @@ if ('serviceWorker' in navigator) {
                           <span># 动画</span><span># Just Because!</span>
                         </div>
                       
-                      
-                        <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1uV4y127Yz/" data-media-open>打开原页面 ↗</a>
-                      
+                      <div class="media-actions">
+                        
+                          <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1uV4y127Yz/" data-media-open>打开原页面 ↗</a>
+                        
+                      </div>
                     </div>
                   </article>
                 
+                  
+                  
                   <article class="media-card has-player" data-media-card>
-                    <div class="media-card-cover has-embed">
+                    <div class="media-card-cover has-embed" style="aspect-ratio: 704 / 440">
                       
                         <div class="media-card-player" data-media-player data-media-embed="https://player.bilibili.com/player.html?isOutside=true&amp;aid=399198324&amp;bvid=BV1Wo4y137Hk&amp;cid=1144227215&amp;p=1">
                           <button class="media-player-launch" type="button" data-media-play aria-label="播放：【毒评电台】Ep.02 A.I. knows LOVE? 人工智能会做二次元的梦吗？">
-                            
-                              <img class="media-cover-image is-loading" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/75/38/7538f49f7ba57e7e78a49d04f4bb2b96.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
-                            
-                            <span class="media-fallback" aria-hidden="true">EP.02 &nbsp; · &nbsp; 1h 21m</span>
+                      
+                            <span class="media-fallback" aria-hidden="true" data-cover="/images/covers/cc09b298a9e51ed6af9425e3c4dac242.webp" data-candidates="/images/covers/ac7adadf0fb1542fa5fd62cb388d2ce7.webp 368w, /images/covers/008a8d07d040912658efa1f77bd8582f.webp 528w, /images/covers/cc09b298a9e51ed6af9425e3c4dac242.webp 704w">
+                              <span class="media-mark-index">EP.02</span>
+                              
+                                <span class="media-mark-title">二次元的梦</span>
+                                <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                                  <path d="M5 48Q48 3 91 48 48 93 5 48ZM48 29A19 19 0 1 1 48 67 19 19 0 1 1 48 29ZM48 34 51 45 62 48 51 51 48 62 45 51 34 48 45 45ZM48 9V20M22 16 28 25M74 16 68 25M48 76V87M22 80 28 71M74 80 68 71"/>
+                                </svg>
+                              
+                              <span class="media-mark-time">1h 21m</span>
+                            </span>
+                      
                             <span class="media-player-play" aria-hidden="true"></span>
                           </button>
                           <div class="media-player-frame" data-media-frame hidden></div>
                         </div>
                       
-                      
                     </div>
                     <div class="media-card-content">
-                      <h2 class="media-card-title">【毒评电台】Ep.02 A.I. knows LOVE? 人工智能会做二次元的梦吗？</h2>
+                      
+                      
+                      
+                      
+                      <h2 class="media-card-title short-phrases"><span class="media-series">【毒评电台】Ep.02 </span>A.I. knows LOVE? 人工智能会做二次元的梦吗？</h2>
                       <p class="media-card-description">围绕生成式 AI、创作与二次元文化，讨论人工智能是否理解爱与人的表达。</p>
                       <div class="media-card-meta">
                         <span>Bilibili</span>
@@ -534,30 +664,45 @@ if ('serviceWorker' in navigator) {
                           <span># AI</span><span># 二次元</span>
                         </div>
                       
-                      
-                        <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1Wo4y137Hk/" data-media-open>打开原页面 ↗</a>
-                      
+                      <div class="media-actions">
+                        
+                          <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1Wo4y137Hk/" data-media-open>打开原页面 ↗</a>
+                        
+                      </div>
                     </div>
                   </article>
                 
+                  
+                  
                   <article class="media-card has-player" data-media-card>
-                    <div class="media-card-cover has-embed">
+                    <div class="media-card-cover has-embed" style="aspect-ratio: 704 / 440">
                       
                         <div class="media-card-player" data-media-player data-media-embed="https://player.bilibili.com/player.html?isOutside=true&amp;aid=312512964&amp;bvid=BV1AP411S7P3&amp;cid=1097827470&amp;p=1">
                           <button class="media-player-launch" type="button" data-media-play aria-label="播放：【毒评电台】Ep.01 从孤独摇滚开始的世界系播客！">
-                            
-                              <img class="media-cover-image is-loading" src="https://pub-905ccfede9994fe5b8fc3f49a95678c8.r2.dev/aikkeko/blog/1b/36/1b36654b4f73f9d2a709dfcaf0dd1dfe.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
-                            
-                            <span class="media-fallback" aria-hidden="true">EP.01 &nbsp; · &nbsp; 1h 04m</span>
+                      
+                            <span class="media-fallback" aria-hidden="true" data-cover="/images/covers/55fa397fabfb42c5d472e858de5bfd0f.webp" data-candidates="/images/covers/920c7ccc334ff06aa15d1484c2eb1f98.webp 368w, /images/covers/73153e685d4495420dc1b05bc11b1809.webp 528w, /images/covers/55fa397fabfb42c5d472e858de5bfd0f.webp 704w">
+                              <span class="media-mark-index">EP.01</span>
+                              
+                                <span class="media-mark-title">孤独摇滚</span>
+                                <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                                  <path d="M53 45Q50 34 40 35 31 35 30 44 30 49 19 50C-1 53 18 93 39 83 49 79 43 69 53 66Q68 59 56 49M43 49 74 18 79 23 48 54ZM74 18 83 8 92 17 79 23M30 53A8 8 0 1 1 30 69 8 8 0 1 1 30 53M15 62 29 76M15 18H35M15 25H25"/>
+                                </svg>
+                              
+                              <span class="media-mark-time">1h 04m</span>
+                            </span>
+                      
                             <span class="media-player-play" aria-hidden="true"></span>
                           </button>
                           <div class="media-player-frame" data-media-frame hidden></div>
                         </div>
                       
-                      
                     </div>
                     <div class="media-card-content">
-                      <h2 class="media-card-title">【毒评电台】Ep.01 从孤独摇滚开始的世界系播客！</h2>
+                      
+                      
+                      
+                      
+                      <h2 class="media-card-title short-phrases"><span class="media-series">【毒评电台】Ep.01 </span>从孤独摇滚开始的世界系播客！</h2>
                       <p class="media-card-description">从《孤独摇滚！》出发，开启一档关于动画、游戏与小说的世界系播客。</p>
                       <div class="media-card-meta">
                         <span>Bilibili</span>
@@ -569,22 +714,23 @@ if ('serviceWorker' in navigator) {
                           <span># 动画</span><span># 孤独摇滚</span>
                         </div>
                       
-                      
-                        <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1AP411S7P3/" data-media-open>打开原页面 ↗</a>
-                      
+                      <div class="media-actions">
+                        
+                          <a class="media-card-action" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1AP411S7P3/" data-media-open>打开原页面 ↗</a>
+                        
+                      </div>
                     </div>
                   </article>
                 
               </div>
 
               <div class="media-no-results" data-media-no-results hidden>
-                <span>没有匹配的声像</span>
-                <p>当前筛选条件下没有找到记录。</p>
+                <h2>没有找到相关节目</h2>
+                <p>试试更短的关键词，或按平台、标签搜索。</p>
                 <button type="button" data-media-reset>清除筛选</button>
               </div>
             
           </section>
-          <script src="/js/media-archive.js?v=2026122802" defer></script>
         
       </div>
       
@@ -620,81 +766,6 @@ if ('serviceWorker' in navigator) {
              data-giscus-theme="transparent_dark"
              data-giscus-language="zh-CN"
              data-giscus-loading="lazy"></div>
-        <script>
-          (() => {
-            const host = document.querySelector('.giscus-comments-body');
-            const mount = host && host.querySelector('.giscus');
-            if (!host || !mount) return;
-
-            const loadGiscus = () => {
-              if (mount.dataset.giscusLoaded === 'true') return;
-              mount.dataset.giscusLoaded = 'true';
-
-              const script = document.createElement('script');
-              script.src = 'https://giscus.app/client.js';
-              script.async = true;
-              script.crossOrigin = 'anonymous';
-              script.dataset.repo = mount.dataset.giscusRepo;
-              script.dataset.repoId = mount.dataset.giscusRepoId;
-              script.dataset.category = mount.dataset.giscusCategory;
-              script.dataset.categoryId = mount.dataset.giscusCategoryId;
-              script.dataset.mapping = mount.dataset.giscusMapping;
-              script.dataset.strict = mount.dataset.giscusStrict;
-              script.dataset.reactionsEnabled = mount.dataset.giscusReactions;
-              script.dataset.emitMetadata = '0';
-              script.dataset.inputPosition = mount.dataset.giscusInputPosition;
-              script.dataset.theme = mount.dataset.giscusTheme;
-              script.dataset.lang = mount.dataset.giscusLanguage;
-              script.dataset.loading = mount.dataset.giscusLoading;
-
-              const loading = host.querySelector('.giscus-comments-loading');
-              let notice;
-              const observer = new MutationObserver(() => {
-                const frame = mount.querySelector('.giscus-frame');
-                if (!frame) return;
-                observer.disconnect();
-                frame.addEventListener('load', () => {
-                  clearTimeout(timeout);
-                  if (notice) notice.remove();
-                  host.classList.add('is-giscus-ready');
-                }, { once: true });
-              });
-              observer.observe(mount, { childList: true });
-
-              // A blocked client script never creates an iframe. Keep the
-              // direct Discussions link usable even when the request stalls.
-              const unavailable = () => {
-                clearTimeout(timeout);
-                if (notice || host.classList.contains('is-giscus-ready')) return;
-                loading.remove();
-                notice = document.createElement('p');
-                notice.setAttribute('role', 'status');
-                notice.textContent = '评论加载较慢，可在 GitHub 中查看。';
-                host.insertBefore(notice, mount);
-              };
-              const timeout = setTimeout(unavailable, 12000);
-              script.addEventListener('error', () => {
-                observer.disconnect();
-                unavailable();
-              }, { once: true });
-
-              mount.appendChild(script);
-            };
-
-            if (mount.dataset.giscusLoading === 'eager') {
-              loadGiscus();
-            } else if ('IntersectionObserver' in window) {
-              const observer = new IntersectionObserver(entries => {
-                if (!entries.some(entry => entry.isIntersecting)) return;
-                observer.disconnect();
-                loadGiscus();
-              }, { rootMargin: '600px 0px' });
-              observer.observe(host);
-            } else {
-              window.addEventListener('load', loadGiscus, { once: true });
-            }
-          })();
-        </script>
         <a class="giscus-github-link" href="https://github.com/aikkeko/aike-echo-comments/discussions" target="_blank" rel="noopener noreferrer">
           在 GitHub 中打开讨论 <i class="fa fa-arrow-right" aria-hidden="true"></i>
         </a>
@@ -735,7 +806,7 @@ if ('serviceWorker' in navigator) {
         
 <div class="footer-row">
   
-  <span>&copy; 2026 AikeKo</span>
+  <span class="copyright">&copy; 2026 AikeKo</span>
   <nav aria-label="页脚">
     <a href="/resources/">资源</a>
       <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
@@ -796,7 +867,11 @@ if ('serviceWorker' in navigator) {
   
 
 
-<script src="/js/utils.js?v=2026122802"></script><script src="/js/next-boot.js?v=2026122802"></script>
+<script src="/js/utils.js?v=2026122908"></script><script src="/js/next-boot.js?v=2026122908"></script><script src="/js/bookmark.js?v=2026122908"></script>
+<script defer src="/js/reading-audio.js?v=2026122908"></script>
+<script defer src="/js/title-menu.js?v=2026122908"></script>
+<script defer src="/js/page-features.js?v=2026122908"></script>
+  <script defer src="/js/reading-navigation.js?v=2026122908"></script>
 
 
 
@@ -805,7 +880,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  <script src="/js/local-search.js?v=2026122802"></script>
+  <script src="/js/local-search.js?v=2026122908"></script>
 
 
 
