@@ -20,6 +20,7 @@ function element(...selectors) {
     textContent: '', dataset: {}, hidden: false, disabled: false,
     setAttribute(name, value) { attributes.set(name, String(value)); },
     getAttribute(name) { return attributes.get(name) ?? null; },
+    hasAttribute(name) { return attributes.has(name); },
     removeAttribute(name) { attributes.delete(name); },
     matches(query) { return query.split(',').some(name => selectors.includes(name.trim())); },
     closest(query) { return this.matches(query) ? this : this.parentElement?.closest(query) || null; },
@@ -40,7 +41,7 @@ function element(...selectors) {
   };
 }
 
-function setup(t, { state = 'running', ready = 'complete', storage = new Map(), wait, fail } = {}) {
+function setup(t, { state = 'running', ready = 'complete', storage = new Map(), wait, fail, hidden = false, blocked = false } = {}) {
   const log = { contexts: 0, resumes: 0, requests: [], forbidden: [], decodes: [], starts: [],
     gains: [], ramps: [], time: 0 };
   t.after(() => {
@@ -61,6 +62,9 @@ function setup(t, { state = 'running', ready = 'complete', storage = new Map(), 
   const start = element('a', 'a[href]', '.title-menu .scroll-down', '.scroll-down');
   const media = element('button', '.media-player-launch'), status = element('#music-status');
   const paragraph = element('p'), link = element('a', 'a[href]'), input = element('input');
+  link.origin = 'https://external.invalid';
+  const internal = Object.assign(element('a', 'a[href]'), { origin: 'http://localhost', pathname: '/page/2/' });
+  const scene = element('button', '.scene-switch');
   const other = element('button');
   label.parentElement = button;
   button.hidden = true;
@@ -68,7 +72,7 @@ function setup(t, { state = 'running', ready = 'complete', storage = new Map(), 
   button.querySelector = selector => selector === '.music-label' ? label : null;
   const document = Object.assign(element(), {
     currentScript: { src: 'http://localhost/js/reading-audio.js?v=123' },
-    readyState: ready, visibilityState: 'visible',
+    readyState: ready, hidden, visibilityState: hidden ? 'hidden' : 'visible',
     getElementById: id => id === 'music-status' ? status : null,
     querySelector: selector => ({ '.music-toggle': button, '.music-label': label, '#music-status': status,
       '.title-menu .scroll-down': start, '.media-player-launch': media })[selector] || null,
@@ -77,6 +81,7 @@ function setup(t, { state = 'running', ready = 'complete', storage = new Map(), 
   class AudioContext {
     constructor() {
       log.contexts++;
+      if (blocked && log.contexts === 1) throw Object.assign(new Error('Blocked'), { name: 'NotAllowedError' });
       Object.assign(this, element());
       log.context = this;
       this.state = state;
@@ -144,7 +149,7 @@ function setup(t, { state = 'running', ready = 'complete', storage = new Map(), 
     document.visibilityState = hidden ? 'hidden' : 'visible';
     document.emit('visibilitychange');
   }
-  return { button, label, start, media, paragraph, link, input, other, status, log,
+  return { button, label, start, media, paragraph, link, internal, scene, input, other, status, log,
     window, document, click, visibility, storage };
 }
 
@@ -195,7 +200,81 @@ test('a delayed running state can start autoplay but never override a pause', as
   assert.ok(log.starts[0].node.stopped);
 });
 
-for (const trigger of ['paragraph', 'start', 'button']) {
+test('a new background tab waits for first visibility and respects mute and load order', async t => {
+  const page = setup(t, { hidden: true });
+  await settled();
+  assert.equal(page.log.contexts, 0);
+  page.visibility(false);
+  await settled();
+  assert.equal(page.log.starts.length, 1);
+  page.visibility(true);
+  page.visibility(false);
+  await settled();
+  assert.equal(page.log.starts.length, 1);
+  assert.equal(page.log.starts[0].node.stopped, true);
+
+  const mutedTab = setup(t, { hidden: true, storage: new Map([[muted, '1']]) });
+  mutedTab.visibility(false);
+  mutedTab.click(mutedTab.internal);
+  assert.equal(mutedTab.log.contexts, 0);
+
+  const loading = setup(t, { hidden: true, ready: 'loading' });
+  loading.visibility(false);
+  assert.equal(loading.log.contexts, 0);
+  loading.document.readyState = 'complete';
+  loading.window.emit('load');
+  await settled();
+  assert.equal(loading.log.starts.length, 1);
+});
+
+test('if creating an audio context needs activation, wait for a reading gesture', async t => {
+  const page = setup(t, { blocked: true });
+  await settled();
+  assert.equal(page.log.requests.length, 0);
+  page.click(page.paragraph);
+  await settled();
+  assert.equal(page.log.starts.length, 1);
+});
+
+test('trusted reading keys can unlock sound, typing and shortcuts cannot', async t => {
+  const { log, document, paragraph, input, button, click } = setup(t, { state: 'suspended' });
+  const key = (target, details = {}) => document.emit('keydown', { target, isTrusted: true, key: 'PageDown', ...details });
+  key(input);
+  key(button, { key: ' ' });
+  for (const details of [{ isTrusted: false }, { key: 'Tab' }, { key: 'Escape' }, { ctrlKey: true },
+    { repeat: true }, { isComposing: true }, { defaultPrevented: true }]) key(paragraph, details);
+  assert.equal(log.resumes, 0);
+  key(paragraph);
+  click(paragraph);
+  await settled();
+  assert.equal(log.resumes, 1);
+  assert.deepEqual(log.requests, [resource]);
+  assert.equal(log.starts.length, 1);
+  click();
+  key(paragraph);
+  await settled();
+  assert.equal(log.starts.length, 1);
+});
+
+test('new tabs, modified clicks, downloads and image links do not enable sound', async t => {
+  const { log, document, internal, click } = setup(t, { state: 'suspended' });
+  for (const details of [{ button: 1 }, { ctrlKey: true }, { shiftKey: true }, { defaultPrevented: true }]) {
+    document.emit('click', { target: internal, isTrusted: true, button: 0, ...details });
+  }
+  internal.target = '_blank';
+  click(internal);
+  internal.target = '';
+  internal.setAttribute('download', '');
+  click(internal);
+  internal.removeAttribute('download');
+  internal.pathname = '/images/cover.webp';
+  click(internal);
+  await settled();
+  assert.equal(log.resumes, 0);
+  assert.equal(log.requests.length, 0);
+});
+
+for (const trigger of ['paragraph', 'start', 'button', 'internal', 'scene']) {
   test('suspended audio needs a trusted ' + trigger + ' click and starts only once', async t => {
     const page = setup(t, { state: 'suspended' });
     const { log, click, link, input, other, button, paragraph, start } = page;

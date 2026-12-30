@@ -4,6 +4,7 @@
   'use strict';
   const base = new URL(document.currentScript.src);
   const features = [
+    ['[data-snow]', 'rising-snow.js'],
     ['[data-media-archive]', 'media-archive.js'],
     ['.giscus-comments-body', 'reading-comments.js'],
     ['.reading-surface [data-zoom]', 'illustrations.js']

@@ -122,6 +122,42 @@
 .hero-section[data-scene="street"]::after {
   background: linear-gradient(50deg, #06060b 20%, transparent 59%), linear-gradient(0deg, #03050bd9, transparent 38%);
 }
+// Keep the flakes over the art and below the title, menu and header links.
+.rising-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.hero-section .rising-snow { left: 21.875%; width: 78.125%; }
+.hero-section[data-scene="menu"] .rising-snow {
+  mask-image: radial-gradient(ellipse 34% 48% at 69% 71%, transparent, #000 96%);
+}
+.page-identity-hero .rising-snow {
+  left: 24%;
+  width: 76%;
+  mask-image: linear-gradient(90deg, transparent, #000 42%, #000 74%, transparent);
+}
+.cover-link[data-snow] { position: relative; }
+.cover-link .rising-snow {
+  z-index: 0;
+  mask-image: linear-gradient(90deg, #000, #0001 46%, #0001 57%, #000);
+}
+.snow-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.snow-toggle[aria-pressed="true"] svg { color: var(--accent); }
+.snow-toggle[aria-pressed="true"] .snow-off { display: none; }
+@media (prefers-reduced-motion: reduce), print {
+  .rising-snow, .snow-toggle { display: none; }
+}
 #posts-section { scroll-margin-top: var(--bar); }
 .section-heading { padding: var(--section-gap) 0 12px; gap: var(--stack); align-items: center; display: flex; justify-content: space-between; text-shadow: 0 1px 7px #080e19; }
 .section-heading :is(h1, h2) { font-size: 32px; letter-spacing: .09em; }

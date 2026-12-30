@@ -27,7 +27,7 @@
     veil.classList.add('is-opening');
   })();
 </script>
-<section class="hero-section" aria-labelledby="cover-title" data-scene="menu">
+<section class="hero-section" aria-labelledby="cover-title" data-scene="menu" data-snow="hero">
   <img class="hero-art" src="{{ url_for('/images/zato/menu.webp') }}"
        srcset="{{ url_for('/images/zato/menu-960.webp') }} 960w, {{ url_for('/images/zato/menu.webp') }} 1280w"
        sizes="(max-width: 768px) max(100vw, 90svh), 100vw" width="1280" height="720" alt="" fetchpriority="high">

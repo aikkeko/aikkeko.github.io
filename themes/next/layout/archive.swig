@@ -4,7 +4,7 @@
 {% block class %}archive{% endblock %}
 {% block content %}
   {% set period = archive_period(page) %}
-  <header class="archive-hero page-identity-hero">
+  <header class="archive-hero page-identity-hero" data-snow="strip">
     <h1>{% if page.year %}{{ page.year }} 年{% if page.month %} {{ page.month }} 月{% endif %}{% else %}归档{% endif %}{% if page.current > 1 %}<small>第 {{ page.current }} 页</small>{% endif %}</h1>
     <div class="index-tools">
       <span>{{ period.count }} 篇文章</span>

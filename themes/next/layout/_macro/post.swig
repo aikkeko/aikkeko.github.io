@@ -22,7 +22,7 @@
       {%- if theme.hero_image.enable and hero_image %}
         {%- set size = cover_size(hero_image) %}
         {%- set candidates = cover_srcset(hero_image) %}
-        {% if size %}<a class="cover-link" data-zoom href="{{ cover_url(hero_image) | escape }}" aria-label="放大查看文章封面">{% endif %}
+        {% if size %}<a class="cover-link" data-zoom{% if post.tags and post.tags.findOne({name: 'Z.A.T.O'}) %} data-snow="print"{% endif %} href="{{ cover_url(hero_image) | escape }}" aria-label="放大查看文章封面">{% endif %}
         <img class="article-cover" itemprop="image" src="{% if portrait_cover(hero_image) %}{{ thumbnail_url(hero_image) | escape }}{% else %}{{ cover_url(hero_image) | escape }}{% endif %}"
              {% if candidates %}srcset="{{ candidates | escape }}"
              sizes="{% if portrait_cover(hero_image) %}(max-width: 768px) clamp(120px, 18svh, 172px), 220px{% else %}(max-width: 768px) 90vw, 732px{% endif %}"{% endif %}

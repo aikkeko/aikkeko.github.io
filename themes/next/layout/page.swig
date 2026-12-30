@@ -30,7 +30,7 @@
     {### PAGE BLOCK ###}
     {##################}
     <div class="post-block{% if page.type === 'about' %} reading-surface{% endif %}" lang="{{ page.lang or config.language }}">
-      <header class="page-identity-hero">
+      <header class="page-identity-hero" data-snow="strip">
         {%- if page.type === 'media' %}
           {% if media_page.kicker %}<span class="page-kicker">{{ (media_page.kicker) | escape }}</span>{% endif %}
           <h1>{{ (page.hero_title or media_page.title or page.title) | escape }}</h1>

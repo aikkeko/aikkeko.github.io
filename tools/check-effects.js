@@ -225,6 +225,10 @@ async function checkScenes(browser) {
       next.click();
       for (let wait = 0; next.matches('[aria-busy]') && wait < 70; wait++) await frame();
       const key = stage.dataset.scene;
+      await frame();
+      const snow = stage.querySelectorAll('.rising-snow');
+      const winter = ['menu', 'street', 'lamps', 'drift'].includes(key);
+      if (snow.length !== Number(winter) || (winter && snow[0].dataset.scene !== key)) throw Error('Wrong snow for ' + key);
       const art = stage.querySelector('.hero-art');
       if (!art.naturalWidth || localStorage.getItem('aike-cover') !== key) throw Error('Missing scene ' + key);
       const landscape = !['menu','city'].includes(key);
@@ -238,6 +242,115 @@ async function checkScenes(browser) {
   })()`);
   assert.deepEqual(sequence, ['menu', 'street', 'city', 'lamps', 'sunset', 'drift', 'menu']);
   console.log('PASS scenes', sequence.join(' → '));
+}
+
+async function checkSnow(browser) {
+  const result = await browser.evaluate(`(async () => {
+    const canvas = document.querySelector('.hero-section .rising-snow');
+    if (!canvas) throw Error('No homepage snow');
+    const rect = canvas.getBoundingClientRect();
+    const menu = document.querySelector('.title-menu').getBoundingClientRect();
+    const clear = rect.left >= menu.right - 1 || rect.bottom <= menu.top + 1;
+    const ctx = canvas.getContext('2d');
+    // Sample actual flake centres in two frames. Ignore wraparound at the top.
+    const original = ctx.fillRect;
+    const samples = [];
+    ctx.fillRect = function (x, y, w, h) {
+      if (w > h) samples.push(y + h / 2);
+      original.call(this, x, y, w, h);
+    };
+    const deadline = performance.now() + 2000;
+    let first;
+    while (performance.now() < deadline) {
+      await new Promise(requestAnimationFrame);
+      if (!samples.length) continue;
+      if (first) break;
+      first = samples.splice(0);
+    }
+    ctx.fillRect = original;
+    const upward = first?.filter((y, i) => samples[i] < y).length;
+    const control = document.querySelector('.snow-toggle');
+    control.click();
+    const off = !document.querySelector('.rising-snow') && localStorage.getItem('aike-snow') === 'off';
+    control.click();
+    await frame();
+    return { clear, upward, count: first?.length, off,
+      restored: document.querySelectorAll('.rising-snow').length === 1,
+      decorative: canvas.getAttribute('aria-hidden') === 'true',
+      transparent: getComputedStyle(document.querySelector('.rising-snow')).pointerEvents === 'none' };
+  })()`);
+  assert.ok(result.clear && result.off && result.restored && result.decorative && result.transparent, JSON.stringify(result));
+  assert.ok(result.count > 10 && result.upward >= result.count * .85, 'Expected rising flakes: ' + JSON.stringify(result));
+  console.log('PASS rising snow and toggle', result.upward, '/', result.count);
+}
+
+async function checkSnowNavigation(browser) {
+  await browser.evaluate(`(async () => {
+    const snow = () => document.querySelector('.rising-snow');
+    const toggle = document.querySelector('.snow-toggle');
+    const home = '.hero-section[data-snow="hero"]';
+    const strip = '.page-identity-hero[data-snow="strip"]';
+    async function until(ready, reason) {
+      const deadline = performance.now() + 3500;
+      do {
+        await frame();
+        if (ready()) return;
+      } while (performance.now() < deadline);
+      throw Error(reason + ' at ' + location.pathname);
+    }
+    function checkLayer(host, scene) {
+      const canvas = snow();
+      if (document.querySelectorAll('.rising-snow').length !== 1 ||
+          canvas.parentElement !== host || canvas.dataset.scene !== scene ||
+          !canvas.clientWidth || !canvas.clientHeight || toggle.hidden ||
+          toggle.getAttribute('aria-pressed') !== 'true' ||
+          canvas.getAttribute('aria-hidden') !== 'true' || getComputedStyle(canvas).pointerEvents !== 'none') {
+        throw Error('Expected one decorative ' + scene + ' layer at ' + location.pathname);
+      }
+      for (const link of host.querySelectorAll('a[href], button')) {
+        const rect = link.getBoundingClientRect();
+        if (!link.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2))) {
+          throw Error('Header control obscured at ' + location.pathname);
+        }
+      }
+    }
+    async function visit(selector, target = strip, scene = 'strip') {
+      const link = document.querySelector(selector);
+      if (!link) throw Error('Missing link ' + selector + ' at ' + location.pathname);
+      const previous = document.querySelector('main');
+      const oldLayer = snow();
+      link.click();
+      await until(() => !previous.isConnected && location.pathname === link.pathname &&
+        document.querySelector(target) && (!scene || snow()), 'Failed to reach ' + link.pathname);
+      if (oldLayer?.isConnected || !toggle.isConnected) throw Error('Stale snow state after ' + selector);
+      if (scene) checkLayer(document.querySelector(target), scene);
+      else if (snow() || !toggle.hidden || document.querySelector('main [data-snow]')) {
+        throw Error('Snow should be absent on a plain list');
+      }
+    }
+    await visit('.title-menu a[href="/archives/"]');
+    await visit('#navigation a[href="/categories/"]');
+    await visit('.category-list-link');
+    await visit('#navigation a[href="/tags/"]');
+    await visit('.tag-list-link');
+    await visit('#navigation a[href="/media/"]');
+    await visit('#navigation a[href="/about/"]');
+    await visit('.footer-row a[href="/resources/"]');
+    await visit('header .brand', home, 'menu');
+    await visit('#posts-section .pagination a.next', '#posts-section .section-heading h1', null);
+    await visit('#posts-section .pagination a.prev', home, 'menu');
+    const modal = document.createElement('dialog');
+    modal.onclose = () => modal.remove();
+    document.body.appendChild(modal);
+    modal.showModal();
+    await until(() => !snow(), 'Snow continued behind a modal');
+    modal.close();
+    await until(() => !modal.isConnected && snow(), 'Snow did not return after modal close');
+    checkLayer(document.querySelector(home), 'menu');
+    return true;
+  })()`);
+  assert.deepEqual(browser.errors, []);
+  console.log('PASS snow across section headers, detail links, plain lists, home and modal close');
 }
 
 async function main() {
@@ -257,7 +370,9 @@ async function main() {
     await browser.viewport(1440, 900);
     await open();
     await checkOpening(browser);
+    await checkSnow(browser);
     await checkScenes(browser);
+    await checkSnowNavigation(browser);
     await checkReading(browser, 'desktop');
     await checkHover(browser, 'desktop');
     for (const action of ['Escape', 'wheel']) {
@@ -271,13 +386,16 @@ async function main() {
     // document would retain the preceding test's saved animation handle.
     await open('/#posts-section');
     assert.equal(await browser.evaluate('veilVisible() || !!window.veilAnimation'), false, 'Anchor navigation must skip the opening');
+    assert.equal(await browser.evaluate('!!document.querySelector(".rising-snow")'), false, 'Offscreen snow must stop');
     console.log('PASS direct anchor without opening');
     await open('/?motion=reduce', 'reduce');
     assert.equal(await browser.evaluate('veilVisible() || !!window.veilAnimation'), false, 'Opening must respect reduced motion');
+    assert.equal(await browser.evaluate('!!document.querySelector(".rising-snow")'), false, 'Snow must respect reduced motion');
     await checkReading(browser, 'reduce');
     await checkHover(browser, 'reduce');
     await browser.viewport(390, 844);
     await open('/?motion=touch');
+    await checkSnow(browser);
     await checkScenes(browser);
     await checkReading(browser, 'touch');
     await open('/page/2/');
