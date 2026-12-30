@@ -13,7 +13,9 @@
   const muteKey = 'aike-music-muted';
   let context, buffer, source, request;
   let position = 0, startedAt = 0;
-  let automatic = !document.hidden;
+  // A new tab may start hidden. Only its first visible visit may autoplay.
+  // Once playback is stopped, returning to this tab must stay silent.
+  let automatic = true;
   try { if (localStorage.getItem(muteKey) === '1') automatic = false; } catch {}
 
   function unpack(base64) {
@@ -94,9 +96,15 @@
       source = next;
       request = null;
       render('playing', '背景音乐播放中');
-    } catch {
+    } catch (error) {
       if (task.signal.aborted) return;
       request = null;
+      // Some engines reject construction instead of creating a suspended
+      // context. Let a trusted reading gesture try again, with no timer.
+      if (!gesture && !context && error.name === 'NotAllowedError') {
+        automatic = true;
+        return;
+      }
       render('error', '音乐加载失败，点击重试');
     }
   }
@@ -111,14 +119,34 @@
     if (stopping) pause();
     else play(true);
   });
-  document.addEventListener('click', event => {
-    if (event.target.closest('.media-player-launch')) return pause();
+  function onReadingGesture(event) {
     if (!automatic || !event.isTrusted || event.defaultPrevented ||
         event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    if (event.target.closest('.title-menu .scroll-down') ||
-        !event.target.closest('a, button, summary, input, select, textarea, [role="button"], [contenteditable]')) play(true);
+    const target = event.target;
+    if (!target.closest || target.closest('input, select, textarea, [contenteditable], [role="textbox"], dialog')) return;
+    if (event.type === 'keydown') {
+      if (event.repeat || event.isComposing ||
+          ![' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key) ||
+          target.closest('button, a, summary, [role="button"]')) return;
+    } else {
+      if (event.button !== 0) return;
+      const link = target.closest('a[href]');
+      if (link && !link.matches('.title-menu .scroll-down')) {
+        if (link.origin !== script.origin || (link.target && link.target !== '_self') ||
+            link.hasAttribute('download') || !/(?:\/|\.html)$/i.test(link.pathname)) return;
+      } else if (target.closest('button, summary, [role="button"]') && !target.closest('.scene-switch')) return;
+    }
+    play(true);
+  }
+  document.addEventListener('click', event => {
+    if (event.target.closest?.('.media-player-launch')) return pause();
+    onReadingGesture(event);
   }, true);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  document.addEventListener('keydown', onReadingGesture, true);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pause();
+    else if (automatic && document.readyState === 'complete') play(false);
+  });
   window.addEventListener('pagehide', pause);
   window.addEventListener('storage', event => {
     if (event.key === muteKey && event.newValue === '1') pause();

@@ -20,7 +20,7 @@
 <meta name="msapplication-TileColor" content="#11151d">
 <meta name="msapplication-tap-highlight" content="no">
 
-<link rel="stylesheet" href="/css/main.css?v=2026122908">
+<link rel="stylesheet" href="/css/main.css?v=2026123002">
   <link rel="preload" href="/fonts/book-common.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/book-8ab9e2794f3974cd.woff2" as="font" type="font/woff2" crossorigin><style id="page-font">@font-face{font-family:"Aike Book";src:url("/fonts/book-8ab9e2794f3974cd.woff2") format("woff2");font-display:optional;unicode-range:U+4e11,U+4e1b,U+4e22,U+4e30,U+4e38,U+4e95,U+4f0f,U+4f26,U+4f2a,U+4f2f,U+4f69,U+4fa6,U+4fac,U+4fb5,U+4fca,U+5014,U+5141,U+515a,U+5170,U+5180,U+519b,U+51a4,U+51ac,U+51cb,U+522e,U+5237,U+526a,U+52b1,U+52b2,U+52b3,U+52bf,U+533b,U+5356,U+535a,U+5360,U+5384,U+53a8,U+53ec,U+54c8,U+54e5,U+552e,U+553e,U+55a7,U+55d1,U+561b,U+566c,U+5703,U+5747,U+5760,U+57ab,U+57f9,U+58a8,U+5939,U+5956,U+5a05,U+5a6a,U+5b54,U+5b63,U+5b8f,U+5b97,U+5b98,U+5bbe,U+5bd2,U+5d2d,U+5df4,U+5e7c,U+5e97,U+5ead,U+5ec9,U+5f17,U+5f26,U+5f66,U+5f92,U+5faa,U+5fcf,U+60a6,U+60e9,U+60f0,U+6101,U+6109,U+6124,U+612b,U+6155,U+61c8,U+61ca,U+61d2,U+626c,U+626f,U+6270,U+6276,U+6292,U+62d4,U+62f3,U+62fe,U+63cd,U+63e3,U+6405,U+641c,U+642c,U+6454,U+64ad,U+654f,U+655e,U+6591,U+6593,U+6599,U+65d7,U+65e8,U+65ec,U+660f,U+6656,U+6668,U+673d,U+6749,U+67cf,U+67ef,U+683d,U+697c,U+6a58,U+6b9a,U+6bc5,U+6bd2,U+6cbf,U+6ccc,U+6cdb,U+6cf7,U+6cfd,U+6d01,U+6d3e,U+6d4e,U+6daf,U+6dc0,U+6dfb,U+6e32,U+6e4e,U+6eba,U+6ee9,U+6f09,U+6f88,U+70b8,U+70c1,U+70df,U+71e5,U+724c,U+7272,U+727a,U+72e1,U+733e,U+738b,U+7434,U+7545,U+7554,U+75ab,U+761f,U+766b,U+76c6,U+76ca,U+76d2,U+7741,U+78be,U+7a1a,U+7a20,U+7a57,U+7aed,U+7bee,U+7c92,U+7c98,U+7cd5,U+7cdf,U+7d2b,U+7ece,U+7ef7,U+7efd,U+7f1d,U+7f2a,U+7f38,U+7f50,U+7f5a,U+7fbd,U+7fd4,U+80ba,U+80c0,U+80de,U+80e5,U+80fa,U+81a8,U+8212,U+8270,U+827a,U+83bd,U+840c,U+8428,U+846c,U+8654,U+86ee,U+88c1,U+892a,U+8b66,U+8be1,U+8be6,U+8be9,U+8c0a,U+8c1c,U+8c28,U+8d1d,U+8d22,U+8d27,U+8d29,U+8d2a,U+8d44,U+8d6b,U+8eb2,U+8f74,U+8f85,U+8f88,U+8fd4,U+9005,U+9041,U+9075,U+9082,U+94a2,U+94bb,U+94c5,U+9524,U+9526,U+952d,U+954c,U+95ef,U+95f2,U+963f,U+964b,U+96cf,U+9875,U+9879,U+987d,U+9897,U+9a71,U+9a73,U+9c81,U+9e1f,U+9ece,U+9f20,U+9f99;}</style>
 
 
@@ -467,6 +467,12 @@ if ('serviceWorker' in navigator) {
   
   <span class="copyright">&copy; 2026 AikeKo</span>
   <nav aria-label="页脚">
+    <button type="button" class="snow-toggle" hidden aria-pressed="true" aria-label="向上飘雪">
+      <svg width="16" height="16" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-linecap="round">
+        <path d="M8 1v14M2 4.5l12 7m0-7-12 7M6 2l2 2 2-2M6 14l2-2 2 2M2 7l2.5-1.25L4 3m8 10-.5-2.75L14 9M2 9l2.5 1.25L4 13m8-10-.5 2.75L14 7"/>
+        <path class="snow-off" d="M1 1l14 14" stroke-width="1.75"/>
+      </svg>飘雪
+    </button>
     <a href="/resources/">资源</a>
       <a target="_blank" rel="noopener" href="https://github.com/aikkeko">GitHub</a>
     <a href="/atom.xml">RSS 订阅</a>
@@ -526,11 +532,11 @@ if ('serviceWorker' in navigator) {
   
 
 
-<script src="/js/utils.js?v=2026122908"></script><script src="/js/next-boot.js?v=2026122908"></script><script src="/js/bookmark.js?v=2026122908"></script>
-<script defer src="/js/reading-audio.js?v=2026122908"></script>
-<script defer src="/js/title-menu.js?v=2026122908"></script>
-<script defer src="/js/page-features.js?v=2026122908"></script>
-  <script defer src="/js/reading-navigation.js?v=2026122908"></script>
+<script src="/js/utils.js?v=2026123002"></script><script src="/js/next-boot.js?v=2026123002"></script><script src="/js/bookmark.js?v=2026123002"></script>
+<script defer src="/js/reading-audio.js?v=2026123002"></script>
+<script defer src="/js/title-menu.js?v=2026123002"></script>
+<script defer src="/js/page-features.js?v=2026123002"></script>
+  <script defer src="/js/reading-navigation.js?v=2026123002"></script>
 
 
 
@@ -539,7 +545,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  <script src="/js/local-search.js?v=2026122908"></script>
+  <script src="/js/local-search.js?v=2026123002"></script>
 
 
 
