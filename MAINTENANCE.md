@@ -12,7 +12,7 @@
 | `npm run manage` | 单独运行内容工作台（127.0.0.1:4173） |
 | `npm run manage:check` | 在隔离内容副本中检查编辑、导入、草稿恢复与窄屏布局 |
 | `npm run images:prepare` | 从已有 Word 原件精确匹配封面和正文图，生成 WebP 与缩略图 |
-| `npm run images:art` | 从本地城市横幅、主画面和雪夜原图生成手机和电脑宽度的 WebP |
+| `npm run images:art` | 生成城市横幅、主画面和雪夜的响应式 WebP，并从 `themes/next/source/images/avatar.gif` 生成关于页头像缩略图 |
 | `npm run perf:check` | 本机限速测首页与长文，各测三次，保存原始读数 |
 | `npm run review` | 对已构建的每个 HTML 在手机和桌面宽度截图，生成评分报告 |
 | `npm run build` | 同步版本与内容 → 清理构建 → 校验生成结果 |

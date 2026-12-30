@@ -18,6 +18,39 @@ function onNewDocument() {
       Number(getComputedStyle(el).opacity) > 0);
   };
   window.frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))));
+  window.checkMenuPattern = () => {
+    const stage = document.querySelector('.hero-section');
+    const menu = stage.querySelector('.title-menu');
+    const art = stage.querySelector('.hero-art');
+    if (getComputedStyle(art).objectFit !== 'cover') throw Error('Scene can stretch: ' + stage.dataset.scene);
+    const pattern = getComputedStyle(menu, '::before');
+    const mobile = matchMedia('(max-width: 768px)').matches;
+    if (mobile) {
+      if (pattern.content !== 'none' || getComputedStyle(menu).flexDirection !== 'row') {
+        throw Error('Unexpected desktop pattern in mobile menu');
+      }
+    } else {
+      const [scale, vertical = 'auto'] = pattern.backgroundSize.split(' ');
+      const w = parseFloat(pattern.width), h = parseFloat(pattern.height);
+      if (!pattern.backgroundImage.includes('/images/zato/menu') || pattern.pointerEvents !== 'none' ||
+          !scale.endsWith('%') || Math.abs(parseFloat(scale) - 1280 / 278 * 100) > .01 ||
+          vertical !== 'auto' || !(w > 0 && h > 0) || Math.abs(h - menu.clientHeight) > 1 ||
+          Math.abs(w - Math.min(menu.clientWidth, h * 278 / 720)) > 1) {
+        throw Error('Distorted menu pattern on ' + stage.dataset.scene + ' at ' + innerWidth);
+      }
+    }
+    if (stage.dataset.scene === 'menu') {
+      // The 1280x720 master also contains the old vertical divider at x=279.
+      // Project the edge through object-fit:cover to check that it stays hidden.
+      const box = art.getBoundingClientRect();
+      const ratio = parseFloat(getComputedStyle(art).objectPosition) / 100;
+      const renderedWidth = Math.max(box.width, box.height * 1280 / 720);
+      const edge = box.left + ratio * (box.width - renderedWidth) + renderedWidth * 280 / 1280;
+      const boundary = mobile ? stage.getBoundingClientRect().left : menu.getBoundingClientRect().right;
+      if (!(edge <= boundary)) throw Error('Second divider visible at ' + innerWidth);
+    }
+    return JSON.stringify([menu.getBoundingClientRect(), pattern.width, pattern.height, pattern.backgroundSize]);
+  };
   document.addEventListener('animationstart', event => {
     if (event.target !== veil()) return;
     const animation = event.target.getAnimations().find(a => a.effect.getKeyframes().some(key => key.opacity != null));
@@ -219,6 +252,7 @@ async function checkScenes(browser) {
     const stage = document.querySelector('.hero-section');
     const next = stage.querySelector('.scene-switch');
     const scenes = [stage.dataset.scene];
+    const initialPattern = checkMenuPattern();
     if (performance.getEntriesByType('resource').some(e => /\/(avenue|lamps|sunset|drift)\.webp$/.test(e.name)))
       throw Error('Optional scene fetched before selection');
     for (let i = 0; i < 6; i++) {
@@ -226,6 +260,7 @@ async function checkScenes(browser) {
       for (let wait = 0; next.matches('[aria-busy]') && wait < 70; wait++) await frame();
       const key = stage.dataset.scene;
       await frame();
+      if (checkMenuPattern() !== initialPattern) throw Error('Menu moved when switching to ' + key);
       const snow = stage.querySelectorAll('.rising-snow');
       const winter = ['menu', 'street', 'lamps', 'drift'].includes(key);
       if (snow.length !== Number(winter) || (winter && snow[0].dataset.scene !== key)) throw Error('Wrong snow for ' + key);
@@ -290,6 +325,9 @@ async function checkSnowNavigation(browser) {
     const toggle = document.querySelector('.snow-toggle');
     const home = '.hero-section[data-snow="hero"]';
     const strip = '.page-identity-hero[data-snow="strip"]';
+    const brand = () => JSON.stringify(document.querySelector('header .brand').getBoundingClientRect());
+    const initialBrand = brand();
+    const initialMenu = checkMenuPattern();
     async function until(ready, reason) {
       const deadline = performance.now() + 3500;
       do {
@@ -323,6 +361,8 @@ async function checkSnowNavigation(browser) {
       await until(() => !previous.isConnected && location.pathname === link.pathname &&
         document.querySelector(target) && (!scene || snow()), 'Failed to reach ' + link.pathname);
       if (oldLayer?.isConnected || !toggle.isConnected) throw Error('Stale snow state after ' + selector);
+      if (brand() !== initialBrand) throw Error('Header shifted at ' + location.pathname);
+      if (target === home && initialMenu !== checkMenuPattern()) throw Error('Menu shifted after returning home');
       if (scene) checkLayer(document.querySelector(target), scene);
       else if (snow() || !toggle.hidden || document.querySelector('main [data-snow]')) {
         throw Error('Snow should be absent on a plain list');
@@ -339,13 +379,13 @@ async function checkSnowNavigation(browser) {
     await visit('header .brand', home, 'menu');
     await visit('#posts-section .pagination a.next', '#posts-section .section-heading h1', null);
     await visit('#posts-section .pagination a.prev', home, 'menu');
-    const modal = document.createElement('dialog');
-    modal.onclose = () => modal.remove();
-    document.body.appendChild(modal);
-    modal.showModal();
-    await until(() => !snow(), 'Snow continued behind a modal');
-    modal.close();
-    await until(() => !modal.isConnected && snow(), 'Snow did not return after modal close');
+    const modal = document.querySelector('.search-pop-overlay');
+    document.querySelector('.popup-trigger').click();
+    await until(() => modal.open && !snow(), 'Snow continued behind search');
+    if (initialMenu !== checkMenuPattern() || initialBrand !== brand()) throw Error('Search shifted the cover');
+    modal.querySelector('.popup-btn-close').click();
+    await until(() => !modal.open && snow(), 'Snow did not return after closing search');
+    if (initialMenu !== checkMenuPattern()) throw Error('Cover shifted after closing search');
     checkLayer(document.querySelector(home), 'menu');
     return true;
   })()`);
@@ -372,6 +412,11 @@ async function main() {
     await checkOpening(browser);
     await checkSnow(browser);
     await checkScenes(browser);
+    for (const [width, height] of [[1785, 902], [2200, 740], [769, 1024], [768, 650], [1440, 900]]) {
+      await browser.viewport(width, height);
+      await browser.evaluate('frame().then(() => { checkMenuPattern(); return true; })');
+    }
+    console.log('PASS menu pattern at wide and tablet sizes');
     await checkSnowNavigation(browser);
     await checkReading(browser, 'desktop');
     await checkHover(browser, 'desktop');

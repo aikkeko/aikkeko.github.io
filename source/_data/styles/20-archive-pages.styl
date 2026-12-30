@@ -10,6 +10,22 @@ body:not(.home-page) .main-inner { margin-top: clamp(24px, 3vw, 40px); }
 .content:is(.page-categories,.category) { --strip: url('/images/zato/square.webp'); --strip-y: 78%; }
 .content:is(.page-tags,.tag) { --strip: url('/images/zato/quarter.webp'); --strip-y: 65%; }
 .page-about { --strip: url('/images/zato/alley.webp'); }
+.page-about .page-identity-hero {
+  --portrait-size: clamp(52px, 6vw, 72px);
+  display: flex;
+  gap: clamp(16px, 2vw, 24px);
+  align-items: center;
+}
+.page-about .author-portrait {
+  flex: none;
+  width: var(--portrait-size);
+  height: var(--portrait-size);
+  object-fit: cover;
+  border-radius: var(--corner);
+  outline: 1px solid #ead3a98c;
+  outline-offset: 2px;
+}
+.page-about .author-name { font: bold .85em var(--font-mono); color: var(--accent); }
 .page-resources { --strip: url('/images/zato/road.webp'); --strip-y: 73%; }
 .page-identity-hero {
   isolation: isolate;

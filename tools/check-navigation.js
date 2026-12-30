@@ -114,6 +114,14 @@ async function check(browser, base) {
     return link;
   }
   async function verifyViewer() {
+    const assertImageRatio = async () => {
+      assert.ok(await evaluate(`(async () => {
+        const img = document.querySelector('.illustration-frame img');
+        await img.decode();
+        const { width, height } = img.getBoundingClientRect();
+        return height > 0 && Math.abs(width * img.naturalHeight / img.naturalWidth - height) < 1;
+      })()`), 'Image stretched while switching or zooming');
+    };
     const ready = "document.documentElement.classList.contains('viewer-ready')";
     for (let i = 0; i < 80 && !await evaluate(ready); i++) await delay(50);
     assert.ok(await evaluate(ready));
@@ -122,19 +130,22 @@ async function check(browser, base) {
       const link = document.querySelector('.cover-link[data-zoom]');
       link.focus({ preventScroll: true });
       link.scrollIntoView({block: 'center', behavior: 'instant'});
-      const state = { y: scrollY, href: location.href };
+      const state = { y: scrollY, href: location.href, width: document.querySelector('.content-wrap').clientWidth };
       link.click();
       return state;
     })()`);
     assert.ok(await evaluate("!!document.querySelector('dialog.illustrations[open]')"));
-    await evaluate("document.querySelector('.illustration-frame img').decode().then(() => true)");
+    assert.equal(await evaluate("document.querySelector('.content-wrap').clientWidth"), start.width);
+    await assertImageRatio();
     await click('.illustration-bar [aria-pressed]');
+    await assertImageRatio();
     assert.ok(await evaluate(`(() => {
       const frame = document.querySelector('.illustration-frame.is-zoomed');
       return frame && frame.scrollWidth > frame.clientWidth;
     })()`));
     if (await evaluate("document.querySelectorAll('a[data-zoom]').length > 1")) {
       await click('.illustration-bar [data-step="1"]');
+      await assertImageRatio();
       assert.ok(await evaluate(`!document.querySelector('.illustration-frame.is-zoomed') &&
         document.querySelector('.illustration-frame img').src === document.querySelectorAll('a[data-zoom]')[1].href`));
     }
@@ -143,7 +154,28 @@ async function check(browser, base) {
     }
     for (let i = 0; i < 40 && await evaluate("!!document.querySelector('dialog.illustrations')"); i++) await delay(25);
     assert.ok(await evaluate("!document.querySelector('dialog.illustrations') && document.activeElement.matches('.cover-link')"));
-    assert.deepEqual(await evaluate("({y:scrollY, href:location.href})"), start);
+    assert.deepEqual(await evaluate("({y:scrollY, href:location.href, width:document.querySelector('.content-wrap').clientWidth})"), start);
+  }
+  async function verifyEmbeds() {
+    // Local fixture only. The host marker lets the theme recognize a supported player.
+    const ratios = await evaluate(`(() => {
+      const root = document.querySelector('.post-body');
+      const frames = [[210, 90], [144, 108], [0, 0]].map(([w, h]) => {
+        const frame = document.createElement('iframe');
+        frame.src = 'about:blank#player.vimeo.com';
+        frame.width = w;
+        frame.height = h;
+        root.appendChild(frame);
+        return frame;
+      });
+      NexT.utils.registerVideoIframe();
+      return frames.map(frame => {
+        const {width, height} = frame.getBoundingClientRect();
+        frame.closest('.video-container').remove();
+        return Math.round(width / height * 100);
+      });
+    })()`);
+    assert.deepEqual(ratios, [233, 133, 178]);
   }
   const home = '.hero-section #cover-title';
   const second = '#posts-section .section-heading h1';
@@ -154,6 +186,7 @@ async function check(browser, base) {
   await follow('.pagination a.prev', home, first);
   const post = await follow('.post-card-title a', article);
   await verifyViewer();
+  await verifyEmbeds();
   const sibling = await follow('.post-nav a[rel]', article);
   assert.notEqual(post.href, sibling.href);
   const opposite = sibling.rel === 'prev' ? 'next' : 'prev';

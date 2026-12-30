@@ -125,10 +125,10 @@ NexT.utils = {
         const box = document.createElement('div');
         box.className = 'video-container';
         element.wrap(box);
-        let width = Number(element.width);
-        let height = Number(element.height);
-        if (width && height) {
-          element.parentNode.style.paddingTop = (height / width * 100) + '%';
+        const width = Number(element.width);
+        const height = Number(element.height);
+        if (width > 0 && height > 0) {
+          element.parentNode.style.aspectRatio = width + ' / ' + height;
         }
       }
     });

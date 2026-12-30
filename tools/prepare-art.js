@@ -23,6 +23,7 @@ async function render(src, width, crop, focus, quality) {
 
 async function prepareArt() {
   const jobs = [
+    ['../../themes/next/source/images/avatar.gif', 'branding/aikeko.webp', 160, 0, .5, .9],
     ['Z.A.T.O_02_ca04.jpg', 'city-820.webp', 820, 1024, .76, .81],
     ['Z.A.T.O_02_ca04.jpg', 'city-1440.webp', 1440, 0, .76, .81],
     // Frames retain the same 16:9 proportions and points of interest as the masters.

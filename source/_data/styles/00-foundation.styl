@@ -1,6 +1,7 @@
 // Shared canvas and navigation
 *, *::before, *::after { box-sizing: border-box; }
-html { color-scheme: dark; }
+// Keep the same content width on short pages and when a dialog locks scrolling.
+html { color-scheme: dark; scrollbar-gutter: stable; }
 [id] { scroll-margin-top: calc(var(--bar) + 24px); }
 body {
   background: var(--paper);
@@ -10,7 +11,7 @@ body {
   overflow-wrap: anywhere;
   text-size-adjust: 100%;
 }
-body::before { content: "v2026.12.30-02"; display: none; }
+body::before { content: "v2026.12.30-03"; display: none; }
 [hidden] { display: none !important; }
 ::selection { background: #d6b983; color: #191b1c; }
 h1, h2, h3, h4, h5, h6 {

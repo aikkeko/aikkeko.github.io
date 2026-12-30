@@ -208,6 +208,16 @@ async function checkMedia(browser, result) {
           }
           if (result.viewport !== width) result.failures.push('Viewport emulation mismatch');
           if (result.document > width + 1) result.failures.push('Document horizontal overflow');
+          const portrait = await browser.evaluate(`(async () => {
+            const photo = document.querySelector('img.author-portrait');
+            if (!photo) return 'absent';
+            await photo.decode();
+            const rect = photo.getBoundingClientRect();
+            return photo.closest('.page-about .page-identity-hero') &&
+              document.querySelector('.author-name')?.textContent.trim() && rect.width >= 48 &&
+              rect.width === rect.height && getComputedStyle(photo).objectFit === 'cover' ? 'about' : 'invalid';
+          })()`);
+          if (portrait !== (name === 'about' ? 'about' : 'absent')) result.failures.push('Missing, distorted or misplaced author portrait');
           result.readingContract = await browser.evaluate(`(() => {
             const read = selector => { const el = document.querySelector(selector); if (!el) return null;
               const style = getComputedStyle(el), rect = el.getBoundingClientRect();

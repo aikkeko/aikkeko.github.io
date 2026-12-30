@@ -35,6 +35,14 @@
           {% if media_page.kicker %}<span class="page-kicker">{{ (media_page.kicker) | escape }}</span>{% endif %}
           <h1>{{ (page.hero_title or media_page.title or page.title) | escape }}</h1>
           <p>{{ (page.description or media_page.description) | escape }}</p>
+        {%- elif page.type === 'about' %}
+          {%- if theme.avatar.url %}
+            <img class="author-portrait" src="{{ url_for(theme.avatar.thumbnail or theme.avatar.url) | escape }}" width="72" height="72" alt="" loading="lazy" decoding="async">
+          {%- endif %}
+          <div>
+            <h1>{{ (page.hero_title or page.title) | escape }} <span class="author-name">{{ config.author | escape }}</span></h1>
+            {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
+          </div>
         {%- else %}
           <h1>{{ (page.hero_title or page.title) | escape }}</h1>
           {% if page.description %}<p>{{ (page.description) | escape }}</p>{% endif %}

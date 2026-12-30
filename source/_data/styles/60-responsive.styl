@@ -1,9 +1,11 @@
 @media (max-width: 768px) and (max-aspect-ratio: 9/10) {
   :root { --city: url('/images/zato/yard-phone.webp'); }
 }
-@media (min-width: 769px) and (max-width: 904px) {
-  .hero-art { object-position: left 96%; }
-  .title-menu { width: 24%; }
+@media (min-width: $viewport-desktop) and (max-width: 960px) and (max-resolution: 1dppx) {
+  .title-menu::before { background-image: url('/images/zato/menu-960.webp'); }
+}
+@media (min-width: $viewport-desktop) and (max-width: 904px) {
+  .hero-section { --menu-width: 24%; }
   .hero-content { left: 28%; width: 57%; }
 }
 @media (max-width: 991px) {
@@ -74,6 +76,13 @@
   .opening-veil.is-opening { animation-duration: .82s; }
   .hero-section { height: clamp(415px, 65svh, 630px); }
   .hero-art { object-position: 95% center; height: calc(100% - 88px); }
+  // On short landscape screens cover the width with the picture part of
+  // the 1280×720 frame (1000×720), keeping its embedded menu out of view.
+  .hero-section[data-scene="menu"] .hero-art {
+    min-height: 74vw;
+    top: calc(50% - 44px);
+    transform: translateY(-50%);
+  }
   .hero-section .rising-snow { left: 0; width: 100%; height: calc(100% - 88px); }
   .hero-section[data-scene="menu"] .rising-snow {
     mask-image: radial-gradient(ellipse 51% 45% at 65% 74%, transparent, #000 96%);
@@ -83,7 +92,7 @@
   .hero-section::after { background: linear-gradient(165deg, #09071199, transparent 54%); }
   .site-title-main { font-size: clamp(51px, 15vw, 82px); }
   .site-subtitle-main { font-size: clamp(14px, 3.7vw, 18px); margin: 15px 0 0; }
-  .hero-section .title-menu, .hero-section:not([data-scene="menu"]) .title-menu {
+  .hero-section .title-menu {
     width: 100%;
     inset: auto 0 0;
     flex-direction: row;

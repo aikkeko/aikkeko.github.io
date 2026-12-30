@@ -8,6 +8,8 @@
   100% { opacity: 0; }
 }
 .hero-section {
+  // Cover the embedded divider, including fractional pixels at browser zoom.
+  --menu-width: calc(21.875% + 2px);
   position: relative;
   isolation: isolate;
   background: #030304;
@@ -54,13 +56,30 @@
 .title-menu {
   position: absolute;
   inset: 0 auto 0 0;
-  width: 21.875%;
+  width: var(--menu-width);
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: clamp(2px, .68vw, 14px);
   border-right: 1px solid #dedede8c;
-  background: linear-gradient(0deg, transparent, #000b 34% 67%, transparent);
+  background: #000;
+}
+// The original divider starts at x=279 of 1280. Show only the first 278
+// pixels of the frame, at a uniform scale, with one CSS divider on every scene.
+@media (min-width: $viewport-desktop) {
+  .title-menu::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    height: 100%;
+    aspect-ratio: 278 / 720;
+    max-width: 100%;
+    background: url('/images/zato/menu.webp') left center / 460.432% auto no-repeat;
+    mask-image: linear-gradient(0deg, #000b, #000e 14%, #0004 34% 66%, #000e 86%, #000b);
+  }
 }
 .title-menu a, .title-menu button {
   width: 100%;
@@ -101,15 +120,10 @@
 .title-menu button:disabled { opacity: .6; cursor: default; }
 .title-menu :focus-visible { outline-offset: -3px; }
 .scene-index { letter-spacing: .06em; white-space: nowrap; }
-// Reuse the test pattern at the left of the loaded cover (280 of 1280px).
-.hero-section:not([data-scene="menu"]) .title-menu {
-  background: linear-gradient(0deg, #0002, #000b 34% 67%, #0002),
-              url('/images/zato/menu.webp') left center / 460% 100% no-repeat #030304;
-}
 .hero-section[data-scene="city"] .hero-art { object-position: 65% 50%; }
 .hero-section[data-scene="city"]::after { background: linear-gradient(90deg, #0a111eee 12%, #0a111e65 54%, transparent 82%); }
 // Keep the horizon and lamps clear of the wordmark.
-.hero-section[data-landscape] .hero-art { left: 21.875%; width: 78.125%; object-position: center; }
+.hero-section[data-landscape] .hero-art { left: var(--menu-width); width: calc(100% - var(--menu-width)); object-position: center; }
 .hero-section[data-scene="lamps"] .hero-art { object-position: 56% center; }
 .hero-section[data-landscape]::after {
   background: repeating-linear-gradient(0deg, #08081012 0 1px, transparent 1px 4px),
@@ -131,7 +145,7 @@
   height: 100%;
   z-index: -1;
 }
-.hero-section .rising-snow { left: 21.875%; width: 78.125%; }
+.hero-section .rising-snow { left: var(--menu-width); width: calc(100% - var(--menu-width)); }
 .hero-section[data-scene="menu"] .rising-snow {
   mask-image: radial-gradient(ellipse 34% 48% at 69% 71%, transparent, #000 96%);
 }
