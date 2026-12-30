@@ -114,10 +114,13 @@
       else host.append(canvas);
       stop = snowfall(canvas, ctx, scene);
     }
+    // An edge touching the sticky header counts as intersecting even when
+    // no pixels are visible. Stop drawing at the "start reading" anchor too.
+    const threshold = .001;
     const view = new IntersectionObserver(entries => {
-      visible = entries[entries.length - 1].isIntersecting;
+      visible = entries[entries.length - 1].intersectionRatio >= threshold;
       update();
-    }, { rootMargin: '-64px 0px 0px 0px' });
+    }, { rootMargin: '-64px 0px 0px 0px', threshold });
     view.observe(host);
     const changes = new MutationObserver(update);
     changes.observe(host, { attributes: true, attributeFilter: ['data-scene'] });
